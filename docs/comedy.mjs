@@ -1,3 +1,4 @@
+import {citation} from "./citation.mjs";
 import {displayText} from "./locale.mjs";
 
 export const disclaimer = "Unofficial AI Satire. All answers are fictional.";
@@ -104,11 +105,13 @@ export function createResponder(random = Math.random) {
 }
 
 export function transcript(mode, messages, language = "en") {
-  const turns = messages.map(({user, text, preset}) => {
+  const notice = messages.some(m => m.related) ?
+    "Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately." : disclaimer;
+  const turns = messages.map(({user, text, preset, related}) => {
     const label = displayText(user ? "Question" : "Fictional president", language);
     const body = displayText(text, language, "\n", !user || preset === true);
-    return label + (language === "zh" ? "：" : ": ") + body;
+    return label + (language === "zh" ? "：" : ": ") + body + (related ? "\n\n" + citation(related,language) : "");
   });
-  return ["TrumpGPT — " + displayText(disclaimer, language, "\n"),
+  return ["TrumpGPT — " + displayText(notice, language, "\n"),
     displayText(modes[mode].name, language), ...turns].join("\n\n");
 }
