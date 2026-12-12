@@ -66,3 +66,10 @@
 .archive-mode { text-decoration:none; color:#254b46; }
 #modes { grid-template-columns:repeat(4,minmax(0,1fr)); }
 @media(max-width:850px) { #modes { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.related-toggle { padding:0; min-height:44px; text-align:left; color:#254b46; background:none; border:0; text-decoration:underline; text-underline-offset:3px; font-size:13px; }
+.related-quote { padding:12px; border-left:3px solid #254b46; background:#e7ede6; color:#193d38; font:14px/1.55 Arial,sans-serif; overflow-wrap:anywhere; }
+.related-quote p { white-space:pre-line; margin:7px 0; font-size:13px; }
+.related-quote blockquote { white-space:pre-line; margin:9px 0; font:17px/1.45 Georgia,serif; }
+.related-hint { font-size:13px; color:#254b46; }
+.related-quote a { display:flex; align-items:center; min-height:44px; color:inherit; }

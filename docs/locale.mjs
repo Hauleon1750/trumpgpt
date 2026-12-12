@@ -2,6 +2,12 @@
 export const chinese = new Map([
   ["Presidential Archives", "总统言论档案馆 · 真实言论"],
   ["Verified quotations", "真实引言"],
+  ["Find a related quote", "查相关真实引言"],
+  ["Hide real quote", "收起真实引言"],
+  ["No verified match in the archive.", "馆藏中没有相关的已核实引言。"],
+  ["Archive unavailable.", "档案馆暂不可用。"],
+  ["Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately.", "非官方 AI 讽刺作品。喜剧回答均为虚构，档案引文单独标明出处。"],
+  ["Copy this conversation.", "复制本次对话。"],
   // Presidential Q&A
   ["Presidential Q&A",
    "总统问答"],

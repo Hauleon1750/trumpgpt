@@ -61,5 +61,185 @@
     "platform": "WhiteHouse.gov",
     "attributionNote": "The sentence belongs to the explanatory fact sheet, outside its quotation of Trump; credit the White House institution.",
     "rights": "https://www.whitehouse.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-3/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2019-11-26",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President reacts to a gobble, names the birds and jokes about Turkey during the Rose Garden pardon.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-112420/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-11-24",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President describes Corn and Cob in campaign language at the Rose Garden ceremony.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-2020-governors-ball/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-02-09",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President addresses visiting governors in the East Room and proposes a private discussion.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-presentation-presidential-medal-freedom-lou-holtz/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-12-03",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President recounts Holtz’s college football career before the coach speaks.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-announcing-normalization-relations-israel-united-arab-emirates/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-08-13",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "Speaker labels distinguish the President from the explanation of Abraham’s name and Secretary Mnuchin’s reply.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-68th-annual-national-prayer-breakfast/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-02-06",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "Both remarks occur in the President’s address, including his personal response to impeachment.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-dinner-business-leaders/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2018-08-08",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President’s opening account of highway permits and his rejoinder after Larry Kudlow spoke.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-usmca-celebration-american-workers-warren-mi/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-01-30",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President speaks at a manufacturing plant, first about the music and later about estate tax.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-kennedy-space-center-cape-canaveral-fl/": {
+    "speaker": "Mike Pence",
+    "kind": "speech",
+    "date": "2020-05-30",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The Vice President greets NASA and SpaceX after the crewed launch. His remarks precede the President’s.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-future-u-s-military-space/": {
+    "speaker": "Mike Pence",
+    "kind": "speech",
+    "date": "2018-08-09",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The Vice President speaks at the Pentagon about a proposed branch. These are his own lines and not the quoted presidential directive.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-3/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-02-04",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President addresses Congress at the Capitol. Editorial passages are separate from guests’ words quoted in the address.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-swearing-ceremony-honorable-amy-coney-barrett-associate-justice-supreme-court-united-states/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-10-26",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "Opening remarks by the President, separate from Barrett’s own remarks and the oath.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-trip-asia/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2017-11-15",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President reports back after his trip, describing the journey and his approach to trade.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-workforce-development-event/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2018-07-31",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "The President discusses vocational training and later asks the audience to compare two slogans at Tampa Bay Technical High School.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-president-macron-france-joint-press-conference-biarritz-france/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2019-08-26",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "PRESIDENT TRUMP replies to questions in Biarritz. Neither excerpt is the French president’s answer or a reporter’s question.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-prime-minister-abe-japan-meeting-trade-biarritz-france/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2019-08-25",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "PRESIDENT TRUMP asks about corn. Abe’s interpreted answer about possible private-sector purchases is separately marked.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-operation-warp-speed-vaccine-summit/": {
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "date": "2020-12-08",
+    "publisher": "The White House",
+    "platform": "Trump White House Archives (NARA)",
+    "attributionNote": "Both lines occur in the President’s opening remarks, before questions about distribution.",
+    "rights": "https://trumpwhitehouse.archives.gov/copyright/"
+  },
+  "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-establishes-the-oval-office-as-a-national-monument/": {
+    "speaker": "The White House",
+    "kind": "institutional",
+    "date": "2026-11-05",
+    "publisher": "The White House",
+    "platform": "WhiteHouse.gov",
+    "attributionNote": "The White House describes the scope of a proclamation in its own fact sheet. No personal speaker is attributed.",
+    "rights": "https://www.whitehouse.gov/copyright/"
+  },
+  "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-advances-wildfire-suppression/": {
+    "speaker": "The White House",
+    "kind": "institutional",
+    "date": "2026-11-10",
+    "publisher": "The White House",
+    "platform": "WhiteHouse.gov",
+    "attributionNote": "Institutional commentary in the White House fact sheet explaining a presidential memorandum about firefighting.",
+    "rights": "https://www.whitehouse.gov/copyright/"
+  },
+  "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-preserves-american-icon-john-waynes-legacy-against-radicals-who-seek-to-tear-down-american-culture/": {
+    "speaker": "The White House",
+    "kind": "institutional",
+    "date": "2026-12-04",
+    "publisher": "The White House",
+    "platform": "WhiteHouse.gov",
+    "attributionNote": "The White House describes a naming directive in a fact sheet. The statement is neither a quotation from Wayne nor from Trump.",
+    "rights": "https://www.whitehouse.gov/copyright/"
   }
 }

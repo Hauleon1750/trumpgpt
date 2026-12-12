@@ -26,7 +26,8 @@
           "recount",
           "carrots",
           "vote",
-          "thanksgiving"
+          "thanksgiving",
+          "at the white house"
         ],
         "zh": [
           "火鸡",
@@ -34,13 +35,15 @@
           "计票",
           "胡萝卜",
           "投票",
-          "感恩节"
+          "感恩节",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "tradition"
     },
     {
       "id": "2018-peas-pardon",
@@ -65,19 +68,22 @@
           "peas",
           "pardon",
           "turkey",
-          "thanksgiving"
+          "thanksgiving",
+          "at the white house"
         ],
         "zh": [
           "豌豆",
           "赦免",
           "火鸡",
-          "感恩节"
+          "感恩节",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "tradition"
     },
     {
       "id": "2017-rest-easy",
@@ -103,20 +109,23 @@
           "tot",
           "obama",
           "pardons",
-          "turkey"
+          "turkey",
+          "at the white house"
         ],
         "zh": [
           "薯块",
           "薯球",
           "奥巴马",
           "赦免",
-          "火鸡"
+          "火鸡",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "tradition"
     },
     {
       "id": "2017-strange-birds",
@@ -141,19 +150,22 @@
           "visitors",
           "birds",
           "drumstick",
-          "rose garden"
+          "rose garden",
+          "at the white house"
         ],
         "zh": [
           "访客",
           "鸟",
           "玫瑰园",
-          "来宾"
+          "来宾",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "tradition"
     },
     {
       "id": "2021-luck",
@@ -178,20 +190,23 @@
           "luck",
           "transition",
           "farewell",
-          "wishes"
+          "wishes",
+          "at the white house"
         ],
         "zh": [
           "好运",
           "运气",
           "交接",
           "告别",
-          "祝愿"
+          "祝愿",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "presidency"
     },
     {
       "id": "2021-skyline",
@@ -218,19 +233,22 @@
           "skyline",
           "skylines",
           "career",
-          "architecture"
+          "architecture",
+          "at the white house"
         ],
         "zh": [
           "建筑",
           "天际线",
           "职业",
-          "从政"
+          "从政",
+          "在白宫"
         ]
       },
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "life"
     },
     {
       "id": "2020-vacuum",
@@ -267,7 +285,8 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "space"
     },
     {
       "id": "2025-mars",
@@ -305,7 +324,8 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "space"
     },
     {
       "id": "2025-impossible",
@@ -340,7 +360,8 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "presidency"
     },
     {
       "id": "2017-two-rules",
@@ -379,7 +400,8 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "economy"
     },
     {
       "id": "2017-empty-talk",
@@ -414,7 +436,8 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "presidency"
     },
     {
       "id": "2025-paper-straws",
@@ -454,7 +477,1903 @@
       "verification": {
         "status": "verified",
         "checked": "2026-11-18"
-      }
+      },
+      "section": "environment"
+    },
+    {
+      "id": "2020-accord",
+      "english": "I wanted it to be called the “Donald J. Trump Accord.”",
+      "translation": "我本来想把它叫作《唐纳德·J·特朗普协议》。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-08-13",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-announcing-normalization-relations-israel-united-arab-emirates/",
+      "document": {
+        "en": "Israel–UAE normalization announcement",
+        "zh": "以色列与阿联酋关系正常化公告现场"
+      },
+      "context": {
+        "en": "After an explanation of the name Abraham, Trump joked about naming the accord after himself and said he had not done so.",
+        "zh": "在场人员解释了「亚伯拉罕」这一名称的由来。特朗普开玩笑说想用自己的名字，也说明并没有这样做。"
+      },
+      "topics": {
+        "en": [
+          "abraham accords",
+          "uae",
+          "israel",
+          "diplomacy",
+          "peace",
+          "at the white house"
+        ],
+        "zh": [
+          "亚伯拉罕协议",
+          "阿联酋",
+          "以色列",
+          "外交",
+          "和平",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "diplomacy"
+    },
+    {
+      "id": "2020-apollo",
+      "english": "You know, when the Apollo rockets leaped into the skies in the 1960s, they rose above the tumult and the clamor of their times.",
+      "translation": "要知道，20 世纪 60 年代，阿波罗火箭跃向天空，也飞越了那个时代的动荡与喧嚣。",
+      "speaker": "Mike Pence",
+      "kind": "speech",
+      "date": "2020-05-30",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-kennedy-space-center-cape-canaveral-fl/",
+      "document": {
+        "en": "Pence at Kennedy Space Center",
+        "zh": "彭斯在肯尼迪航天中心的讲话"
+      },
+      "context": {
+        "en": "Pence recalled the Apollo era as a symbol of national strength and unity.",
+        "zh": "彭斯回顾阿波罗计划，把当年的火箭升空比作国家力量和团结的象征。"
+      },
+      "topics": {
+        "en": [
+          "apollo",
+          "rocket",
+          "space",
+          "nasa",
+          "unity"
+        ],
+        "zh": [
+          "阿波罗",
+          "火箭",
+          "太空",
+          "航天局",
+          "团结"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "space"
+    },
+    {
+      "id": "2019-french-wine",
+      "english": "I can confirm that the First Lady loved your French wine, okay?",
+      "translation": "我可以确认，第一夫人非常喜欢你们的法国葡萄酒，好吧？",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-08-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-president-macron-france-joint-press-conference-biarritz-france/",
+      "document": {
+        "en": "Joint press conference with Emmanuel Macron",
+        "zh": "与埃马纽埃尔·马克龙举行的联合记者会"
+      },
+      "context": {
+        "en": "A reporter asked about potential sanctions on French wine and a digital tax agreement. This line concerned the First Lady’s taste.",
+        "zh": "记者问到法国葡萄酒可能面临的制裁和数字税协议。这句话回应的是第一夫人对酒的喜好。"
+      },
+      "topics": {
+        "en": [
+          "wine",
+          "france",
+          "first lady",
+          "press conference",
+          "macron"
+        ],
+        "zh": [
+          "葡萄酒",
+          "法国",
+          "第一夫人",
+          "记者会",
+          "马克龙"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "media"
+    },
+    {
+      "id": "2019-bread-and-butter",
+      "english": "In keeping with that tradition, today I will issue a pardon to a pair of very handsome birds: Butter and his alternate, Bread.",
+      "translation": "依照这一传统，我今天要赦免两只十分英俊的鸟：「黄油」和它的替补「面包」。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-11-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-3/",
+      "document": {
+        "en": "2019 Thanksgiving turkey pardon",
+        "zh": "2019 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Trump introduced the two turkeys after describing the history of presidential pardons for the birds.",
+        "zh": "特朗普回顾了总统赦免火鸡的历史，接着介绍当天的两位主角。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "bread",
+          "butter",
+          "thanksgiving",
+          "pardon",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "面包",
+          "黄油",
+          "感恩节",
+          "赦免",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "tradition"
+    },
+    {
+      "id": "2018-agreement",
+      "english": "We don’t always agree on things, but we’re learning to agree on things — meaning you’re coming along, Larry.",
+      "translation": "我们并不总能达成一致，不过我们正在学着达成一致——我的意思是，拉里，你有进步了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2018-08-08",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-dinner-business-leaders/",
+      "document": {
+        "en": "Dinner with business leaders",
+        "zh": "与商界领袖共进晚餐前的讲话"
+      },
+      "context": {
+        "en": "After economic adviser Larry Kudlow forecast growth, Trump teased him for not aiming higher.",
+        "zh": "经济顾问拉里·库德洛给出增长预测后，特朗普嫌他的目标还不够高，跟他开了个玩笑。"
+      },
+      "topics": {
+        "en": [
+          "economy",
+          "kudlow",
+          "growth",
+          "agreement"
+        ],
+        "zh": [
+          "经济",
+          "库德洛",
+          "增长",
+          "意见一致"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2025-golden-age",
+      "english": "The future is ours, and our golden age has just begun.",
+      "translation": "未来属于我们，我们的黄金时代才刚刚开始。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2025-01-20",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "document": {
+        "en": "2025 Inaugural Address",
+        "zh": "2025 年就职演说"
+      },
+      "context": {
+        "en": "Trump returned to the theme of a golden age at the close of his second inaugural address.",
+        "zh": "在第二次就职演说结尾，特朗普再次提到「黄金时代」这一主题。"
+      },
+      "topics": {
+        "en": [
+          "future",
+          "golden age",
+          "inauguration"
+        ],
+        "zh": [
+          "未来",
+          "黄金时代",
+          "就职演说"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2019-strong-bird",
+      "english": "Wow. That’s a strong bird.",
+      "translation": "哇。这鸟真有劲。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-11-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-3/",
+      "document": {
+        "en": "2019 Thanksgiving turkey pardon",
+        "zh": "2019 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "A turkey had just interrupted his account of presidential tradition with a gobble.",
+        "zh": "他正讲历任总统如何善待火鸡，一声火鸡叫打断了他。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "gobble",
+          "bird",
+          "thanksgiving",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "鸟叫",
+          "感恩节",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "tradition"
+    },
+    {
+      "id": "2019-soft-turkey",
+      "english": "It seems the Democrats are accusing me of being too soft on turkey.",
+      "translation": "看来民主党人指责我对火鸡太心软了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-11-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-3/",
+      "document": {
+        "en": "2019 Thanksgiving turkey pardon",
+        "zh": "2019 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Joking about subpoenas for the birds, Trump played on “turkey” and the country name Turkey.",
+        "zh": "特朗普打趣说两只火鸡收到了传票。英语里「火鸡」和国名「土耳其」同音，句子一语双关。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "democrats",
+          "pun",
+          "thanksgiving",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "土耳其",
+          "民主党",
+          "双关",
+          "感恩节",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "tradition"
+    },
+    {
+      "id": "2020-iowa-flock",
+      "english": "Like so many presidential flocks, this one started in the great state of Iowa in what can only been described as an act of blatant pandering.",
+      "translation": "跟许多总统级的火鸡群一样，这一群也从伟大的艾奥瓦州起步。这只能说是在公然讨好选民。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-11-24",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-112420/",
+      "document": {
+        "en": "2020 Thanksgiving turkey pardon",
+        "zh": "2020 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "A riff on presidential hopefuls starting in Iowa. The unusual “been” is in the transcript.",
+        "zh": "他用总统参选人从艾奥瓦州起跑的说法打趣火鸡群。英文的「been」照录自实录。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "iowa",
+          "thanksgiving",
+          "pandering",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "艾奥瓦",
+          "感恩节",
+          "讨好",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "tradition"
+    },
+    {
+      "id": "2020-corn-cob",
+      "english": "These two turkeys sought to win the support of Iowans across the state by naming themselves Corn and Cob.",
+      "translation": "这两只火鸡给自己取名「玉米」和「棒子」，想借此赢得全艾奥瓦州人的支持。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-11-24",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-112420/",
+      "document": {
+        "en": "2020 Thanksgiving turkey pardon",
+        "zh": "2020 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Trump cast the Iowa-raised turkeys as candidates courting local support.",
+        "zh": "特朗普把在艾奥瓦州长大的两只火鸡说成了争取当地支持的候选人。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "thanksgiving",
+          "corn",
+          "cob",
+          "iowa",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "感恩节",
+          "玉米",
+          "棒子",
+          "艾奥瓦",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "tradition"
+    },
+    {
+      "id": "2020-governors",
+      "english": "I know just about all of you, and we argue a little bit, but 90 percent of the time we get along.",
+      "translation": "各位我几乎都认识。我们偶尔会争几句，不过九成时间都相处得不错。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-09",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-2020-governors-ball/",
+      "document": {
+        "en": "Governors’ Ball",
+        "zh": "州长晚宴"
+      },
+      "context": {
+        "en": "Trump described his working relationship with the governors and invited them to call him.",
+        "zh": "特朗普谈及与各州州长的工作关系，邀请他们有困难就给他打电话。"
+      },
+      "topics": {
+        "en": [
+          "governors",
+          "argument",
+          "cooperation",
+          "at the white house"
+        ],
+        "zh": [
+          "州长",
+          "争论",
+          "合作",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2020-small-talk",
+      "english": "I thought we’d do something a little different tonight that’s never been done before, and rather than sitting and making small talk all night, I thought we’ll have the press leave.",
+      "translation": "我想今晚来点不一样的，做件从来没做过的事。与其坐这儿寒暄一整晚，我看就请媒体先离场吧。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-09",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-2020-governors-ball/",
+      "document": {
+        "en": "Governors’ Ball",
+        "zh": "州长晚宴"
+      },
+      "context": {
+        "en": "He proposed taking questions and suggestions from governors after the press left.",
+        "zh": "他提议等记者离场后，再听取州长们的问题和建议。"
+      },
+      "topics": {
+        "en": [
+          "press",
+          "media",
+          "governors",
+          "small talk",
+          "at the white house"
+        ],
+        "zh": [
+          "媒体",
+          "记者",
+          "州长",
+          "寒暄",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "media"
+    },
+    {
+      "id": "2020-great-coach",
+      "english": "I knew you were a great coach; I didn’t know you were this good, to be honest.",
+      "translation": "我知道你是位出色的教练。说实话，我还真不知道你厉害到这个地步。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-12-03",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-presentation-presidential-medal-freedom-lou-holtz/",
+      "document": {
+        "en": "Medal of Freedom for Lou Holtz",
+        "zh": "向卢·霍尔茨颁授总统自由勋章"
+      },
+      "context": {
+        "en": "Addressing Lou Holtz after citing Notre Dame’s long run at number one.",
+        "zh": "谈到圣母大学橄榄球队长时间排名第一后，他对教练卢·霍尔茨这样说。"
+      },
+      "topics": {
+        "en": [
+          "coach",
+          "football",
+          "lou holtz",
+          "notre dame",
+          "sport",
+          "at the white house"
+        ],
+        "zh": [
+          "教练",
+          "橄榄球",
+          "霍尔茨",
+          "圣母大学",
+          "体育",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "life"
+    },
+    {
+      "id": "2020-coaching-money",
+      "english": "I’m watching that money just pile up.",
+      "translation": "我眼看着那钱越堆越高。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-12-03",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-presentation-presidential-medal-freedom-lou-holtz/",
+      "document": {
+        "en": "Medal of Freedom for Lou Holtz",
+        "zh": "向卢·霍尔茨颁授总统自由勋章"
+      },
+      "context": {
+        "en": "Trump teased Holtz about another coaching offer when he had planned to take it easy.",
+        "zh": "霍尔茨原打算清闲一阵，又收到了执教邀请。特朗普借此打趣他。"
+      },
+      "topics": {
+        "en": [
+          "money",
+          "coach",
+          "football",
+          "lou holtz",
+          "sport",
+          "at the white house"
+        ],
+        "zh": [
+          "钱",
+          "教练",
+          "橄榄球",
+          "霍尔茨",
+          "体育",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "life"
+    },
+    {
+      "id": "2020-negotiation",
+      "english": "So, which is easier: dealing with the Democrats or dealing with the Middle East?",
+      "translation": "那么，跟民主党人打交道和跟中东打交道，哪个更容易？",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-08-13",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-announcing-normalization-relations-israel-united-arab-emirates/",
+      "document": {
+        "en": "Israel–UAE normalization announcement",
+        "zh": "以色列与阿联酋关系正常化公告现场"
+      },
+      "context": {
+        "en": "Trump put the question to Treasury Secretary Mnuchin amid discussion of the agreement.",
+        "zh": "讨论以色列与阿联酋的协议时，特朗普把这个问题抛给了财政部长姆努钦。"
+      },
+      "topics": {
+        "en": [
+          "middle east",
+          "democrats",
+          "negotiations",
+          "diplomacy",
+          "at the white house"
+        ],
+        "zh": [
+          "中东",
+          "民主党",
+          "谈判",
+          "外交",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "diplomacy"
+    },
+    {
+      "id": "2020-allies",
+      "english": "Sometimes the allies are enemies, but we just don’t know it.",
+      "translation": "有时候盟友就是敌人，只是我们不知道罢了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-06",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-68th-annual-national-prayer-breakfast/",
+      "document": {
+        "en": "68th National Prayer Breakfast",
+        "zh": "第 68 届全国祈祷早餐会"
+      },
+      "context": {
+        "en": "Greeting political friends in the audience, Trump joked about friends, allies and enemies without naming a country.",
+        "zh": "向在场政界友人致意时，他拿朋友、盟友与敌人开玩笑，没有指明哪个国家。"
+      },
+      "topics": {
+        "en": [
+          "allies",
+          "enemies",
+          "friends",
+          "prayer breakfast"
+        ],
+        "zh": [
+          "盟友",
+          "敌人",
+          "朋友",
+          "祈祷早餐会"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2020-impeachment",
+      "english": "When they impeach you for nothing, then you’re supposed to like them?",
+      "translation": "他们无缘无故地弹劾你，你还得喜欢他们？",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-06",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-68th-annual-national-prayer-breakfast/",
+      "document": {
+        "en": "68th National Prayer Breakfast",
+        "zh": "第 68 届全国祈祷早餐会"
+      },
+      "context": {
+        "en": "While discussing how hard it can be to like others, Trump gave his own assessment of his impeachment.",
+        "zh": "谈到喜欢别人有多难时，特朗普说出了他本人对弹劾的看法。"
+      },
+      "topics": {
+        "en": [
+          "impeach",
+          "impeachment",
+          "prayer breakfast"
+        ],
+        "zh": [
+          "弹劾",
+          "祈祷早餐会"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2018-highway",
+      "english": "People started working on the project, and by the time they finished, they were middle-aged or old.",
+      "translation": "人们开始做这个项目，等到做完，都人到中年或者已经老了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2018-08-08",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-dinner-business-leaders/",
+      "document": {
+        "en": "Dinner with business leaders",
+        "zh": "与商界领袖共进晚餐前的讲话"
+      },
+      "context": {
+        "en": "Trump exaggerated the wait for highway approvals while arguing for shorter reviews.",
+        "zh": "为主张缩短审批时间，特朗普夸张地形容公路项目要等多久。"
+      },
+      "topics": {
+        "en": [
+          "highway",
+          "road",
+          "permits",
+          "building",
+          "regulation"
+        ],
+        "zh": [
+          "公路",
+          "修路",
+          "审批",
+          "建设",
+          "监管"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2020-song",
+      "english": "I love that song, but every once in a while, we have to get back to work.",
+      "translation": "我喜欢这首歌，不过咱们偶尔也得回来干点活。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-01-30",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-usmca-celebration-american-workers-warren-mi/",
+      "document": {
+        "en": "USMCA celebration in Warren, Michigan",
+        "zh": "密歇根州沃伦市美墨加协定庆祝活动"
+      },
+      "context": {
+        "en": "He opened his remarks to workers at a plant in Warren, Michigan.",
+        "zh": "在密歇根州沃伦市的一家工厂，他用这句话开始向工人们讲话。"
+      },
+      "topics": {
+        "en": [
+          "song",
+          "music",
+          "work",
+          "factory"
+        ],
+        "zh": [
+          "歌曲",
+          "音乐",
+          "工作",
+          "工厂"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "life"
+    },
+    {
+      "id": "2020-heirs",
+      "english": "So now you can leave your business, your farms; you can leave them to your heirs, if you like them.",
+      "translation": "所以现在你可以把生意、农场留给继承人了，前提是你喜欢他们。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-01-30",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-usmca-celebration-american-workers-warren-mi/",
+      "document": {
+        "en": "USMCA celebration in Warren, Michigan",
+        "zh": "密歇根州沃伦市美墨加协定庆祝活动"
+      },
+      "context": {
+        "en": "Trump joked about family ties while advocating the estate tax treatment of farms and small businesses.",
+        "zh": "谈到农场和小企业的遗产税待遇时，他拿家人之间的关系开起了玩笑。"
+      },
+      "topics": {
+        "en": [
+          "estate tax",
+          "inheritance",
+          "farm",
+          "family",
+          "heirs",
+          "taxes"
+        ],
+        "zh": [
+          "遗产税",
+          "继承",
+          "农场",
+          "家庭",
+          "继承人",
+          "税收"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2020-hello-space",
+      "english": "And hello, America’s future in space!",
+      "translation": "还有，你好，美国的太空未来！",
+      "speaker": "Mike Pence",
+      "kind": "speech",
+      "date": "2020-05-30",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-kennedy-space-center-cape-canaveral-fl/",
+      "document": {
+        "en": "Pence at Kennedy Space Center",
+        "zh": "彭斯在肯尼迪航天中心的讲话"
+      },
+      "context": {
+        "en": "Pence greeted NASA and SpaceX, then addressed the future itself after the launch.",
+        "zh": "载人飞船升空后，彭斯先向美国航天局和太空探索技术公司问好，接着向未来问好。"
+      },
+      "topics": {
+        "en": [
+          "space",
+          "nasa",
+          "spacex",
+          "future",
+          "launch"
+        ],
+        "zh": [
+          "太空",
+          "航天局",
+          "太空探索技术公司",
+          "未来",
+          "发射"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "space"
+    },
+    {
+      "id": "2018-space-force",
+      "english": "The time has come to establish the United States Space Force.",
+      "translation": "建立美国太空军的时候到了。",
+      "speaker": "Mike Pence",
+      "kind": "speech",
+      "date": "2018-08-09",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-future-u-s-military-space/",
+      "document": {
+        "en": "Pence on the future of the U.S. military in space",
+        "zh": "彭斯谈美军在太空的未来"
+      },
+      "context": {
+        "en": "Pence advocated creating a new branch in 2018, before it was established.",
+        "zh": "彭斯在五角大楼主张成立新军种。当时美国太空军尚未成立。"
+      },
+      "topics": {
+        "en": [
+          "space force",
+          "space",
+          "pentagon"
+        ],
+        "zh": [
+          "太空军",
+          "太空",
+          "五角大楼"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "space"
+    },
+    {
+      "id": "2018-space-peace",
+      "english": "America will always seek peace in space as on the Earth.",
+      "translation": "美国将始终在太空中寻求和平，正如在地球上一样。",
+      "speaker": "Mike Pence",
+      "kind": "speech",
+      "date": "2018-08-09",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-future-u-s-military-space/",
+      "document": {
+        "en": "Pence on the future of the U.S. military in space",
+        "zh": "彭斯谈美军在太空的未来"
+      },
+      "context": {
+        "en": "Pence went on to argue that strength was necessary for peace.",
+        "zh": "彭斯紧接着阐述了他的看法，认为和平必须以实力为后盾。"
+      },
+      "topics": {
+        "en": [
+          "space",
+          "peace",
+          "earth"
+        ],
+        "zh": [
+          "太空",
+          "和平",
+          "地球"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "space"
+    },
+    {
+      "id": "2020-comeback",
+      "english": "Three years ago, we launched the great American comeback.",
+      "translation": "三年前，我们开启了美国的伟大回归。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-04",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-3/",
+      "document": {
+        "en": "2020 State of the Union address",
+        "zh": "2020 年国情咨文"
+      },
+      "context": {
+        "en": "Trump opened his report to Congress with his assessment of his first three years in office.",
+        "zh": "向国会报告时，特朗普开篇概括了他对自己执政前三年的评价。"
+      },
+      "topics": {
+        "en": [
+          "state of the union",
+          "comeback",
+          "congress"
+        ],
+        "zh": [
+          "国情咨文",
+          "回归",
+          "国会"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2020-victories",
+      "english": "Members of Congress, we must never forget that the only victories that matter in Washington are victories that deliver for the American people.",
+      "translation": "各位国会议员，我们决不能忘记，在华盛顿，唯有让美国人民受益的胜利才有意义。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-04",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-3/",
+      "document": {
+        "en": "2020 State of the Union address",
+        "zh": "2020 年国情咨文"
+      },
+      "context": {
+        "en": "A direct appeal to Congress before the education section of the address.",
+        "zh": "这是转入教育议题之前，特朗普直接向国会议员发出的呼吁。"
+      },
+      "topics": {
+        "en": [
+          "state of the union",
+          "congress",
+          "washington",
+          "victory"
+        ],
+        "zh": [
+          "国情咨文",
+          "国会",
+          "华盛顿",
+          "胜利"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2020-canvas",
+      "english": "This nation is our canvas, and this country is our masterpiece.",
+      "translation": "这个国家是我们的画布，这片国土也是我们的杰作。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-04",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-3/",
+      "document": {
+        "en": "2020 State of the Union address",
+        "zh": "2020 年国情咨文"
+      },
+      "context": {
+        "en": "One of the metaphors in the closing passage of the address.",
+        "zh": "这是特朗普在国情咨文结尾描绘美国时使用的比喻之一。"
+      },
+      "topics": {
+        "en": [
+          "state of the union",
+          "canvas",
+          "masterpiece",
+          "art",
+          "metaphor"
+        ],
+        "zh": [
+          "国情咨文",
+          "画布",
+          "杰作",
+          "艺术",
+          "比喻"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2020-frontier",
+      "english": "Now we must embrace the next frontier, America’s manifest destiny in the stars.",
+      "translation": "现在我们必须拥抱下一个前沿，那就是美国在群星间的天定命运。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-02-04",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-state-union-address-3/",
+      "document": {
+        "en": "2020 State of the Union address",
+        "zh": "2020 年国情咨文"
+      },
+      "context": {
+        "en": "Trump was asking Congress to support space exploration. “Manifest destiny” echoes a historical expansionist slogan.",
+        "zh": "特朗普在争取国会支持太空探索。「天定命运」借用了美国历史上的扩张主义说法。"
+      },
+      "topics": {
+        "en": [
+          "state of the union",
+          "stars",
+          "space",
+          "manifest destiny",
+          "frontier"
+        ],
+        "zh": [
+          "国情咨文",
+          "星辰",
+          "太空",
+          "天定命运",
+          "前沿"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "space"
+    },
+    {
+      "id": "2020-constitution",
+      "english": "The Constitution is the ultimate defense of American liberty.",
+      "translation": "宪法是美国自由的最后一道防线。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-10-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-swearing-ceremony-honorable-amy-coney-barrett-associate-justice-supreme-court-united-states/",
+      "document": {
+        "en": "Swearing-in of Justice Amy Coney Barrett",
+        "zh": "大法官艾米·科尼·巴雷特宣誓就职仪式"
+      },
+      "context": {
+        "en": "Trump described his view of the Constitution before the swearing-in of Justice Barrett.",
+        "zh": "在巴雷特宣誓就任最高法院大法官前，特朗普阐述了他对宪法的看法。"
+      },
+      "topics": {
+        "en": [
+          "constitution",
+          "liberty",
+          "supreme court",
+          "barrett",
+          "law",
+          "at the white house"
+        ],
+        "zh": [
+          "宪法",
+          "自由",
+          "最高法院",
+          "巴雷特",
+          "法律",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2020-ginsburg",
+      "english": "It is highly fitting that Justice Barrett fills the seat of a true pioneer for women: Justice Ruth Bader Ginsburg.",
+      "translation": "由巴雷特大法官接替一位真正为女性开路的先驱——露丝·巴德·金斯伯格大法官——再合适不过了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-10-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-swearing-ceremony-honorable-amy-coney-barrett-associate-justice-supreme-court-united-states/",
+      "document": {
+        "en": "Swearing-in of Justice Amy Coney Barrett",
+        "zh": "大法官艾米·科尼·巴雷特宣誓就职仪式"
+      },
+      "context": {
+        "en": "Trump commented on the succession to Ginsburg’s seat on the Supreme Court.",
+        "zh": "特朗普评价巴雷特接替金斯伯格出任最高法院大法官一事。"
+      },
+      "topics": {
+        "en": [
+          "supreme court",
+          "barrett",
+          "ginsburg",
+          "women",
+          "justice",
+          "at the white house"
+        ],
+        "zh": [
+          "最高法院",
+          "巴雷特",
+          "金斯伯格",
+          "女性",
+          "大法官",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "politics"
+    },
+    {
+      "id": "2017-asia",
+      "english": "Last night, I returned from a historic 12-day trip to Asia.",
+      "translation": "昨晚，我结束了为期十二天的历史性亚洲之行，回到国内。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2017-11-15",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-trip-asia/",
+      "document": {
+        "en": "Report on a trip to Asia",
+        "zh": "亚洲之行回顾"
+      },
+      "context": {
+        "en": "Trump introduced his account of visiting five countries and attending regional summits.",
+        "zh": "特朗普以此开篇，回顾到访五国、出席地区峰会的行程。"
+      },
+      "topics": {
+        "en": [
+          "asia",
+          "trip",
+          "travel",
+          "summit",
+          "diplomacy",
+          "at the white house"
+        ],
+        "zh": [
+          "亚洲",
+          "出访",
+          "旅行",
+          "峰会",
+          "外交",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "diplomacy"
+    },
+    {
+      "id": "2017-reciprocity",
+      "english": "Fair and reciprocal trade — so important.",
+      "translation": "公平、互惠的贸易——太重要了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2017-11-15",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-trip-asia/",
+      "document": {
+        "en": "Report on a trip to Asia",
+        "zh": "亚洲之行回顾"
+      },
+      "context": {
+        "en": "Insisting on reciprocity in trade was his third stated goal for the Asia trip.",
+        "zh": "特朗普列举亚洲之行的目标，第三项是坚持贸易互惠。"
+      },
+      "topics": {
+        "en": [
+          "asia",
+          "trade",
+          "reciprocity",
+          "fairness",
+          "at the white house"
+        ],
+        "zh": [
+          "亚洲",
+          "贸易",
+          "互惠",
+          "公平",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2018-skills",
+      "english": "Whether you’re a high school student or a late-career worker, there has never been a better time to learn a trade, hone a skill, or pursue your dreams.",
+      "translation": "无论你是高中生，还是职业生涯接近尾声的劳动者，现在都是学门手艺、磨炼技能或追求梦想的最好时机。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2018-07-31",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-workforce-development-event/",
+      "document": {
+        "en": "Workforce development in Tampa",
+        "zh": "坦帕职业技能培养活动"
+      },
+      "context": {
+        "en": "Trump promoted vocational education for people at all stages of their careers.",
+        "zh": "特朗普在一所技术高中倡导面向各个职业阶段的职业教育。"
+      },
+      "topics": {
+        "en": [
+          "vocational education",
+          "skills",
+          "student",
+          "training",
+          "dreams"
+        ],
+        "zh": [
+          "职业教育",
+          "技能",
+          "学生",
+          "培训",
+          "梦想"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2018-made-in",
+      "english": "What do you like better? Made in the USA or Made in America?",
+      "translation": "你们更喜欢哪种说法？「Made in the USA」还是「Made in America」？",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2018-07-31",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-workforce-development-event/",
+      "document": {
+        "en": "Workforce development in Tampa",
+        "zh": "坦帕职业技能培养活动"
+      },
+      "context": {
+        "en": "At a technical high school he asked the audience to choose between two wordings for American-made goods.",
+        "zh": "在技术高中，他请听众在两种都表示「美国制造」的英文措辞中选一种。"
+      },
+      "topics": {
+        "en": [
+          "made in america",
+          "made in the usa",
+          "manufacturing",
+          "slogan"
+        ],
+        "zh": [
+          "美国制造",
+          "制造业",
+          "口号"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2019-press-access",
+      "english": "Don’t say I don’t give you access, right?",
+      "translation": "可别说我不给你提问的机会，对吧？",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-08-26",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-president-macron-france-joint-press-conference-biarritz-france/",
+      "document": {
+        "en": "Joint press conference with Emmanuel Macron",
+        "zh": "与埃马纽埃尔·马克龙举行的联合记者会"
+      },
+      "context": {
+        "en": "Trump joked as he gave PBS reporter Yamiche Alcindor a turn to ask a question.",
+        "zh": "特朗普让美国公共广播电视公司的记者亚米切·阿尔辛多提问时，开了这个玩笑。"
+      },
+      "topics": {
+        "en": [
+          "journalist",
+          "press conference",
+          "media",
+          "questions",
+          "pbs"
+        ],
+        "zh": [
+          "记者",
+          "记者会",
+          "媒体",
+          "提问",
+          "公共广播"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "media"
+    },
+    {
+      "id": "2019-corn",
+      "english": "Perhaps you may want to discuss the additional purchase of all of that corn, because we have a tremendous amount right now.",
+      "translation": "或许您愿意谈谈再买下那批玉米的事，因为我们现在的玉米实在太多了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-08-25",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-prime-minister-abe-japan-meeting-trade-biarritz-france/",
+      "document": {
+        "en": "Trade remarks with Shinzo Abe",
+        "zh": "与安倍晋三会谈后的贸易讲话"
+      },
+      "context": {
+        "en": "Trump invited Japan’s prime minister to discuss possible purchases of surplus American corn.",
+        "zh": "特朗普请日本首相谈谈增购美国过剩玉米的可能性。"
+      },
+      "topics": {
+        "en": [
+          "corn",
+          "japan",
+          "trade",
+          "abe",
+          "farm"
+        ],
+        "zh": [
+          "玉米",
+          "日本",
+          "贸易",
+          "安倍",
+          "农业"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "economy"
+    },
+    {
+      "id": "2019-private-sector",
+      "english": "And the Japanese private sector listens to the Japanese public sector very strongly. I’m not sure. It’s a little different than it is in our country perhaps.",
+      "translation": "日本的私营部门很听政府部门的话。我也说不准。也许跟我们国家有点不一样。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2019-08-25",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-prime-minister-abe-japan-meeting-trade-biarritz-france/",
+      "document": {
+        "en": "Trade remarks with Shinzo Abe",
+        "zh": "与安倍晋三会谈后的贸易讲话"
+      },
+      "context": {
+        "en": "Abe had emphasized private purchases of corn. Trump followed with his impression of Japanese business and government.",
+        "zh": "安倍刚强调购买玉米的是私营部门。特朗普接着谈了他对日本政商关系的印象。"
+      },
+      "topics": {
+        "en": [
+          "japan",
+          "trade",
+          "private sector",
+          "abe",
+          "government"
+        ],
+        "zh": [
+          "日本",
+          "贸易",
+          "私营部门",
+          "安倍",
+          "政府"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "diplomacy"
+    },
+    {
+      "id": "2020-infinity",
+      "english": "Before Operation Warp Speed, the typical timeframe for development and approval, as you know, could be infinity.",
+      "translation": "大家知道，在「曲速行动」之前，研发和审批通常可能要等到地老天荒。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-12-08",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-operation-warp-speed-vaccine-summit/",
+      "document": {
+        "en": "Operation Warp Speed vaccine summit",
+        "zh": "「曲速行动」疫苗峰会"
+      },
+      "context": {
+        "en": "Trump used hyperbole to contrast vaccine development timelines at the summit.",
+        "zh": "特朗普在峰会上用夸张的说法对比疫苗研发和审批耗时。"
+      },
+      "topics": {
+        "en": [
+          "vaccine",
+          "warp speed",
+          "approval",
+          "health",
+          "infinity"
+        ],
+        "zh": [
+          "疫苗",
+          "曲速行动",
+          "审批",
+          "健康",
+          "无穷"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "life"
+    },
+    {
+      "id": "2020-leak",
+      "english": "It’s amazing how you leave those rooms and about 10 seconds later — there wasn’t even time for a leak — they were on the call.",
+      "translation": "真神了，你刚走出会议室大约十秒钟——根本来不及泄密——他们就已经接入电话会议了。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2020-12-08",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-operation-warp-speed-vaccine-summit/",
+      "document": {
+        "en": "Operation Warp Speed vaccine summit",
+        "zh": "「曲速行动」疫苗峰会"
+      },
+      "context": {
+        "en": "He joked about the press joining what he described as somewhat secret conference calls with governors.",
+        "zh": "他说和州长们的电话会议多少有些保密，又打趣记者也会接进来。"
+      },
+      "topics": {
+        "en": [
+          "press",
+          "media",
+          "leak",
+          "governors",
+          "conference call"
+        ],
+        "zh": [
+          "记者",
+          "媒体",
+          "泄密",
+          "州长",
+          "电话会议"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "media"
+    },
+    {
+      "id": "2025-drill",
+      "english": "We will drill, baby, drill.",
+      "translation": "我们要钻井，宝贝，放手钻吧。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2025-01-20",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "document": {
+        "en": "2025 Inaugural Address",
+        "zh": "2025 年就职演说"
+      },
+      "context": {
+        "en": "Trump had just announced his intention to declare a national energy emergency. The repetition echoes an oil drilling slogan.",
+        "zh": "特朗普刚刚表示将宣布国家能源紧急状态，随即化用了鼓励石油开采的口号。"
+      },
+      "topics": {
+        "en": [
+          "energy",
+          "oil",
+          "drilling",
+          "inauguration",
+          "slogan"
+        ],
+        "zh": [
+          "能源",
+          "石油",
+          "钻井",
+          "就职演说",
+          "口号"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "environment"
+    },
+    {
+      "id": "2025-ambition",
+      "english": "Ambition is the lifeblood of a great nation, and, right now, our nation is more ambitious than any other.",
+      "translation": "雄心是伟大国家的命脉，而此时此刻，我们的国家比任何国家都更有雄心。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2025-01-20",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "document": {
+        "en": "2025 Inaugural Address",
+        "zh": "2025 年就职演说"
+      },
+      "context": {
+        "en": "Trump linked his proposed mission to Mars to his vision of national ambition.",
+        "zh": "特朗普讲完设想中的载人火星任务，接着谈他心目中的国家抱负。"
+      },
+      "topics": {
+        "en": [
+          "ambition",
+          "inauguration",
+          "nation"
+        ],
+        "zh": [
+          "雄心",
+          "就职演说",
+          "国家"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2017-forgotten",
+      "english": "The forgotten men and women of our country will be forgotten no longer.",
+      "translation": "我们国家那些被遗忘的男男女女，将不再被遗忘。",
+      "speaker": "Donald J. Trump",
+      "kind": "prepared",
+      "date": "2017-01-20",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/the-inaugural-address/",
+      "document": {
+        "en": "2017 Inaugural Address · prepared text",
+        "zh": "2017 年就职演说 · 预备讲稿"
+      },
+      "context": {
+        "en": "The published text prepared for the first inauguration describes a transfer of power to the people.",
+        "zh": "第一次就职典礼的预备讲稿在此谈到把权力交还给人民。"
+      },
+      "topics": {
+        "en": [
+          "forgotten",
+          "inauguration",
+          "people"
+        ],
+        "zh": [
+          "遗忘",
+          "就职演说",
+          "人民"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2017-patriotism",
+      "english": "When you open your heart to patriotism, there is no room for prejudice.",
+      "translation": "当你敞开心扉、心怀爱国之情，偏见就没有了容身之处。",
+      "speaker": "Donald J. Trump",
+      "kind": "prepared",
+      "date": "2017-01-20",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/the-inaugural-address/",
+      "document": {
+        "en": "2017 Inaugural Address · prepared text",
+        "zh": "2017 年就职演说 · 预备讲稿"
+      },
+      "context": {
+        "en": "In the prepared inaugural text, this introduces an appeal for solidarity across differences.",
+        "zh": "在就职预备讲稿中，此句引出跨越分歧、团结一心的呼吁。"
+      },
+      "topics": {
+        "en": [
+          "patriotism",
+          "prejudice",
+          "inauguration",
+          "unity"
+        ],
+        "zh": [
+          "爱国心",
+          "爱国之情",
+          "偏见",
+          "就职演说",
+          "团结"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2021-debate",
+      "english": "Shutting down free and open debate violates our core values and most enduring traditions.",
+      "translation": "扼杀自由而公开的辩论，违背了我们的核心价值观和最悠久的传统。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2021-01-19",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-farewell-address-nation/",
+      "document": {
+        "en": "Farewell Address to the Nation",
+        "zh": "向全国发表的告别演说"
+      },
+      "context": {
+        "en": "In his farewell address Trump argued against political censorship and blacklisting.",
+        "zh": "特朗普在告别演说中反对政治审查和列黑名单的做法。"
+      },
+      "topics": {
+        "en": [
+          "debate",
+          "censorship",
+          "free speech",
+          "farewell",
+          "at the white house"
+        ],
+        "zh": [
+          "辩论",
+          "审查",
+          "言论自由",
+          "告别",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "media"
+    },
+    {
+      "id": "2021-heroes",
+      "english": "No nation can long thrive that loses faith in its own values, history, and heroes, for these are the very sources of our unity and our vitality.",
+      "translation": "一个国家若对自己的价值观、历史和英雄失去信心，就无法长久繁荣，因为它们正是我们团结和活力的源泉。",
+      "speaker": "Donald J. Trump",
+      "kind": "speech",
+      "date": "2021-01-19",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-farewell-address-nation/",
+      "document": {
+        "en": "Farewell Address to the Nation",
+        "zh": "向全国发表的告别演说"
+      },
+      "context": {
+        "en": "Trump described what he viewed as the basis for a shared national identity.",
+        "zh": "特朗普阐述他所理解的共同国家认同的根基。"
+      },
+      "topics": {
+        "en": [
+          "heroes",
+          "values",
+          "history",
+          "unity",
+          "farewell",
+          "at the white house"
+        ],
+        "zh": [
+          "英雄",
+          "价值观",
+          "历史",
+          "团结",
+          "告别",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2025-multiple-straws",
+      "english": "Paper straws are more expensive than plastic straws, and often force users to use multiple straws.",
+      "translation": "纸吸管比塑料吸管贵，而且常常让人不得不用上好几根。",
+      "speaker": "The White House",
+      "kind": "institutional",
+      "date": "2025-02-10",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/fact-sheets/2025/02/fact-sheet-president-donald-j-trump-ends-the-procurement-and-forced-use-of-paper-straws/",
+      "document": {
+        "en": "Fact sheet on federal purchases of paper straws",
+        "zh": "关于联邦政府采购纸吸管的情况说明"
+      },
+      "context": {
+        "en": "The White House gave its cost argument for a change in federal purchasing policy. This is institutional text.",
+        "zh": "白宫在说明联邦采购政策变动时提出了这一成本理由。这是机构文件中的表述。"
+      },
+      "topics": {
+        "en": [
+          "paper straw",
+          "straw",
+          "plastic",
+          "procurement",
+          "cost"
+        ],
+        "zh": [
+          "纸吸管",
+          "吸管",
+          "塑料",
+          "采购",
+          "成本"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "environment"
+    },
+    {
+      "id": "2026-oval-office",
+      "english": "The Proclamation proclaims the Oval Office, the Outer Oval Office, and the Cabinet Room as the Oval Office National Monument under the Antiquities Act.",
+      "translation": "公告依据《古迹法》，宣布将椭圆形办公室、椭圆形办公室外间和内阁会议室划为椭圆形办公室国家纪念地。",
+      "speaker": "The White House",
+      "kind": "institutional",
+      "date": "2026-11-05",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-establishes-the-oval-office-as-a-national-monument/",
+      "document": {
+        "en": "Fact sheet on the Oval Office National Monument",
+        "zh": "有关椭圆形办公室国家纪念地的情况说明"
+      },
+      "context": {
+        "en": "The White House listed the three rooms in its summary of the designation.",
+        "zh": "白宫在概述这项指定时，逐一列出涉及的三个房间。"
+      },
+      "topics": {
+        "en": [
+          "oval office",
+          "cabinet",
+          "monument",
+          "antiquities act"
+        ],
+        "zh": [
+          "椭圆形办公室",
+          "内阁",
+          "纪念地",
+          "古迹法"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "presidency"
+    },
+    {
+      "id": "2026-wildfire",
+      "english": "Protracted litigation created legal uncertainty and regulatory requirements that have tied the hands of those who put their lives at risk fighting wildfire under the most difficult conditions.",
+      "translation": "旷日持久的诉讼带来了法律上的不确定性和监管要求，束缚了那些在最艰苦的条件下冒着生命危险扑救野火的人的手脚。",
+      "speaker": "The White House",
+      "kind": "institutional",
+      "date": "2026-11-10",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-advances-wildfire-suppression/",
+      "document": {
+        "en": "Fact sheet on wildfire suppression",
+        "zh": "有关扑救野火的情况说明"
+      },
+      "context": {
+        "en": "The White House argued for easing permit requirements for aerial fire retardant.",
+        "zh": "白宫以此说明其主张放宽空投阻燃剂许可要求的理由。"
+      },
+      "topics": {
+        "en": [
+          "wildfire",
+          "firefighters",
+          "forest",
+          "litigation",
+          "permits"
+        ],
+        "zh": [
+          "野火",
+          "消防员",
+          "森林",
+          "诉讼",
+          "许可"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "environment"
+    },
+    {
+      "id": "2026-john-wayne",
+      "english": "The Order directs the Secretary of the Interior to rename Santiago Peak in California to “John Wayne Peak”.",
+      "translation": "该命令指示内政部长将加州的圣地亚哥峰更名为「约翰·韦恩峰」。",
+      "speaker": "The White House",
+      "kind": "institutional",
+      "date": "2026-12-04",
+      "publisher": "The White House",
+      "platform": "WhiteHouse.gov",
+      "source": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-preserves-american-icon-john-waynes-legacy-against-radicals-who-seek-to-tear-down-american-culture/",
+      "document": {
+        "en": "Fact sheet on naming landmarks for John Wayne",
+        "zh": "有关以约翰·韦恩命名地标的情况说明"
+      },
+      "context": {
+        "en": "The White House described a directive to honor the actor. This sentence refers to the mountain, not the national forest.",
+        "zh": "白宫介绍纪念这位演员的更名指令。此句说的是山峰，文件另有一段谈及国家森林。"
+      },
+      "topics": {
+        "en": [
+          "john wayne",
+          "mountain",
+          "california",
+          "actor",
+          "cinema"
+        ],
+        "zh": [
+          "约翰·韦恩",
+          "山峰",
+          "加州",
+          "演员",
+          "电影"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-12"
+      },
+      "section": "life"
     }
   ]
 }

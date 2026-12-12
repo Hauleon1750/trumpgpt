@@ -1,3 +1,5 @@
+import {citationParts,copyText} from "./citation.mjs";
+import {loadCollection,search} from "./archive-data.mjs";
 import {modes, createResponder, transcript} from "./comedy.mjs";
 import {variants, displayText, preferredLanguage} from "./locale.mjs";
 
@@ -43,7 +45,67 @@ function setStatus(text) {
   renderText($("notice"), text);
 }
 
-function showMessage({user, text, preset}) {
+// Opt in per fictional turn. Keep each result separate and tied to the original question.
+let catalogue;
+function relatedPanel(message) {
+  const panel = element("aside","related-panel");
+  const button = element("button","related-toggle");
+  button.type = "button";
+  function refresh() {
+    const row = message.related;
+    panel.replaceChildren(button);
+    button.setAttribute("aria-expanded",String(!!row));
+    renderText(button,row ? "Hide real quote" : "Find a related quote");
+    if (!row) {
+      if (message.reason) {
+        const hint = element("p","related-hint");
+        hint.setAttribute("role","status");
+        renderText(hint,message.reason);
+        panel.append(hint);
+      }
+      return;
+    }
+    const note = element("section","related-quote");
+    const parts = citationParts(row,language);
+    const source = element("a","",parts.source + " ↗");
+    source.href = row.source;
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    note.append(element("strong","",parts.heading),element("blockquote","",parts.excerpt),
+      element("strong","",parts.byline),element("p","",parts.context),source);
+    panel.append(note);
+  }
+  button.onclick = async () => {
+    if (message.related) {
+      delete message.related;
+      refresh();
+      return;
+    }
+    button.disabled = true;
+    try {
+      catalogue ??= loadCollection();
+      const [row] = search(await catalogue,message.question);
+      if (row) {
+        message.related = row;
+        delete message.reason;
+      } else message.reason = "No verified match in the archive.";
+    } catch {
+      catalogue = null;
+      message.reason = "Archive unavailable.";
+    } finally {
+      button.disabled = false;
+    }
+    if (panel.isConnected) {
+      refresh();
+      panel.scrollIntoView({block:"nearest"});
+    } else renderThread();
+  };
+  refresh();
+  return panel;
+}
+
+function showMessage(message) {
+  const {user, text, preset} = message;
   const row = element("div", user ? "msg user" : "msg");
   const avatar = element("span", "avatar");
   avatar.setAttribute("aria-hidden", "true");
@@ -54,6 +116,7 @@ function showMessage({user, text, preset}) {
   const body = element("p", "answer");
   renderText(body, text, !user || preset === true);
   content.append(who, body);
+  if (message.question) content.append(relatedPanel(message));
   row.append(avatar, content);
   $("thread").append(row);
 }
@@ -92,7 +155,7 @@ function submit(question, preset = false) {
     return;
   }
   setStatus("");
-  for (const message of [{user:true, text, preset}, {user:false, text:answer(current, text)}]) {
+  for (const message of [{user:true, text, preset}, {user:false, text:answer(current, text), question:text}]) {
     histories[current].push(message);
     showMessage(message);
   }
@@ -170,22 +233,8 @@ $("question").onkeydown = event => {
 
 $("copyBtn").onclick = async () => {
   const text = transcript(current, histories[current], language);
-  try {
-    await navigator.clipboard.writeText(text);
-  } catch {
-    const field = element("textarea", "sr");
-    field.value = text;
-    document.body.append(field);
-    field.select();
-    let copied = false;
-    try { copied = document.execCommand("copy"); } catch {}
-    field.remove();
-    $("copyBtn").focus();
-    if (!copied) {
-      window.prompt(displayText("Copy this fictional transcript to share on X.", language), text);
-      return;
-    }
-  }
+  if (!await copyText(text,displayText("Copy this conversation.",language))) return;
+  $("copyBtn").focus();
   setStatus("Conversation copied. Ready to paste into X.");
 };
 

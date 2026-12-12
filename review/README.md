@@ -1,6 +1,27 @@
 # 总统言论档案馆的来源与审核
 
-本分支的静态发布目录为 `docs/`。首批 12 条短引文来自 7 份白宫原始文献，包括特朗普讲话实录 8 条、署名预备讲稿 2 条、彭斯讲话实录 1 条、白宫机构文件 1 条。核验的是文字、日期、归属和语境；文献中的政策主张仍属于其发表者。
+V1.3 的 60 条节选对应 27 份白宫文献。核验范围包括连续原文、发表日期、文献身份、发言人和上下文。政策主张仍属于发表者。英文保留原文用词及标点，中文为本站译文。首批 12 条保留原 ID 和核验日期。
+
+| 归属及类型 | V1.2 | 本次新增 | 合计 |
+| --- | ---: | ---: | ---: |
+| 特朗普讲话实录 | 8 | 38 | 46 |
+| 特朗普预备讲稿 | 2 | 2 | 4 |
+| 彭斯讲话实录 | 1 | 4 | 5 |
+| 白宫机构文件 | 1 | 4 | 5 |
+| 总计 | 12 | 48 | 60 |
+
+新增节选涉及 24 份文献，41 条来自美国国家档案馆保存的特朗普首届政府白宫旧站，7 条来自现行白宫网站。全库按平台分别为 50 条和 10 条。政府文献以发布机构作为账号，NARA 是保存机构。没有将社交账号转发、记者提问或会谈对方的回答归为总统本人发言。
+
+### 地点核对
+
+检索用的 `at the white house` 和「在白宫」标签只用于核实到现场的讲话。10 份实录中的 23 条符合这一条件。四次火鸡赦免仪式的地点均为玫瑰园。其余依据为告别演说的白宫署地、州长晚宴的东厅、两场椭圆形办公室讲话、外交接待室的亚洲之行回顾，以及巴雷特宣誓就职仪式上总统明确提到的现场地点。新记录须核对地点后再加标签，不能从网页域名推断地点。
+
+### 2026-12-12 两条线索复核
+
+- 爱国者与共产主义者能否兼得。检索了白宫站内两种语序，对照[忠诚与法律日文告](https://www.whitehouse.gov/briefings-statements/2026/05/presidential-message-on-loyalty-and-law-day-u-s-a/)、[古巴独立日文告](https://www.whitehouse.gov/briefings-statements/2026/05/presidential-message-on-cuban-independence-day/)和[反共产主义周公告](https://www.whitehouse.gov/presidential-actions/2026/11/anti-communism-week-2026/)。这些原件不能确认该措辞或署名。2017 年就职预备稿谈爱国心与偏见的句子是另一段文字。
+- 引进第三世界与成为第三世界。白宫站内搜索后核对了 [2025-12-01](https://www.whitehouse.gov/releases/2025/12/yes-theres-something-wrong-with-walz-and-it-cost-taxpayers-1-billion/) 和 [2025-12-05](https://www.whitehouse.gov/releases/2025/12/this-is-who-democrats-like-tim-walz-are-defending/) 两篇机构文章。有关移民政策的文字没有给出该线索所指的完整表述。
+
+本次没有取得可核对两条线索的原帖或个人署名实录。两条均留待核实，不进入公开 JSON、推荐或问答。检索测试中相关输入仅用于验证空结果。
 
 ## 来源与账号
 
@@ -18,18 +39,39 @@
 
 公开嵌入是展示工具。X 的程序化读取另有开发者授权、额度和计费规则。本分支没有定时任务、社交数据抓取、隐藏接口或账号凭据。[X API 计费文档](https://docs.x.com/x-api/getting-started/pricing)
 
-## 候选到发布
+2026-12-12 核对 X 帮助页，公开的 @WhiteHouse、@POTUS 和 @realDonaldTrump 主页在符合 X 条款、帖子公开且平台可用时均适用公开时间线组件。应用只提供 @WhiteHouse 的按需组件，其他账号提供直达链接。独立页框限制脚本访问父页面。脚本错误和加载超时会提示用户，始终可直接访问官方链接。跨域组件内部的登录墙、空数据或限流未必能检测，应用不会自动重试。浏览器测试使用本地模拟的加载、拦截和 HTTP 429 响应，不代表实时服务可用。
 
-1. 编辑将候选资料留在发布目录之外，例如本地 `review/candidates/`。记录永久链接、发言当日身份、原文所在段落或视频时间码、发布账号及平台、日期和权利依据。候选、待核实与撤回内容均不进入发布库。
-2. 人工打开原件，核对讲话者与引用层级。转发应找到首发与原作者；引述他人需回到他人的一手材料。分别识别讲话实录、预备讲稿和机构文件。初版只接受这三类已审核白宫文献。未能确认的记录继续待核实。
-3. 选一段连续短引文，保留原词、标点、时态和指代。逐条对照中文译文，补足理解所需的场合、所指和笑点背景。复核是否会将预测当成结果，或将机构意见归给总统。
-4. 把审核过的文献登记在 `review/sources.json`，记录署名依据、日期、类型与使用规则。将审核后的单条记录加入 `docs/data/quotes.json`；保留既有 ID。每条含 `english`、`translation`、`speaker`、`publisher`、`platform`、`kind`、`date`、`source`、双语 `document/context/topics` 和 `verification.status/checked`。政府网站记录用发布机构名作为账号字段。
-5. 运行下列检查并审阅 Git 差异。联网复核只读取清单中已收录的官方文献，每个 URL 读取一次，检查文字、日期和文献身份标记。脚本只报告结果，不能自动授予已核实状态。数据或界面更新时递增 `docs/sw.js` 的缓存版本。
-6. 发现来源更正或失效时复核对应记录；无法复核则从发布 JSON 移出并在审核记录中注明原因，更新缓存版本。未来如获准接入稳定官方接口，收集器只能向候选区写入，沿用相同人工流程。
+## 本地候选审核
+
+只使用 Node.js 标准库。在仓库根目录运行。候选和私有证明材料放在已忽略的 `review/candidates/`，不要把私人截图、令牌、查询签名或未授权材料放到公开文件中。只有 `docs/` 是 Pages 发布目录，仓库其他已提交的文件同样公开。
+
+1. 在本地新建 `review/candidates/in.json`，格式为 JSON 数组或含 `records` 数组的对象。参照 [正式数据](../docs/data/quotes.json) 的字段录入，删除 `verification`。可以不填 `id`，首次导入按来源与规范化原文生成稳定 ID，后续保留它。输入必须含英文原文、中文译文、日期、发言人、发布账号或机构、平台、HTTPS 原始链接、文献类型、栏目和双语标题、语境、关键词。栏目键见 [sections](../docs/archive-data.mjs)。
+2. 文献类型包括讲话实录 `speech`、预备讲稿 `prepared`、机构文件 `institutional`。个人发布 `personal`、职务账号 `office`、转发 `repost`、其他发言 `other` 仅可作为候选。仅有截图时先留存本机，找到永久链接再导入。核实发言当天身份、账号控制者、首发者、转发层级、原文所在段落或时间码及使用权。不可将机构评论、标注不清的视频或他人引述作为总统本人讲话。
+3. 导入对整批执行字段和重复检查。新记录统一为 `candidate`，输入中的审核状态和凭证一律丢弃。重复导入同一 ID、改标点或换大小写都不会产生第二条。导出文件用于备份和交换，重新导入会重新待审。空队列的公开导出应与原始库一致。
 
 ```sh
-node --test tests/*.test.mjs
-python3 scripts/verify-sources.py
-# 可选浏览器回归，需 Python Playwright 和 Chromium
-python3 tests/archive_browser.py
+mkdir -p review/candidates
+# 先在本地准备 in.json
+node scripts/review.mjs import review/candidates/in.json
+node scripts/review.mjs list
+node scripts/review.mjs export > review/candidates/backup.json
 ```
+
+4. 人工逐条复核一句或一段连续短引文，最长 35 个英文词、350 字符。检查上下段、反讽、所指与中文译文，不能把预测写成事实。确认为可用的政府文献后，在 [来源台账](sources.json) 登记原始 URL、发言人、类型、日期、发布机构、保存平台、署名依据和版权说明链接。当前只允许已审定的两类政府网站路径。若平台日后开放合法渠道，收集器也只能写入候选区。
+5. 使用真实 ID 和核验日运行批准命令。审核摘要绑定当前条目和文献台账，用来发现审核后意外变动，不能替代人工判断。批准后为 `verified`，仍只保存在本机。撤回命令也适用于正式库中已有的 ID。状态为 `withdrawn` 的条目从下次公开导出中移除，撤回原因保留在本地。修正待审条目时，先备份队列，在候选文件中保留原 ID 和待审状态，不要手改已通过的审核摘要。
+
+```sh
+node scripts/review.mjs approve ID YYYY-MM-DD
+# 仅在需要撤回时使用
+node scripts/review.mjs withdraw ID "撤回原因"
+```
+
+6. `build` 仅向标准输出写入审核后的馆藏。务必先输出到临时文件，直接重定向至正式 JSON 会提前截断原文件。联网复核按唯一 URL 读取所列政府文献，检查署名、日期、连续原文及最近的发言人标记。若发现差异、访问限制或无法核实的内容，停止发布并人工处理，不自动重试或改写原文。通过后审阅差异，再手工更新正式 JSON、缓存版本，完成测试和分支审核。工具本身不会提交、推送或部署。
+
+```sh
+node scripts/review.mjs build > review/candidates/proposed.json
+python3 scripts/verify-sources.py review/candidates/proposed.json
+git diff --no-index docs/data/quotes.json review/candidates/proposed.json
+```
+
+`git diff --no-index` 发现差异时返回 1。正式库更新后执行[项目回归检查](../README.md)，确认收藏 ID、搜索和离线使用保持正常。提交前检查暂存列表，排除本地审核目录。
