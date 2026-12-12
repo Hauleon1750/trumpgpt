@@ -49,6 +49,16 @@
     ["2017 讲话实录 就业",null],
     ["白宫机构文件 2025 吸管 成本","2025-multiple-straws"]
   ],
+  "whiteHouse": [
+    ["特朗普在白宫谈过火星吗？",null],
+    ["白宫官网有没有特朗普关于火星的讲话？","2025-mars"],
+    ["2019 特朗普在白宫谈火鸡 面包","2019-bread-and-butter"],
+    ["特朗普在白宫谈过纸吸管吗？",null],
+    ["白宫官网有没有彭斯关于火星的讲话？",null],
+    ["Did Trump mention Mars on the White House website?","2025-mars"],
+    ["Did Trump mention Mars at the White House?",null],
+    ["White House fact sheet on straws and packaging","2025-paper-straws"]
+  ],
   "miss": [
     ["谁发明了量子计算机？",null],
     ["marshmallows",null],

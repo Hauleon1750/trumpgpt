@@ -27,6 +27,21 @@ for (const [group,queries] of Object.entries(cases)) {
     }
   });
 }
+test("White House as a place, publishing platform or institution", () => {
+  const events = search(records,"特朗普在白宫谈过火鸡吗？");
+  assert.ok(events.length > 0);
+  assert.ok(events.every(r => r.speaker === "Donald J. Trump" && r.kind === "speech" &&
+    r.source.includes("turkey-pardoning-ceremony")));
+  assert.deepEqual(search(records,"What did Trump say at the White House about turkeys?"),events);
+  const [mars] = search(records,"白宫官网有没有特朗普关于火星的讲话？");
+  assert.equal(mars.id,"2025-mars");
+  assert.equal(mars.platform,"WhiteHouse.gov");
+  assert.equal(mars.speaker,"Donald J. Trump");
+  const statements = search(records,"白宫文件提到过纸吸管吗？");
+  assert.equal(statements.length,2);
+  assert.ok(statements.every(r => r.speaker === "The White House" && r.kind === "institutional"));
+  assert.deepEqual(search(records,"在白宫文件中提到过纸吸管吗？"),statements);
+});
 test("all complete original excerpts and translations resolve back to the same ID", () => {
   for (const r of records) {
     for (const body of [r.english,r.translation]) assert.equal(search(records,body)[0]?.id,r.id);

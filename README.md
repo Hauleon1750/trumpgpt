@@ -2,7 +2,11 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
-## V1.3 开发分支
+## v1.3.0 · Presidential Archives Expansion
+
+2026-12-12 发布。本次从 12 条扩充到 60 条，加入中英检索、同主题追问、本地收藏及候选审核工具。喜剧与档案引文独立署名。保留 V1.2 的 36 条喜剧答复和语言偏好。
+
+检索时区分讲话地点、发布平台与机构署名。例如，「在白宫」只匹配已经核对现场的讲话，「白宫官网」限定 WhiteHouse.gov，「白宫文件」限定机构文件。火星演说的实录在白宫官网，但讲话地点为美国国会大厦。
 
 [手机馆藏](review/previews/mobile.png) · [中文问答](review/previews/ask.png) · [桌面馆藏](review/previews/desktop.png) · [资料来源与审核工具](review/README.md)
 
@@ -21,7 +25,7 @@
 python3 -m http.server 8000 --directory docs
 ```
 
-下面的检查依次使用 Node.js 22.8+、Python Playwright 与 Chromium、Python 标准库。浏览器回归在本机的临时目录中用 Git 提取 V1.2 的 `docs` 以检查升级，因此要有基准提交 `896d7e6`。最后一个命令联网核对已登记政府文献，不连接社交平台。
+下面的检查依次使用 Node.js 22.8+、Python Playwright 与 Chromium、Python 标准库。浏览器回归在本机的临时目录中用 Git 提取 V1.2 的 `docs` 以检查升级，因此要有基准提交 `896d7e6`。若已安装 Playwright WebKit，也可运行 `ARCHIVE_BROWSER=webkit python3 tests/archive_browser.py`。两种引擎都会在断开本地服务器后检查离线使用。X 模拟只在 Chromium 执行。最后一个命令联网核对已登记政府文献，不连接社交平台。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
@@ -29,10 +33,14 @@ python3 tests/archive_browser.py
 python3 scripts/verify-sources.py
 ```
 
-[检索测试集](tests/queries.json)含 56 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 60 对原文与译文、追问、审核和导出。
+[检索测试集](tests/queries.json)含 64 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 60 对原文与译文、追问、审核和导出。
 
 ## 发布与手机验收
 
-本分支仅供审核。[正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
+[正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。获准发布后，在已安装 V1.2 的 iPhone 联网打开一次，等更新后关闭再重开，核对 60 条及语言偏好。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。在已安装 V1.2 的 iPhone 联网打开一次，等更新后关闭再重开，核对 60 条及语言偏好。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+
+### V1.2 回退路径
+
+V1.2 基线为 `896d7e6060b528a3b736d3381decec96301f4efb`。在 `main` 仍为该发布合并提交时，如需回退，可使用 `git revert -m 1 v1.3.0` 新增一个还原提交。核对 `git diff --exit-code 896d7e6 HEAD -- docs` 及回归结果，再按原流程推送。无需强制推送或改写标签。回退后联网重开，检查缓存返回 V1.2。

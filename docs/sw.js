@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = "trumpgpt:" + encodeURIComponent(scope) + ":";
-const version = prefix + "v1.3-archives-1";
+const version = prefix + "v1.3.0";
 const files = ["./", "./index.html", "./style.css", "./app.js", "./archives.html", "./x-feed.html", "./archives.css", "./archives.mjs", "./archive-data.mjs", "./search.mjs", "./citation.mjs", "./assets/files.svg", "./data/quotes.json", "./comedy.mjs", "./locale.mjs", "./manifest.webmanifest", "./assets/press-mics.png", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {

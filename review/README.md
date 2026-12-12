@@ -12,6 +12,10 @@ V1.3 的 60 条节选对应 27 份白宫文献。核验范围包括连续原文�
 
 新增节选涉及 24 份文献，41 条来自美国国家档案馆保存的特朗普首届政府白宫旧站，7 条来自现行白宫网站。全库按平台分别为 50 条和 10 条。政府文献以发布机构作为账号，NARA 是保存机构。没有将社交账号转发、记者提问或会谈对方的回答归为总统本人发言。
 
+### 地点核对
+
+检索用的 `at the white house` 和「在白宫」标签只用于核实到现场的讲话。10 份实录中的 23 条符合这一条件。四次火鸡赦免仪式的地点均为玫瑰园。其余依据为告别演说的白宫署地、州长晚宴的东厅、两场椭圆形办公室讲话、外交接待室的亚洲之行回顾，以及巴雷特宣誓就职仪式上总统明确提到的现场地点。新记录须核对地点后再加标签，不能从网页域名推断地点。
+
 ### 2026-12-12 两条线索复核
 
 - 爱国者与共产主义者能否兼得。检索了白宫站内两种语序，对照[忠诚与法律日文告](https://www.whitehouse.gov/briefings-statements/2026/05/presidential-message-on-loyalty-and-law-day-u-s-a/)、[古巴独立日文告](https://www.whitehouse.gov/briefings-statements/2026/05/presidential-message-on-cuban-independence-day/)和[反共产主义周公告](https://www.whitehouse.gov/presidential-actions/2026/11/anti-communism-week-2026/)。这些原件不能确认该措辞或署名。2017 年就职预备稿谈爱国心与偏见的句子是另一段文字。

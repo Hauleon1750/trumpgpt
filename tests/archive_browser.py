@@ -1,4 +1,4 @@
-"""Local Chromium regression. No outgoing X requests or live services required."""
+"""Local mobile regression. Set ARCHIVE_BROWSER=webkit to exercise Playwright WebKit."""
 import functools
 import http.server
 import json
@@ -14,6 +14,9 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / 'docs/data/quotes.json').read_text())['records']
+# Approximate the iPhone 13 mini's CSS viewport in a desktop engine, not native Safari.
+MINI = {'width':375,'height':812}
+MOBILE = dict(viewport=MINI, device_scale_factor=3, has_touch=True, is_mobile=True)
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -21,21 +24,49 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def exercise(browser,url):
-    context = browser.new_context(viewport={'width':390,'height':844}, has_touch=True, is_mobile=True)
+def disconnect(server,context):
+    # Stop the origin. WebKit's protocol-level offline emulation can block
+    # SW requests too, so only Chromium also emulates navigator.onLine=false.
+    server.shutdown()
+    server.server_close()
+    if context.browser.browser_type.name == 'chromium':
+        context.set_offline(True)
+
+
+def exercise(browser,url,server):
+    context = browser.new_context(**MOBILE)
     page = context.new_page()
     page.set_default_timeout(5000)
     page.add_init_script("""Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>window.copied=text}})""")
     errors, outbound = [], []
     page.on('pageerror', lambda err: errors.append(str(err)))
     context.on('request', lambda req: outbound.append(req.url) if urlsplit(req.url).hostname != '127.0.0.1' else None)
-    context.route('https://**', lambda route: route.abort())
+    mock_feed = browser.browser_type.name == 'chromium'
+    if mock_feed:
+        context.route('https://**', lambda route: route.abort())
     loc = page.locator
     def click(selector):
         loc(selector).first.click()
     def enter(selector,question):
         loc(selector).fill(question)
         loc(selector).press('Enter')
+    def ime_enter(selector,question):
+        # Synthetic IME events cover composing Enter and the legacy 229 fallback.
+        field = loc(selector)
+        field.focus()
+        field.evaluate("""(el, text) => {
+            el.dispatchEvent(new CompositionEvent('compositionstart', {bubbles:true}));
+            el.value = text;
+            el.dispatchEvent(new InputEvent('input', {bubbles:true,data:text,isComposing:true}));
+            for (const [isComposing,keyCode] of [[true,13],[false,229]]) {
+                const key = new KeyboardEvent('keydown',{key:'Enter',isComposing,keyCode,bubbles:true,cancelable:true});
+                if (!el.dispatchEvent(key) || el.value !== text) throw Error('IME Enter triggered submission');
+            }
+            el.dispatchEvent(new CompositionEvent('compositionend', {bubbles:true,data:text}));
+        }""",question)
+        expect(field).to_have_value(question)
+        field.press('Enter')
+        expect(field).to_have_value('')
     def layout():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), page.viewport_size
     page.goto(url)
@@ -45,7 +76,7 @@ def exercise(browser,url):
     expect(loc('#count')).to_have_text(str(len(CATALOG)))
     assert not outbound
     for width in (320, 375, 390, 412, 430, 768, 900, 1280):
-        page.set_viewport_size({'width':width,'height':844})
+        page.set_viewport_size(MINI if width == MINI['width'] else {'width':width,'height':844})
         for lang in ('en','zh','both'):
             click('[data-lang="'+lang+'"]')
             layout()
@@ -63,6 +94,8 @@ def exercise(browser,url):
     layout()
     links = loc('#results article').evaluate_all("items=>items.map(a=>[a.dataset.id,a.querySelector('a').href])")
     assert dict(links)=={r['id']:r['source'] for r in CATALOG}
+    page.set_viewport_size(MINI)
+    assert page.evaluate('[innerWidth,innerHeight,devicePixelRatio]') == [375,812,3]
     click('#random')
     expect(loc('#results article')).to_have_count(1)
     pick = loc('#results article').get_attribute('data-id')
@@ -70,6 +103,7 @@ def exercise(browser,url):
     click('[data-lang="en"]')
     expect(loc('#results article')).to_have_attribute('data-id',pick)
     click('#saved-tab')
+    expect(loc('#saved-tab')).to_have_attribute('aria-current','page')
     page.reload()
     expect(loc('#results article')).to_have_attribute('data-id',pick)
     click('.bookmark')
@@ -79,6 +113,9 @@ def exercise(browser,url):
     click('#filters')
     for field,value in [('speaker','Mike Pence'),('year','2020'),('section','space'),('kind','speech'),('platform','Trump White House Archives (NARA)')]:
         loc('#'+field).select_option(value)
+        layout()
+    for width in (320,430,375):
+        page.set_viewport_size({'width':width,'height':MINI['height']})
         layout()
     expect(loc('#results article')).to_have_count(3)
     click('#reset')
@@ -92,26 +129,29 @@ def exercise(browser,url):
     assert 'Mike Pence' in text and '中文译文' in text and 'https://' in text and 'Unofficial AI Satire' in text
     assert not outbound
     print('PASS eight viewport widths, three languages, five filters, all citation links, random, persistence, copy.')
-    # Simulate a network failure and a rate limit, never requesting X.
-    widget = 'https://platform.x.com/widgets.js'
-    click('#load-feed')
-    expect(loc('#feed-status')).to_contain_text('X did not load')
-    expect(loc('#feed-box iframe')).to_have_count(0)
-    expect(loc('.dispatch-actions a')).to_have_attribute('href', 'https://x.com/WhiteHouse')
-    assert outbound == [widget], outbound
-    context.route(widget,lambda route:route.fulfill(status=429,body=''))
-    click('#load-feed')
-    expect(loc('#feed-status')).to_contain_text('X did not load')
-    assert outbound == [widget,widget]
-    context.route(widget,lambda route:route.fulfill(content_type='application/javascript',body="""
-      document.querySelector('.twitter-timeline').after(document.createElement('iframe'));
-      twttr._e.forEach(cb=>cb({events:{bind:(event,fn)=>fn()}}));"""))
-    click('#load-feed')
-    expect(page.frame_locator('#feed-box iframe').locator('iframe')).to_have_count(1)
-    expect(loc('#feed-status')).to_contain_text('sign-in screen')
+    # WebKit can send sandboxed frame requests outside Playwright routing.
+    # Exercise the X mocks only on Chromium. Never open the widget on WebKit.
+    if mock_feed:
+        widget = 'https://platform.x.com/widgets.js'
+        click('#load-feed')
+        expect(loc('#feed-status')).to_contain_text('X did not load')
+        expect(loc('#feed-box iframe')).to_have_count(0)
+        expect(loc('.dispatch-actions a')).to_have_attribute('href', 'https://x.com/WhiteHouse')
+        assert outbound == [widget], outbound
+        context.route(widget,lambda route:route.fulfill(status=429,body=''))
+        click('#load-feed')
+        expect(loc('#feed-status')).to_contain_text('X did not load')
+        assert outbound == [widget,widget]
+        context.route(widget,lambda route:route.fulfill(content_type='application/javascript',body="""
+          document.querySelector('.twitter-timeline').after(document.createElement('iframe'));
+          twttr._e.forEach(cb=>cb({events:{bind:(event,fn)=>fn()}}));"""))
+        click('#load-feed')
+        expect(page.frame_locator('#feed-box iframe').locator('iframe')).to_have_count(1)
+        expect(loc('#feed-status')).to_contain_text('sign-in screen')
     click('#ask-tab')
     expect(loc('#feed-box iframe')).to_have_count(0)
-    for query in ('谁谈过重新计票？','这次量子纠缠实验是谁做的？','特朗普谈纸吸管'):
+    ime_enter('#query','谁谈过重新计票？')
+    for query in ('这次量子纠缠实验是谁做的？','特朗普谈纸吸管'):
         enter('#query',query)
     thread = loc('#archive-thread')
     expect(thread.locator('article')).to_have_count(1)
@@ -127,8 +167,9 @@ def exercise(browser,url):
     expect(thread.locator('.translation')).to_have_count(0)
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('!!navigator.serviceWorker.controller')
-    context.set_offline(True)
-    page.goto(url+'archives.html?launch=home#ask')
+    disconnect(server,context)
+    response = page.goto(url+'archives.html?launch=home#ask')
+    assert response.from_service_worker
     expect(loc('[data-lang="en"]')).to_have_attribute('aria-pressed','true')
     enter('#query','What did the White House say about straws?')
     expect(thread.locator('.speaker')).to_have_text('The White House')
@@ -138,17 +179,19 @@ def exercise(browser,url):
     enter('#query','还有其他类似的话吗？')
     expect(thread).to_contain_text('No more verified matches')
     click('#browse-tab')
-    click('#load-feed')
-    expect(loc('#feed-status')).to_contain_text('needs a connection')
+    if mock_feed:
+        click('#load-feed')
+        expect(loc('#feed-status')).to_contain_text('needs a connection')
+        print('PASS X consent, failure, 429, render, unload and offline handling.')
     expect(loc('#count')).to_have_text(str(len(CATALOG)))
-    print('PASS X consent, failure, 429, render, unload, attribution, misses and offline follow-ups.')
+    print('PASS attribution, misses and offline follow-ups.')
     page.goto(url)
     click('[data-lang="both"]')
     for mode in ('qa','press','crisis'):
         click('[data-mode="'+mode+'"]')
         click('#prompts button')
         expect(loc('#thread .msg')).to_have_count(3)
-        enter('#question','谁提到真空？')
+        ime_enter('#question','谁提到真空？')
         expect(loc('#thread .msg')).to_have_count(5)
         loc('.related-toggle').last.click()
         expect(loc('.related-quote')).to_contain_text('Mike Pence')
@@ -169,10 +212,10 @@ def exercise(browser,url):
     expect(loc('#ask')).to_be_visible()
     assert not errors, errors
     context.close()
-    print('PASS offline home launch, three comedy modes, separated citations, bilingual copy, archive entry.')
+    print('PASS 375x812 DPR 3, synthetic IME, offline launch, three comedy modes, citations, bilingual copy, archive entry.')
 
 
-def upgrade(browser,url,served):
+def upgrade(browser,url,server,served):
     # Boot the actual 1.2 site at the same Pages subpath, then switch the local server to this branch.
     base = '896d7e6060b528a3b736d3381decec96301f4efb'
     old = served.parent/'v12'
@@ -186,11 +229,14 @@ def upgrade(browser,url,served):
         os.utime(dest,(stamp,stamp))
     served.unlink()
     served.symlink_to(old,target_is_directory=True)
-    context = browser.new_context()
+    context = browser.new_context(**MOBILE)
     page = context.new_page()
     page.goto(url+'archives.html')
     expect(page.locator('#results article')).to_have_count(12)
     page.locator('[data-lang="zh"]').click()
+    # V1.2 saved only the language. Seed a compatible bookmark to exercise retention.
+    page.evaluate("""localStorage.setItem('trumpgpt.archives.saved',JSON.stringify(['2018-carrots-recount']))""")
+    previous_storage = page.evaluate('Object.entries(localStorage).sort()')
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('!!navigator.serviceWorker.controller')
     page.evaluate('caches.open("unrelated-local-cache")')
@@ -213,17 +259,29 @@ def upgrade(browser,url,served):
     }""")
     page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
     keys = page.evaluate('caches.keys()')
-    assert any(k.endswith('v1.3-archives-1') for k in keys), keys
+    assert any(k.endswith(':v1.3.0') for k in keys), keys
     assert not any('v1.2-' in k for k in keys), keys
     assert 'unrelated-local-cache' in keys
-    context.set_offline(True)
+    disconnect(server,context)
     page.reload()
     expect(page.locator('#count')).to_have_text(str(len(CATALOG)))
     expect(page.locator('[data-lang="zh"]')).to_have_attribute('aria-pressed','true')
+    assert page.evaluate('Object.entries(localStorage).sort()') == previous_storage
+    page.locator('#saved-tab').click()
+    expect(page.locator('#saved-tab')).to_have_attribute('aria-current','page')
+    expect(page.locator('#results article')).to_have_count(1)
+    expect(page.locator('#results article')).to_have_attribute('data-id','2018-carrots-recount')
+    page.locator('#browse-tab').click()
+    expect(page.locator('#browse-tab')).to_have_attribute('aria-current','page')
     page.locator('#search').fill('红酒')
     expect(page.locator('#results article')).to_have_attribute('data-id','2019-french-wine')
+    for query,author in [('特朗普在白宫谈过火鸡吗？','唐纳德·特朗普'),
+                         ('白宫官网有没有特朗普关于火星的讲话？','唐纳德·特朗普'),
+                         ('白宫文件提到过纸吸管吗？','白宫')]:
+        page.locator('#search').fill(query)
+        expect(page.locator('#results .speaker').first).to_have_text(author)
     context.close()
-    print('PASS installed 1.2 → 1.3, offline reload, Chinese preference and unrelated cache isolation.')
+    print('PASS installed 1.2 → 1.3.0, offline search, Chinese preference, seeded bookmark and unrelated cache isolation.')
 
 
 if __name__ == '__main__':
@@ -231,13 +289,16 @@ if __name__ == '__main__':
         served = Path(directory)/'trumpgpt'
         served.symlink_to(ROOT/'docs',target_is_directory=True)
         handler = functools.partial(Handler,directory=directory)
-        with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
-            threading.Thread(target=server.serve_forever,daemon=True).start()
-            try:
-                browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
-                url = f'http://127.0.0.1:{server.server_port}/trumpgpt/'
-                exercise(browser,url)
-                upgrade(browser,url,served)
-                browser.close()
-            finally:
-                server.shutdown()
+        if os.environ.get('ARCHIVE_BROWSER') == 'webkit':
+            browser = playwright.webkit.launch(executable_path=playwright.webkit.executable_path)
+        else:
+            browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
+        print('Engine',browser.browser_type.name,browser.version)
+        for check,args in [(exercise,()),(upgrade,(served,))]:
+            with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
+                threading.Thread(target=server.serve_forever,daemon=True).start()
+                try:
+                    check(browser,f'http://127.0.0.1:{server.server_port}/trumpgpt/',server,*args)
+                finally:
+                    server.shutdown()
+        browser.close()

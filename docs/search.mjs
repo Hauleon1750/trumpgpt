@@ -52,17 +52,21 @@ function index(records) {
 
 export function filterRecords(records,filters = {}) {
   return records.filter(row => (!filters.year || row.date.startsWith(filters.year)) &&
+    (!filters.venue || row.topics.en.includes(filters.venue)) &&
     ["section","speaker","kind","platform"].every(field => !filters[field] || row[field] === filters[field]));
 }
 
+// Resolve the publishing site and explicit locations before the institutional speaker.
+// A WhiteHouse.gov transcript can describe a speech delivered elsewhere.
 const constraints = [
-  ["platform","WhiteHouse.gov",/\bwhitehouse gov\b|白宫官网/g],
+  ["platform","WhiteHouse.gov",/\b(?:whitehouse gov|(?:the )?(?:official )?white house (?:official )?(?:website|site))\b|白宫(?:官网|官方网站|网站)上?/g],
+  ["venue","at the white house",/\b(?:at|in|inside) (?:the )?white house\b(?! (?:fact sheets?|statements?))|在\s*(?:美国)?白宫(?!的?(?:文件|声明|机构文件|情况说明))/g],
   ["speaker","Donald J. Trump",/\b(?:donald (?:j )?)?trump\b|唐纳德 特朗普|特朗普|川普/g],
   ["speaker","Mike Pence",/\b(?:mike )?pence\b|迈克 彭斯|彭斯|彭思/g],
   ["speaker","The White House",/\b(?:the )?white house\b|白宫/g],
   ["kind","prepared",/\bprepared (?:text|remarks|speech)\b|预备讲稿|预先撰写|预备稿|讲稿/g],
   ["kind","speech",/\b(?:transcripts?|spoken remarks)\b|讲话实录|演讲实录|实录/g],
-  ["kind","institutional",/\b(?:fact sheets?|institutional|statements?)\b|机构文件|情况说明|文件|声明/g],
+  ["kind","institutional",/\b(?:fact sheets?|institutional|statements?)\b|(?:机构文件|情况说明|文件|声明)中?/g],
   ["platform","Trump White House Archives (NARA)",/\bnara\b|国家档案馆/g]
 ];
 const commonEnglish = /\b(?:a|an|and|about|any|archive|also|related|topic|during|are|at|by|can|could|did|do|does|ever|find|for|from|give|has|have|he|his|i|in|is|it|me|mention(?:ed)?|of|on|or|please|planet|talking|discuss(?:ed|ing)?|policy|policies|reference|presidents?|vice|quote[s]?|quotation[s]?|remarks|said|say|says|show|some|spoke|speech|talk(?:ed)?|tell|that|the|there|to|us|was|what|when|where|which|who|why|with|wrote|you)\b/g;

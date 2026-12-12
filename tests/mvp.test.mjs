@@ -57,7 +57,7 @@ test("service worker installs local assets, serves an offline launch, and isolat
     match(request) {return entries.get(request.url || request);}
   };
   const caches = {
-    open: async () => cache, keys: async () => [prefix + "v1.3-archives-1", prefix + "v1.2-archives-1", prefix + "v1.1", prefix + "v1", "other-project"],
+    open: async () => cache, keys: async () => [prefix + "v1.3.0", prefix + "v1.2-archives-1", prefix + "v1.1", prefix + "v1", "other-project"],
     delete: async key => deleted.push(key)
   };
   const self = {registration:{scope}, skipWaiting() {}, clients:{claim() {}}, addEventListener(type,fn){handlers[type] = fn;}};

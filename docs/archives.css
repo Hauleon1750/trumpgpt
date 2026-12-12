@@ -158,6 +158,10 @@ html[data-language="both"] .archive .cn-title { font-size:.47em; margin-top:8px;
   .archive #ask { padding-top:12px; }
   .archive #more { margin-top:5px; }
 }
+/* Leave room for the selected bilingual value and WebKit's native arrow. */
+@media(max-width:480px) {
+  #filter-fields { grid-template-columns:minmax(0,1fr); }
+}
 @media(max-width:365px) {
   .archive h2 { font-size:18px; }
   .archive h2 .variant + .variant { font-size:13px; }
