@@ -1,2 +1,6 @@
 /review/candidates/
 __pycache__/
+# Browser downloads may hold unpublished candidates and private attachments.
+trumpgpt-candidates-*.json
+trumpgpt-review-*.json
+trumpgpt-PRIVATE-backup-*.json

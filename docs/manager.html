@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f6ef">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./manager.css">
+  <title>Archive Desk · TrumpGPT</title>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="drawer" viewBox="0 0 24 24"><path d="M3 10h5l1 3h6l1-3h5v10H3zM3 10l3-6h12l3 6M9 7h6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6V4h8l2 3h10v13H2zM2 10h20"/></symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="m3 17 6-6 5 5 3-3 4 4"/><circle cx="15" cy="9" r="1"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<div id="paper">
+  <header class="masthead">
+    <a class="brand" href="./">Trump<span>GPT</span></a>
+    <div class="languages" role="group" aria-label="Display language / 显示语言">
+      <button data-lang="en" lang="en">English</button><button data-lang="both" lang="zh-Hans">中英对照</button><button data-lang="zh" lang="zh-Hans">中文</button>
+    </div>
+  </header>
+  <noscript>This local editor needs JavaScript. 请启用 JavaScript 后使用本地编辑器。</noscript>
+  <div id="storage-error" class="warning" role="alert" hidden></div>
+  <nav id="navigation" aria-label="Archive Desk / 档案管理中心">
+    <button data-view="queue" aria-current="page"><svg><use href="#drawer"/></svg><span data-zh="队列">Queue</span></button>
+    <button id="new" disabled><svg><use href="#plus"/></svg><span data-zh="新增">New</span></button>
+    <button data-view="sources"><svg><use href="#guide"/></svg><span data-zh="来源">Sources</span></button>
+    <button data-view="files"><svg><use href="#folder"/></svg><span data-zh="文件">Files</span></button>
+  </nav>
+  <main>
+    <section id="queue" aria-labelledby="title">
+      <div class="hero">
+        <div>
+          <a href="./archives.html" class="catalog"><span aria-hidden="true">←</span> <span id="published"></span></a>
+          <h1 id="title"><span lang="en">Archive <em>Desk</em></span><span lang="zh-Hans">档案管理中心</span></h1>
+        </div>
+        <img src="./assets/card-file.svg" alt="" width="220" height="172">
+      </div>
+      <div class="ledger" id="counts" role="group" aria-label="Candidate queues / 候选队列"></div>
+      <div class="tools">
+        <label class="search">
+          <svg aria-hidden="true"><use href="#lens"/></svg>
+          <input id="search" type="search" autocomplete="off" maxlength="240" aria-label="Search candidates / 搜索候选">
+        </label>
+        <button id="filters" aria-expanded="false" aria-controls="facets"><svg><use href="#tune"/></svg><span data-zh="筛选">Filter</span></button>
+      </div>
+      <div id="facets" class="grid" hidden>
+        <label><span data-zh="进度">Progress</span><select id="queue-state"></select></label>
+        <label><span data-zh="栏目">Section</span><select id="queue-section"></select></label>
+        <label><span data-zh="平台">Platform</span><select id="queue-platform"></select></label>
+        <label><span data-zh="文献类型">Type</span><select id="queue-kind"></select></label>
+        <button id="reset" class="text" data-zh="清除筛选">Clear filters</button>
+      </div>
+      <div class="list-head">
+        <h2 id="list-title"></h2>
+        <button id="select-all" class="text" hidden></button>
+      </div>
+      <div id="cards"></div>
+      <div id="empty" hidden>
+        <h3 id="empty-title"></h3><p id="empty-tip"></p>
+        <button id="start" class="primary"></button>
+      </div>
+      <button id="purge" class="danger wide" data-zh="永久清空回收站" hidden>Empty all trash permanently</button>
+      <button id="more" class="wide" data-zh="显示更多" hidden>Show more</button>
+      <div class="shortcuts">
+        <button id="withdrawn"></button>
+        <button id="trash"></button>
+      </div>
+    </section>
+    <section id="sources" class="chapter" aria-labelledby="sources-title" hidden>
+      <h1 id="sources-title" data-zh="来源导航">Source guide</h1>
+      <p data-zh="打开外部网页需联网。核对发表日期、账号身份和原始发言人，区分转发与原话。">External sites need a connection. Check dates, account roles and the original speaker before citing a repost.</p>
+      <div class="directory">
+        <a href="https://x.com/WhiteHouse" target="_blank" rel="noopener noreferrer"><strong>X · @WhiteHouse</strong><span data-zh="白宫机构账号，可能发布他人言论。">White House institutional account. Posts can quote others.</span></a>
+        <a href="https://x.com/POTUS" target="_blank" rel="noopener noreferrer"><strong>X · @POTUS</strong><span data-zh="总统职务账号，随政府交接。">Office of the President, transferred between administrations.</span></a>
+        <a href="https://x.com/realDonaldTrump" target="_blank" rel="noopener noreferrer"><strong>X · @realDonaldTrump</strong><span data-zh="特朗普个人账号，发布者与实际发言人仍需分辨。">Trump’s personal account. Check who actually spoke.</span></a>
+        <a href="https://truthsocial.com/@realDonaldTrump" target="_blank" rel="noopener noreferrer"><strong>Truth Social · @realDonaldTrump</strong><span data-zh="特朗普个人账号，留意转发与引用。">Trump’s personal account. Distinguish reposts and quotations.</span></a>
+        <a href="https://www.whitehouse.gov/" target="_blank" rel="noopener noreferrer"><strong>WhiteHouse.gov</strong><span data-zh="现任政府官网，区分讲话实录、预备讲稿和机构文件。">Current White House site. Separate transcripts, prepared text and institutional documents.</span></a>
+        <a href="https://www.archives.gov/presidential-libraries" target="_blank" rel="noopener noreferrer"><strong data-zh="美国国家档案馆">National Archives</strong><span data-zh="历届总统档案入口。档案保存机构与原发布者可能不同。">Presidential libraries. The custodian may differ from the publisher.</span></a>
+      </div>
+      <a class="link" href="./archives.html#dispatch" data-zh="前往档案馆的白宫 X 动态 →">White House feed in the archives →</a>
+    </section>
+    <section id="files" class="chapter" aria-labelledby="files-title" hidden>
+      <h1 id="files-title" data-zh="文件与备份">Files &amp; backups</h1>
+      <p id="usage"></p>
+      <section class="file-block">
+        <h2 data-zh="完整本地备份">Full backup</h2>
+        <p data-zh="包含全部候选、回收站、私人备注和截图。文件未加密，请自行妥善保存，勿公开分享。">Includes all candidates, trash, private notes and images. Store this unencrypted file privately.</p>
+        <button id="backup" class="primary" data-zh="导出完整备份" disabled>Export full backup</button>
+      </section>
+      <section class="file-block">
+        <h2 data-zh="导入或恢复">Import or restore</h2>
+        <p data-zh="选择 JSON 文件，先预览再写入。普通候选按草稿导入。私有备份可恢复本地进度。">Preview JSON before saving. Candidate files start as drafts. Private backups restore local progress.</p>
+        <label class="picker"><input id="import-file" type="file" accept=".json,application/json" disabled><span data-zh="选择 JSON 文件">Choose JSON file</span></label>
+        <p class="small" data-zh="最多 500 条，本机备份总量上限 32 MiB。">Up to 500 records and 32 MiB per local backup.</p>
+        <p id="file-status" role="status"></p>
+        <div id="preview" hidden>
+          <h3 id="preview-title"></h3><p id="preview-info"></p>
+          <button class="text" id="include-distinct" data-zh="一并勾选不同 ID 的相似条目" hidden>Include similar items with distinct IDs</button>
+          <div id="incoming"></div>
+          <div class="row">
+            <button id="cancel-import" data-zh="取消">Cancel</button>
+            <button class="primary" id="apply-import"></button>
+          </div>
+        </div>
+      </section>
+      <section class="file-block">
+        <h2 data-zh="提交人工审核">Manual review</h2>
+        <p data-zh="在队列勾选候选，导出审核包或复制 Codex 任务。正式入库仍须单独核对原始文献和引用权限，再走发布流程。">Select candidates in the queue to export a review packet or copy a Codex task. Publication requires a separate source and rights review and release.</p>
+        <button class="text" id="to-queue" data-zh="前往队列 →">Go to queue →</button>
+      </section>
+    </section>
+    <aside id="privacy">
+      <strong data-zh="仅存本机">On this device</strong>
+      <p data-zh="本页无账号保护，不上传、不发布。清除网站数据、卸载应用或系统回收空间都可能导致资料丢失。请定期导出备份。">No account protection, upload or publishing. Clearing site data, uninstalling the app or storage eviction can erase candidates. Export backups regularly.</p>
+      <a href="#files" data-zh="备份与恢复 →">Backup &amp; restore →</a>
+    </aside>
+    <footer><span data-zh="非官方 AI 讽刺作品 · 喜剧回答均为虚构。候选未经核实。">Unofficial AI Satire · Comedy answers are fictional. Candidates are unverified.</span></footer>
+  </main>
+</div>
+
+<div id="selection" hidden>
+  <button id="cancel-selection" aria-label="Clear selection / 取消选择"><svg><use href="#close"/></svg></button>
+  <span id="selected-count"></span><button class="primary" id="export" data-zh="导出与审核">Export &amp; review</button>
+</div>
+<div id="flash" role="status" hidden></div>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="dialog-bar">
+    <button id="leave" aria-label="Close / 关闭"><svg><use href="#close"/></svg></button>
+    <h2 id="editor-title"></h2>
+    <button class="primary" id="save" data-zh="保存">Save</button>
+  </div>
+  <div class="edit-body">
+    <div class="edit-info"><div id="editor-language"></div><span id="save-state" role="status"></span></div>
+    <div id="editor-message" role="alert" hidden></div>
+    <p id="inline-error" class="danger small" hidden></p>
+    <div id="duplicate" class="warning" hidden>
+      <p id="duplicate-detail"></p>
+      <label class="check"><input id="keep" type="checkbox"><span data-zh="已核对，保留为独立记录">Keep as a separate record</span></label>
+    </div>
+    <div class="form-section">
+      <label for="source" data-zh="原始链接">Original link</label>
+      <div class="row">
+        <input type="url" id="source" name="source" autocomplete="off" placeholder="https://" inputmode="url" spellcheck="false" autocapitalize="off" autofocus>
+        <button id="paste" data-zh="粘贴">Paste</button>
+      </div>
+      <p id="recognition" class="small"></p>
+      <div class="photo-tools">
+        <label class="picker"><input id="screenshot" type="file" accept="image/png,image/jpeg"><svg><use href="#picture"/></svg><span id="add-photo"></span></label>
+        <button id="remove-photo" class="text danger" data-zh="移除" hidden>Remove</button>
+      </div>
+      <img id="photo" alt="Local screenshot / 本机截图" hidden>
+      <p class="small" data-zh="只存链接或截图即可。PNG / JPEG，最多 5 MiB。截图仅供参考，不能证明真伪。">Start with a link or screenshot. PNG / JPEG up to 5 MiB. Images alone cannot verify a quote.</p>
+      <label><span data-zh="本地进度">Local progress</span><select id="state"></select></label>
+    </div>
+    <div class="form-section">
+      <label><span data-zh="英文原文">English excerpt</span><textarea id="english" rows="3" lang="en" autocomplete="off" spellcheck="false"></textarea></label>
+      <p id="length" class="small"></p>
+      <label><span data-zh="中文译文">Chinese translation</span><textarea id="translation" rows="3" lang="zh-Hans" autocomplete="off"></textarea></label>
+    </div>
+    <details id="attribution"><summary data-zh="署名与出处">Attribution &amp; source</summary>
+      <div class="grid">
+        <label><span data-zh="发言人或机构">Speaker or institution</span><input id="speaker" autocomplete="off"></label>
+        <label><span data-zh="发布账号或机构">Publishing account</span><input id="publisher" autocomplete="off"></label>
+        <label><span data-zh="发表日期">Date published</span><input id="date" type="date"></label>
+        <label><span data-zh="平台">Platform</span><input id="platform" autocomplete="off"></label>
+        <label><span data-zh="文献类型">Document type</span><select id="kind"></select></label>
+        <label><span data-zh="栏目">Section</span><select id="section"></select></label>
+      </div>
+    </details>
+    <details id="context-fields"><summary data-zh="文献、语境与关键词">Document, context &amp; topics</summary>
+      <div class="grid">
+        <label><span data-zh="文献英文标题">English title</span><input id="document-en" autocomplete="off"></label>
+        <label><span data-zh="文献中文标题">Chinese title</span><input id="document-zh" autocomplete="off"></label>
+        <label><span data-zh="英文上下文">English context</span><textarea id="context-en" rows="3" autocomplete="off"></textarea></label>
+        <label><span data-zh="中文上下文">Chinese context</span><textarea id="context-zh" rows="3" autocomplete="off"></textarea></label>
+        <label><span data-zh="英文关键词">English topics</span><input id="topics-en" autocomplete="off"></label>
+        <label><span data-zh="中文关键词">Chinese topics</span><input id="topics-zh" autocomplete="off"></label>
+      </div>
+      <p class="small" data-zh="关键词请用逗号分隔。">Separate keywords with commas.</p>
+    </details>
+    <div class="form-section">
+      <label><span data-zh="核验备注 · 私人">Verification notes · private</span><textarea id="note" rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+      <p class="small" data-zh="截图与私人备注只随私有备份导出。待提交审核仍属未核实候选。">Only private backups include notes and images. Ready for review still means unverified.</p>
+    </div>
+    <div class="row" id="edit-actions">
+      <button id="delete" class="danger" data-zh="移到回收站">Move to trash</button>
+      <button id="export-one" data-zh="导出此条">Export record</button>
+    </div>
+    <button class="primary wide" id="done" data-zh="保存并返回队列">Save &amp; return to queue</button>
+  </div>
+</dialog>
+
+<dialog id="outbox" aria-labelledby="outbox-title">
+  <div class="dialog-bar"><h2 id="outbox-title" data-zh="导出与审核">Export &amp; review</h2><button id="close-outbox" aria-label="Close / 关闭"><svg><use href="#close"/></svg></button></div>
+  <div class="edit-body">
+    <p id="export-info"></p><div id="outgoing"></div>
+    <p data-zh="请先检查链接与文字。以下导出和复制均排除截图及私人备注，不会自动发送。">Check the links and text. The actions below exclude images and private notes. Nothing is sent automatically.</p>
+    <button id="export-candidates" class="wide" data-zh="导出候选 JSON">Export candidate JSON</button>
+    <p id="review-help"></p>
+    <button id="export-review" class="primary wide" data-zh="导出审核包">Export review packet</button>
+    <p id="task-help"></p>
+    <button id="copy-task" class="wide" data-zh="复制 Codex 审核任务">Copy Codex review task</button>
+    <p id="export-status" role="status"></p>
+    <label id="manual-copy" hidden><span data-zh="请长按全选并复制">Select all and copy manually</span><textarea id="task" readonly rows="5"></textarea></label>
+    <hr>
+    <button id="private-selection" class="text" data-zh="另存私有备份，含截图和备注">Private copy with images and notes</button>
+  </div>
+</dialog>
+<script type="module" src="./manager.mjs"></script>
+</body>
+</html>

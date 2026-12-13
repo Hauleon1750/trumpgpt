@@ -2,6 +2,16 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
+## v1.4.0 · 档案管理中心
+
+2026-12-13 发布。[打开管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [浏览正式档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [返回喜剧问答](https://hauleon1750.github.io/trumpgpt/)
+
+在「真实言论」页点「管理」，可以先存链接或截图，随后补齐原文、中文译文和出处。按进度、栏目、类型或平台整理候选。勾选后可导出审核包或复制 Codex 核实任务，网站不会自动发送。公开问答仍只检索已审核的 60 条引言。
+
+**请定期导出私有备份。** 候选保存在当前浏览器的 IndexedDB 中，没有账号保护或云端同步。截图和核验备注只随明确确认的私有备份导出，该文件未加密。清除网站数据、卸载应用或系统回收空间可能导致资料丢失。初次联网完成缓存后可离线使用。
+
+[手机操作与八张预览](review/manager.md) · [版本更新记录](CHANGELOG.md) · [三轮验收记录](review/V1.4-progress.md) · [人工审核流程](review/README.md#本地候选审核)
+
 ## v1.3.0 · Presidential Archives Expansion
 
 2026-12-12 发布。本次从 12 条扩充到 60 条，加入中英检索、同主题追问、本地收藏及候选审核工具。喜剧与档案引文独立署名。保留 V1.2 的 36 条喜剧答复和语言偏好。
@@ -25,13 +35,16 @@
 python3 -m http.server 8000 --directory docs
 ```
 
-下面的检查依次使用 Node.js 22.8+、Python Playwright 与 Chromium、Python 标准库。浏览器回归在本机的临时目录中用 Git 提取 V1.2 的 `docs` 以检查升级，因此要有基准提交 `896d7e6`。若已安装 Playwright WebKit，也可运行 `ARCHIVE_BROWSER=webkit python3 tests/archive_browser.py`。两种引擎都会在断开本地服务器后检查离线使用。X 模拟只在 Chromium 执行。最后一个命令联网核对已登记政府文献，不连接社交平台。
+自动化检查使用 Node.js 22.8+、Python 3、Python Playwright 和系统 Chromium。升级测试从 Git 临时提取 V1.2 和 V1.3 的静态文件，需要有 `896d7e6` 和 `c050449` 的本地历史。浏览器测试默认使用 Chromium，也可在安装 Playwright WebKit 后为每条 Python 测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
 python3 tests/archive_browser.py
-python3 scripts/verify-sources.py
+python3 tests/manager_browser.py
+python3 tests/manager_journey.py
 ```
+
+管理页测试自带独立的本机服务器和全新浏览器环境。首次使用测试可通过 `MANAGER_PREVIEWS` 指定输出目录，仅使用演示材料。若日后编辑正式库，另外运行 `python3 scripts/verify-sources.py` 联网核对已登记政府原件。该命令不连接社交平台。
 
 [检索测试集](tests/queries.json)含 64 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 60 对原文与译文、追问、审核和导出。
 
@@ -39,8 +52,19 @@ python3 scripts/verify-sources.py
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。在已安装 V1.2 的 iPhone 联网打开一次，等更新后关闭再重开，核对 60 条及语言偏好。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。从 V1.3.0 升级时，先联网打开一次，等更新后关闭再重开，核对 60 条、收藏、语言偏好和「管理」入口。不要清除网站数据。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
 
-### V1.2 回退路径
+### 回退到 V1.3.0
 
-V1.2 基线为 `896d7e6060b528a3b736d3381decec96301f4efb`。在 `main` 仍为该发布合并提交时，如需回退，可使用 `git revert -m 1 v1.3.0` 新增一个还原提交。核对 `git diff --exit-code 896d7e6 HEAD -- docs` 及回归结果，再按原流程推送。无需强制推送或改写标签。回退后联网重开，检查缓存返回 V1.2。
+回退基线为标签 `v1.3.0`，提交 `c0504490435fafa663a29d0344c01a330189d65f`。先提醒使用者从「文件」导出完整备份并核对文件。回退后管理入口暂时消失。**不要删除 IndexedDB、清除站点数据或要求用户卸载应用。** 同一设备、同一浏览器存储与同一安装路径恢复兼容版本后可以继续读取保留的候选，仍须防范系统回收和用户清理。
+
+仅当干净工作区的 `main` 指向 `v1.4.0` 合并提交时，下列步骤才直接适用。若已有后续提交，先逐项审阅差异。使用还原提交，保留 V1.4 对私有导出文件的忽略规则及 X 组件的隔离检查。旧版组件页在单独访问时可能以站点自身权限加载第三方脚本。
+
+```sh
+git revert --no-commit -m 1 v1.4.0
+git restore --source=v1.4.0 --staged --worktree -- .gitignore docs/x-feed.html
+git diff --cached --name-only v1.3.0
+git diff --cached --check
+```
+
+相对 `v1.3.0` 应只有 `.gitignore` 和 `docs/x-feed.html` 两处差异。核对 V1.3 的聊天、检索、旧版缓存与数据保留后，提交还原并按既有流程推送 `main`，无需改写分支历史或标签。恢复 V1.4 时还原该回退提交并重新验证。切换版本只更新当前应用的静态缓存。
