@@ -1,6 +1,6 @@
-import {packet, reviewTask, states} from "./manager-data.mjs";
+import {packet, reviewModes, reviewTask, states} from "./manager-data.mjs";
 import {backup, backupSize, MAX_FILE, parseFile, previewImport} from "./manager-files.mjs";
-import {$, conflictText, description, message, node, say} from "./manager-ui.mjs";
+import {$, conflictText, description, message, node, options, say} from "./manager-ui.mjs";
 
 const privacy = () => say(
   "Include private notes, screenshots and their metadata in an unencrypted file? Keep it off public sites.",
@@ -66,8 +66,8 @@ export function transfers(app) {
       say("For independent review only. This does not publish anything.","仅供人工复核，不会发布。");
     taskText = "";
     try {
-      taskText = reviewTask(selected);
-      $("task-help").textContent = reason ? say("You can still copy a source-check task.","有公开链接的在办候选可以先复制核实任务。") : "";
+      taskText = reviewTask(selected,{mode:$("task-mode").value});
+      $("task-help").textContent = reason ? say("You can start a check with the link alone.","有公开链接即可先发起查证。") : "";
     } catch (error) { $("task-help").textContent = message(error); }
     $("copy-task").disabled = !taskText;
   }
@@ -208,12 +208,20 @@ export function transfers(app) {
     }
   };
 
+  $("task-mode").onchange = () => {
+    $("manual-copy").hidden = true;
+    $("task").value = "";
+    status("export-status");
+    exportView();
+  };
   $("copy-task").onclick = async () => {
     const text = taskText;
     try {
       await navigator.clipboard.writeText(text);
+      if (text !== taskText) return;
       status("export-status",() => say("Review task copied. Nothing sent.","审核任务已复制，未发送。"));
     } catch {
+      if (text !== taskText) return;
       $("manual-copy").hidden = false;
       $("task").value = text;
       $("task").focus();
@@ -239,6 +247,7 @@ export function transfers(app) {
   $("private-selection").onclick = () => privateCopy(true);
 
   return {open,usage,translate() {
+    options($("task-mode"),reviewModes);
     usage();
     renderPreview();
     if ($("outbox").open) exportView();

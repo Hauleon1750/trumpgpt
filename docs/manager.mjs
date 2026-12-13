@@ -3,6 +3,7 @@ import {matches, states, types} from "./manager-data.mjs";
 import {openLibrary, list, save} from "./manager-db.mjs";
 import {editor} from "./manager-editor.mjs";
 import {transfers} from "./manager-transfer.mjs";
+import {collectionDesk} from "./manager-collection.mjs";
 import {$, all, description, flash, label, language, languages, message, node, options, say} from "./manager-ui.mjs";
 
 const keys = ["state","section","kind","platform"];
@@ -30,10 +31,11 @@ const app = {
     return true;
   }
 };
-const edit = editor(app), files = transfers(app);
+const edit = editor(app), files = transfers(app), desk = collectionDesk(app);
 app.export = files.open;
 
 function notices() {
+  desk.render();
   const warnings = [];
   if (storageError) warnings.push(message(storageError));
   if (catalogueError) warnings.push(message(Error("catalogue")));
@@ -168,11 +170,12 @@ function translate() {
   $("search").placeholder = say("Search","搜索候选");
   edit.translate();
   files.translate();
+  desk.translate();
   replace(app.rows);
 }
 
 function navigate() {
-  const view = ["files","sources"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "queue";
+  const view = ["files","sources","collect"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "queue";
   for (const btn of all("[data-view]")) {
     const active = btn.dataset.view === view;
     $(btn.dataset.view).hidden = !active;
@@ -180,6 +183,7 @@ function navigate() {
     else btn.removeAttribute("aria-current");
   }
   selected.clear();
+  if (view === "collect") desk.render();
   render();
   scrollTo(0,0);
 }

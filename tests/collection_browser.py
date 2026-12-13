@@ -1,0 +1,260 @@
+"""Local discovery and clipping tests. External traffic is replaced with a fixed in-page fixture."""
+import json
+from manager_browser import PNG, NOTE, init, opened, read_db, confirm, download, expect, layout
+from manager_storage import run
+from archive_browser import disconnect, CATALOG
+
+X = "https://x.com/example/status/9012345678901234567"
+TRUTH = "https://truthsocial.com/@example/posts/9012345678901234567"
+VIDEO = "https://www.whitehouse.gov/videos/example/"
+PACK = {"format":"trumpgpt-directory","version":1,"channel":"videos","retrieved":"2025-03-05T10:05:00Z",
+        "items":[{"title":"Sample link","stamp":"2025-02-05T10:05:00Z","source":VIDEO}]}
+FIXTURE = """{
+  const fetchLocal = window.fetch;
+  window.requests=[];
+  window.fetch=async (url,options)=>{
+    if (!String(url).startsWith("https://www.federalregister.gov/")) return fetchLocal(url,options);
+    window.requests.push([url,options.credentials,options.referrerPolicy,options.redirect,options.body??null]);
+    const result = {results:[{type:"Presidential Document",title:"Sample presidential index item",
+      html_url:"https://www.federalregister.gov/documents/2025/02/07/2025-12345/sample",
+      document_number:"2025-12345",publication_date:"2025-02-07",verification:"ignored"}]};
+    return Object.defineProperty(new Response(JSON.stringify(result),
+      {status:window.restricted ? 429 : 200,headers:{"Content-Type":"application/json; charset=utf-8"}}),"url",{value:url});
+  };
+}"""
+
+
+def directory(page,pack):
+    page.locator('#directory-file').set_input_files({'name':'sample.json','mimeType':'application/json',
+                                                       'buffer':json.dumps(pack).encode()})
+
+
+def discovers(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    opened(p)
+    loc=p.locator
+    expect(loc('#collect')).to_be_visible()
+    assert p.evaluate('requests.length')==0
+    loc('#check-now').tap()
+    expect(loc('.find')).to_have_count(1)
+    assert p.evaluate('requests.length')==1
+    request=p.evaluate('requests[0]')
+    assert request[1:]==['omit','no-referrer','error',None] and 'PRESDOCU' in request[0]
+    expect(loc('#checked-at')).to_contain_text('Last success')
+    checked=loc('#checked-at').text_content()
+    loc('.mark').click()
+    expect(loc('.mark')).to_have_attribute('aria-pressed','true')
+    loc('#progress').select_option('unseen')
+    expect(loc('.find')).to_have_count(0)
+    loc('#progress').select_option('seen')
+    loc('.find .primary').click()
+    expect(loc('.collected')).to_be_disabled()
+    row=read_db(p)[0]
+    assert row['state']=='pending' and not row['date'] and not row['speaker'] and not row['english']
+    assert row['document']['en']=='Sample presidential index item'
+    directory(p,PACK)
+    expect(loc('#directory-status')).to_contain_text('Loaded 1')
+    expect(loc('.find h3 a')).to_have_attribute('href',VIDEO)
+    expect(loc('.find h3 a')).to_have_attribute('rel','noopener noreferrer')
+    expect(loc('#checked-at')).to_have_text(checked)
+    assert len(read_db(p))==1
+    loc('.find .primary').click()
+    expect(loc('.collected')).to_be_disabled()
+    clip=read_db(p)[-1]
+    assert clip['kind']=='video' and not clip['document']['en'] and not clip['date']
+    directory(p,{**PACK,'items':[dict(PACK['items'][0],title='<img onerror=window.hacked=1>')]})
+    expect(loc('#directory-status')).to_contain_text('Invalid directory')
+    assert not p.evaluate("Boolean(window.hacked)")
+    expect(loc('.find h3 a')).to_have_attribute('href',VIDEO)
+    p.evaluate('window.restricted=true')
+    loc('#check-now').click()
+    expect(loc('#check-error')).to_contain_text('Access restricted')
+    expect(loc('#register-home')).to_be_visible()
+    expect(loc('#checked-at')).to_have_text(checked)
+    expect(loc('#check-now')).to_be_disabled()
+    assert p.evaluate('requests.length')==2
+    p.reload()
+    opened(p)
+    expect(loc('#check-now')).to_be_disabled()
+    expect(loc('#check-error')).to_contain_text('Access restricted')
+    expect(loc('.collected')).to_have_count(2)
+    assert p.evaluate('requests.length')==0
+    loc('[data-view=sources]').tap()
+    loc('#source-platform').select_option('x.com')
+    expect(loc('.directory a:visible')).to_have_count(3)
+    loc('#source-platform').select_option('truthsocial.com')
+    expect(loc('.directory a:visible')).to_have_count(1)
+    loc('#guide-paste').tap()
+    expect(loc('#batch')).to_be_visible()
+    assert not errors, errors
+    ctx.close()
+    print("PASS manual directory, private request options, metadata-only, preview, checks, validation, persistent 429 pause, guide.")
+
+
+def clippings(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    opened(p)
+    loc=p.locator
+    loc('#batch-tab').tap()
+    loc('#clippings').evaluate("""el=>{
+      el.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));
+      el.value='输入中';
+      el.dispatchEvent(new InputEvent('input',{data:'输入中',isComposing:true,bubbles:true}));
+      el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:229,isComposing:true,bubbles:true}));
+    }""")
+    expect(loc('#preview-clips')).to_be_disabled()
+    assert not read_db(p)
+    loc('#clippings').evaluate("el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}))")
+    loc('#clippings').fill(X+'\n'+TRUTH+" Example text.\n"+X.replace('x.com','twitter.com')+'?s=3')
+    loc('#preview-clips').tap()
+    expect(loc('#clip-list label')).to_have_count(3)
+    expect(loc('#clip-list input').last).to_be_disabled()
+    loc('#clip-list input').nth(1).uncheck()
+    loc('.masthead [data-lang=zh]').click()
+    expect(loc('#clip-list input').nth(1)).not_to_be_checked()
+    expect(loc('#save-clips')).to_contain_text('1 条')
+    loc('#save-clips').tap()
+    expect(loc('#clip-status')).to_contain_text('已存入')
+    rows=read_db(p)
+    assert len(rows)==1 and rows[0]['source']==X and not rows[0]['publisher']
+    assert TRUTH in loc('#clippings').input_value()
+    loc('#batch-photo').set_input_files({'name':'case.png','mimeType':'image/png','buffer':PNG})
+    expect(loc('#clip-thumb')).to_be_visible()
+    loc('#preview-clips').click()
+    loc('#save-clips').click()
+    expect(loc('#clip-status')).to_contain_text('已存入')
+    rows=read_db(p)
+    assert len(rows)==2 and rows[1]['image']==len(PNG) and rows[1]['english']=='Example text.'
+    loc('#clips-queue').tap()
+    loc('.record').first.click()
+    expect(loc('#recognition')).to_contain_text('@example')
+    expect(loc('#recognition')).to_contain_text('9012345678901234567')
+    loc('#attribution summary').click()
+    loc('#author').fill('Test author')
+    loc('#sharedBy').fill('Example curator')
+    loc('#locator').fill('00:15')
+    loc('#originalSource').fill('https://example.org/source')
+    loc('#kind').select_option('quotation')
+    loc('#note').fill(NOTE)
+    loc('#save').click()
+    expect(loc('#editor')).to_be_hidden()
+    p.reload()
+    opened(p)
+    loc('#select-all').tap()
+    loc('#export').tap()
+    tasks=set()
+    for mode in ['source','speaker','excerpt','translation','complete','json']:
+        loc('#task-mode').select_option(mode)
+        loc('#copy-task').click()
+        task=p.evaluate("window.copied")
+        tasks.add(task)
+        assert X in task and TRUTH in task and NOTE not in task and '"image"' not in task
+        assert 'Test author' in task and '00:15' in task and 'Example curator' in task
+    assert len(tasks)==6
+    candidates=download(p,'#export-candidates')
+    assert len(candidates['records'])==2 and NOTE not in json.dumps(candidates)
+    assert not any('image' in r or 'state' in r for r in candidates['records'])
+    expect(loc('#export-review')).to_be_disabled()
+    loc('#close-outbox').click()
+    loc('#cancel-selection').click()
+    loc('[data-view=files]').tap()
+    confirm(p)
+    data=download(p,'#backup')
+    assert any(i['image'] and i['note']==NOTE and i['author']=='Test author' for i in data['items'])
+    assert p.evaluate('requests.length')==0
+    assert not errors,errors
+    ctx.close()
+    print("PASS IME, mixed platforms, selective save, duplicates, image, roles, six tasks, private fields, no network.")
+
+
+def offline_collection(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    opened(p)
+    directory(p,PACK)
+    expect(p.locator('.find')).to_have_count(1)
+    p.evaluate('navigator.serviceWorker.ready')
+    p.close()
+    disconnect(server,ctx)
+    p=ctx.new_page()
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(url+'manager.html#collect')
+    opened(p)
+    loc=p.locator
+    loc('.find .primary').click()
+    expect(loc('.collected')).to_be_disabled()
+    loc('#batch-tab').click()
+    loc('#clippings').fill(X)
+    loc('#preview-clips').click()
+    loc('#save-clips').click()
+    expect(loc('#clip-status')).to_contain_text('Saved')
+    assert len(read_db(p))==2
+    loc('#clips-queue').click()
+    loc('#select-all').click()
+    loc('#export').click()
+    assert len(download(p,'#export-candidates')['records'])==2
+    p.goto(url+'archives.html')
+    expect(loc('#count')).to_have_text(str(len(CATALOG)))
+    loc('#search').fill('9012345678901234567')
+    expect(loc('#results article')).to_have_count(0)
+    assert not errors,errors
+    ctx.close()
+    print('PASS offline cold launch, restored directory, one-click save, paste, export and archive isolation.')
+
+
+def race(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    opened(p)
+    q=ctx.new_page()
+    q.goto(url+'manager.html#collect')
+    opened(q)
+    for page,links in [(p,X),(q,TRUTH+'\n'+X)]:
+        page.locator('#batch-tab').click()
+        page.locator('#clippings').fill(links)
+        page.locator('#preview-clips').click()
+        expect(page.locator('#save-clips')).to_be_enabled()
+    p.locator('#save-clips').click()
+    expect(p.locator('#clip-status')).to_contain_text('Saved')
+    q.locator('#save-clips').click()
+    expect(q.locator('#clip-status')).to_contain_text('similar')
+    assert len(read_db(q))==1 and TRUTH in q.locator('#clippings').input_value()
+    q.locator('#preview-clips').click()
+    expect(q.locator('#clip-list input').last).to_be_disabled()
+    q.locator('#save-clips').click()
+    expect(q.locator('#clip-status')).to_contain_text('Saved')
+    assert len(read_db(q))==2
+    assert not errors,errors
+    ctx.close()
+    print("PASS cross-tab conflict rolls entire batch back, retains input, recalculates duplicates.")
+
+
+def geometry(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    opened(p)
+    loc=p.locator
+    directory(p,{**PACK,"items":[dict(PACK["items"][0],title="Long"*89)]})
+    expect(loc('.find')).to_have_count(1)
+    loc('#batch-tab').tap()
+    loc('#clippings').fill(X+'\n\n'+TRUTH+' '+'原文测试'*95)
+    loc('#preview-clips').tap()
+    expect(loc('#clip-list label')).to_have_count(2)
+    for w in [320,375,390,430,1024]:
+        p.set_viewport_size({'width':w,'height':812})
+        for lang in ['zh','en','both']:
+            loc('.masthead [data-lang='+lang+']').click()
+            layout(p)
+            loc('#discover-tab').click()
+            layout(p)
+            loc('#other-btn').click()
+            layout(p)
+            loc('#batch-tab').click()
+        p.set_viewport_size({'width':w,'height':360})
+        loc('#clippings').focus()
+        loc('#preview-clips').scroll_into_view_if_needed()
+        layout(p)
+    assert not errors,errors
+    ctx.close()
+    print("PASS collection layout, 320/375/390/430/1024, three languages, long fields and 44px targets.")
+
+
+if __name__=='__main__':
+    run(discovers,clippings,offline_collection,race,geometry)
