@@ -65,7 +65,7 @@ test("directories restrict hosts, schema, dates, trust claims and size, even whe
   const item=pack.items[0];
   assert.deepEqual(readDirectory(pack),pack);
   for (const changed of [{channel:"__proto__"},{verified:true},{items:[]},{items:[item,item]},
-    {retrieved:"2025-02-31T00:00:00Z"},{items:Array(26).fill(item)}]) {
+    {retrieved:"2025-02-31T00:00:00Z"},{retrieved:"2099-01-01T00:00:00Z"},{items:Array(26).fill(item)}]) {
     assert.throws(()=>readDirectory({...pack,...changed}));
   }
   for (const changed of [{source:govURL+"?x"},{source:govURL.replace("gov/","gov.evil/")},
@@ -109,7 +109,7 @@ test("network client uses one fixed credential-free URL, rejects oversized strea
   }
   assert.equal((await refreshDirectory()).items.length,1);
   for (const [r,reason] of [[response("",429),/restricted/],[response("",401),/restricted/],[response("x".repeat(maxFeed+1)),/directory/],
-      [response("login",200,"text/html"),/directory/],[response("{}",200,"application/json",url),/network/]]) {
+      [response("login",200,"text/html"),/restricted/],[response("{}",200,"application/json",url),/network/]]) {
     mock.mock.mockImplementationOnce(async()=>r);
     await assert.rejects(refreshDirectory(),reason);
   }
@@ -152,4 +152,25 @@ test("six distinct Codex tasks handle bare sources and exclude private material"
     assert.doesNotMatch(task,/PRIVATE|SECRET|"image"|"note"|"state"|"receipt"/);
   }
   assert.throws(()=>reviewTask([row],{mode:"verified"}));
+});
+
+test("paste splits adjacent link punctuation and fails closed on incomplete or concealed links",()=>{
+  for (const separator of [",",";","，","、","；"," ","\n","\r\n"]) {
+    assert.deepEqual(batchPreview(url+separator+truth,null,[],[]).map(i=>i.row.source),[url,truth]);
+  }
+  assert.equal(batchPreview("（"+url+"）",null,[],[])[0].row.english,"");
+  assert.equal(batchPreview(url+"【摘录】",null,[],[])[0].row.english,"【摘录】");
+  for (const input of ["https://",url+"https://example.net",url+"#authorization=x",url+"?sig=x",
+                       '{"format": "trumpgpt-local-backup","items":[]}']) {
+    assert.throws(()=>batchPreview(input,null,[],[]));
+  }
+});
+
+test("new credential restrictions block sharing while preserving older private links and backups",async()=>{
+  const row=localRow({source:"https://example.org/history?accessToken=sample",note:"private"});
+  const restored=(await parseFile(await backup([row]))).rows[0];
+  assert.deepEqual(restored,row);
+  assert.throws(()=>packet([restored]),/url/);
+  assert.throws(()=>reviewTask([restored]),/url/);
+  assert.throws(()=>localRow({source:url,originalSource:truth+"?x-goog-signature=test"}),/url/);
 });

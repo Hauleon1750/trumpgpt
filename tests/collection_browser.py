@@ -1,4 +1,5 @@
 """Local discovery and clipping tests. External traffic is replaced with a fixed in-page fixture."""
+import base64
 import json
 from manager_browser import PNG, NOTE, init, opened, read_db, confirm, download, expect, layout
 from manager_storage import run
@@ -60,6 +61,13 @@ def discovers(browser,url,server):
     assert len(read_db(p))==1
     loc('.find .primary').click()
     expect(loc('.collected')).to_be_disabled()
+    expect(loc('.mark')).to_have_attribute('aria-pressed','false')
+    loc('.mark').click()
+    expect(loc('.mark')).to_have_attribute('aria-pressed','true')
+    directory(p,dict(PACK,retrieved="2025-03-12T05:00:00Z",items=[dict(PACK['items'][0],title="Updated link")]))
+    expect(loc('.find h3 a')).to_contain_text("Updated link")
+    expect(loc('.mark')).to_have_attribute('aria-pressed','false')
+    expect(loc('.collected')).to_be_disabled()
     clip=read_db(p)[-1]
     assert clip['kind']=='video' and not clip['document']['en'] and not clip['date']
     directory(p,{**PACK,'items':[dict(PACK['items'][0],title='<img onerror=window.hacked=1>')]})
@@ -105,7 +113,7 @@ def clippings(browser,url,server):
     expect(loc('#preview-clips')).to_be_disabled()
     assert not read_db(p)
     loc('#clippings').evaluate("el=>el.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true}))")
-    loc('#clippings').fill(X+'\n'+TRUTH+" Example text.\n"+X.replace('x.com','twitter.com')+'?s=3')
+    loc('#clippings').fill(X+'\n'+TRUTH+" Example text.\n"+X.replace('x.com','twitter.com')+'?s=3 More notes.')
     loc('#preview-clips').tap()
     expect(loc('#clip-list label')).to_have_count(3)
     expect(loc('#clip-list input').last).to_be_disabled()
@@ -117,7 +125,8 @@ def clippings(browser,url,server):
     expect(loc('#clip-status')).to_contain_text('已存入')
     rows=read_db(p)
     assert len(rows)==1 and rows[0]['source']==X and not rows[0]['publisher']
-    assert TRUTH in loc('#clippings').input_value()
+    assert TRUTH in loc('#clippings').input_value() and 'More notes.' in loc('#clippings').input_value()
+    loc('#clippings').fill(TRUTH+' Example text.')
     loc('#batch-photo').set_input_files({'name':'case.png','mimeType':'image/png','buffer':PNG})
     expect(loc('#clip-thumb')).to_be_visible()
     loc('#preview-clips').click()
@@ -227,6 +236,51 @@ def race(browser,url,server):
     print("PASS cross-tab conflict rolls entire batch back, retains input, recalculates duplicates.")
 
 
+def defensive(browser,url,server):
+    script=FIXTURE+"""
+      const put=Storage.prototype.setItem;
+      Storage.prototype.setItem=function(k,v) {
+        if (k.includes(':directories:')) throw new DOMException("No room","QuotaExceededError");
+        return put.call(this,k,v);
+      };
+    """
+    ctx,p,errors=init(browser,url,'manager.html#collect',script)
+    opened(p)
+    loc=p.locator
+    directory(p,PACK)
+    expect(loc('#desk-storage')).to_be_visible()
+    loc('.find .primary').click()
+    expect(loc('.collected')).to_be_disabled()
+    assert len(read_db(p))==1
+    loc('#batch-tab').click()
+    loc('#clippings').evaluate("""(input,bytes)=>{
+      const event=new Event('paste',{bubbles:true,cancelable:true});
+      const png=Uint8Array.from(atob(bytes), c=>c.charCodeAt(0));
+      Object.defineProperty(event,'clipboardData',{value:{
+        files:[new File([png],'sample.png',{type:'image/png'})],
+        getData:format=>format==='text/plain'?'https://example.org/private-photo':''
+      }});
+      input.dispatchEvent(event);
+    }""",base64.b64encode(PNG).decode())
+    expect(loc('#clip-thumb')).to_be_visible()
+    expect(loc('#clippings')).to_have_value('https://example.org/private-photo')
+    loc('#preview-clips').click()
+    loc('#save-clips').click()
+    expect(loc('#clip-status')).to_contain_text('Saved')
+    rows=read_db(p)
+    assert len(rows)==2 and rows[1]['image']==len(PNG) and rows[1]['source']=='https://example.org/private-photo'
+    for rejected in [X+'?sig=test','https://','<script>window.test=1</script>','{"format":"trumpgpt-local-backup","items":[]}']:
+        loc('#clippings').fill(rejected)
+        loc('#preview-clips').click()
+        expect(loc('#clip-status.danger')).to_be_visible()
+        expect(loc('#clippings')).to_have_value(rejected)
+        expect(loc('#clip-preview')).to_be_hidden()
+    assert len(read_db(p))==2 and p.evaluate("requests.length")==0
+    assert not errors,errors
+    ctx.close()
+    print("PASS directory quota failure, simultaneous clipboard image and text, unsafe link and private backup rejection.")
+
+
 def geometry(browser,url,server):
     ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
     opened(p)
@@ -257,4 +311,4 @@ def geometry(browser,url,server):
 
 
 if __name__=='__main__':
-    run(discovers,clippings,offline_collection,race,geometry)
+    run(discovers,clippings,offline_collection,race,defensive,geometry)

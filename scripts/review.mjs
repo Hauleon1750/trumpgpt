@@ -4,7 +4,7 @@ import {existsSync, readFileSync, mkdirSync, writeFileSync, renameSync} from "no
 import {dirname,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {collection,fingerprint,govInfo,govRights,isVerified,sections,validDate} from "../docs/archive-data.mjs";
-import {cleanFields,roleKeys,types} from "../docs/manager-data.mjs";
+import {cleanFields,roleKeys,sourceURL,types} from "../docs/manager-data.mjs";
 
 const project = fileURLToPath(new URL("../",import.meta.url));
 const read = file => JSON.parse(readFileSync(file,"utf8"));
@@ -43,6 +43,7 @@ function candidate(row) {
   // Never inherit a verification status, approval, credentials or arbitrary extra fields.
   const extra = Object.fromEntries(roleKeys.map(key => [key,row[key]]));
   const clean = cleanFields({id,...out,...extra});
+  sourceURL(clean.source,{sharing:true});
   return {id,...out,...Object.fromEntries(roleKeys.filter(k=>clean[k]).map(k=>[k,clean[k]])),verification:{status:"candidate"}};
 }
 

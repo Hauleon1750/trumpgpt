@@ -76,6 +76,10 @@ export function collectionDesk(app) {
   function saveIndex(data) {
     const previous = feeds.get(data.channel);
     if (previous && previous.retrieved > data.retrieved) throw Error("older");
+    for (const item of data.items) {
+      const old = previous?.items.find(row=>row.source===item.source);
+      if (old && (old.title!==item.title || old.stamp!==item.stamp)) checked.delete(item.source);
+    }
     feeds.set(data.channel,data);
     keep(data.channel,JSON.stringify(data));
     updateChecks();
@@ -124,8 +128,7 @@ export function collectionDesk(app) {
       const {source,title,stamp,channel}=item;
       const row=fromDirectory({source,title,stamp},channel);
       await app.write([{row,uniqueLink:true}]);
-      checked.add(item.source);
-      updateChecks();
+      loaded=null;
       flash(say("Saved to the verification queue.","已保存到待核实队列。"));
     } catch (error) {
       if (error.message==="similar") await app.refresh().catch(()=>{});
@@ -185,7 +188,7 @@ export function collectionDesk(app) {
     $("finds").hidden=!feeds.size;
     $("no-finds").hidden=!!feeds.size;
     if (!feeds.size) return;
-    const links=collectedLinks([...app.rows,...app.published || []]);
+    const links=collectedLinks([...app.rows,...(app.published || [])]);
     const channel=$("channel").value, progress=$("progress").value;
     const list=entries().filter(item=>!channel || item.channel===channel)
       .map(item=>({...item,seen:checked.has(item.source),saved:links.has(sourceKey(item.source))}))

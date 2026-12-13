@@ -68,6 +68,11 @@ class DirectoryTest(unittest.TestCase):
             self.assertTrue((Path(tmp)/'.paused-whitehouse').exists())
             self.assertFalse(list(Path(tmp).glob('*.json')))
 
+    def test_login_page_never_read_as_a_feed(self):
+        for content in [b'<!DOCTYPE html><html>Sign in</html>',b'<html></html>']:
+            with self.assertRaises(d.RestrictedPage):
+                d.discover('govinfo',read=lambda _:content)
+
 
 if __name__=='__main__':
     unittest.main()

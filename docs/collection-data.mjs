@@ -44,7 +44,8 @@ export function readDirectory(data,{stored=false} = {}) {
   const {format,version,channel,retrieved,items} = data;
   if (format !== "trumpgpt-directory" || version !== 1 ||
       typeof channel !== "string" || !Object.hasOwn(channels,channel) || (channel === "register" && !stored) ||
-      !timestamp(retrieved) || !Array.isArray(items) || !items.length || items.length > 25) invalid("directory");
+      !timestamp(retrieved) || Date.parse(retrieved)>Date.now()+300000 ||
+      !Array.isArray(items) || !items.length || items.length > 25) invalid("directory");
   const seen = new Set(), result = [];
   for (const item of items) {
     const row = entry(channel,item);
@@ -79,7 +80,9 @@ export async function refreshDirectory() {
       signal:controller.signal,cache:"no-store"});
     if ([401,403,429,451].includes(response.status)) invalid("restricted");
     if (!response.ok || response.redirected || response.url !== feedURL) invalid("network");
-    if (!/^application\/json(?:;|$)/i.test(response.headers.get("content-type") || "") ||
+    const mime = response.headers.get("content-type") || "";
+    if (/^(?:text\/html|application\/xhtml\+xml)(?:;|$)/i.test(mime)) invalid("restricted");
+    if (!/^application\/json(?:;|$)/i.test(mime) ||
         Number(response.headers.get("content-length")) > maxFeed || !response.body) invalid("directory");
     const reader = response.body.getReader(), decoder = new TextDecoder("utf-8",{fatal:true});
     let length=0, text="";
@@ -107,34 +110,38 @@ export function fromDirectory(item,channel) {
   return localRow({source,platform:platformFor(source),document,state:"pending",kind:channel==="videos" ? "video" : ""});
 }
 
-const link = /https:\/\/[^\s<>"“”「」。，、；！]+/gi;
+const link = /https:\/\/[^\s<>"“”「」。，、；！【】]+/gi;
 // A single link may have several lines of user-supplied text. For multiple links do not guess
 // which person spoke which words. Split unambiguous rows, or ask the user to insert blank lines.
 function splitBlock(block) {
+  block = block.replace(/[,;](?=https:\/\/)/gi," ")
+    .replace(/[(（](https:\/\/[^\s()（）]+)[)）]/gi,"$1");
   const links = [...block.matchAll(link)];
+  if (links.length !== (block.match(/https:\/\//gi) || []).length) invalid("url");
   if (!links.length) return [{source:"",english:block}];
   if (links.length === 1) {
     const source = links[0][0].replace(/[.,;!）]+$/u,"");
-    sourceURL(source);
     return [{source,english:block.replace(links[0][0],"").trim()}];
   }
   const lines = block.split("\n").map(s=>s.trim()).filter(Boolean);
   if (lines.length > 1 && lines.every(line=>line.match(link))) return lines.flatMap(splitBlock);
   if (block.replace(link,"").replace(/[\s,，。;；、]+/gu,"")) invalid("ambiguous");
-  return links.map(m=>({source:m[0].replace(/[,;]+$/u,""),english:""}));
+  return links.map(m=>({source:m[0].replace(/[.,;!）]+$/u,""),english:""}));
 }
 
 export function batchPreview(text,image,local,published) {
   if (typeof text !== "string" || text.length > 24000) invalid("batchSize");
   const input = text.trim().replace(/\r\n?/g,"\n");
   if (!input && !image) invalid("empty");
-  if (/(?:^|\s)(?:http:|javascript:|data:|file:|ftp:)|https:(?!\/\/)/i.test(input)) invalid("url");
+  if (/"format"\s*:\s*"trumpgpt-local-backup"/.test(input)) invalid("format");
+  if (/\b(?:http|javascript|file|ftp):|\bdata:(?:text|image|application)\/|https:(?!\/\/)/i.test(input)) invalid("url");
   const pieces = input.split(/\n[ \t]*\n+/).map(s=>s.trim()).filter(Boolean).flatMap(splitBlock);
   if (!pieces.length && image) pieces.push({source:"",english:""});
   if (pieces.length > 30) invalid("batchSize");
   if (image && pieces.length !== 1) invalid("photoBatch");
   const rows = pieces.map((part,i)=>{
     try {
+      if (part.source) sourceURL(part.source,{sharing:true});
       return localRow({...part,image,platform:platformFor(part.source),state:"pending"});
     } catch (error) { error.line = i+1; throw error; }
   });

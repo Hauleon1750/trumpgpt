@@ -26,10 +26,16 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+class RestrictedPage(ValueError):
+    """An XML directory was replaced by a possible login page or challenge."""
+
+
 def fetch(url):
     # Only constants and constrained sitemap numbers/months from discover() are used.
     request = Request(url, headers={'User-Agent': 'TrumpGPT-Directory/1.5', 'Accept': 'application/xml, text/xml, application/rss+xml'})
     with build_opener(NoRedirect).open(request, timeout=18) as response:
+        if response.headers.get_content_type() in ('text/html', 'application/xhtml+xml'):
+            raise RestrictedPage()
         if response.status != 200 or response.geturl() != url or response.headers.get_content_type() not in (
                 'text/xml', 'application/xml', 'application/rss+xml'):
             raise ValueError('Expected the original public XML directory')
@@ -41,7 +47,11 @@ def xml(raw):
         raise ValueError('Empty or oversized XML')
     data = raw.decode('utf-8-sig')
     if '\0' in data or re.search(r'<!(?:DOCTYPE|ENTITY)\b', data, re.I):
+        if re.search(r'<!doctype\s+html\b',data,re.I):
+            raise RestrictedPage()
         raise ValueError('Only plain directory XML is supported')
+    if re.match(r'\s*<html\b',data,re.I):
+        raise RestrictedPage()
     # No stylesheets, HTML, XInclude, DTDs, scripts, enclosure or description URLs.
     return ET.fromstring(data)
 
@@ -156,6 +166,9 @@ def main():
         with dest.open('x',encoding='utf-8') as out:
             json.dump(data,out,ensure_ascii=False,indent=2)
         print(len(data['items']),'unverified links, saved locally:',dest)
+    except RestrictedPage:
+        paused.touch()
+        parser.error('Unexpected HTML page. Stopped without retry. Use manual links.')
     except HTTPError as err:
         if err.code in (401,403,429,451) or 300 <= err.code < 400:
             paused.touch()

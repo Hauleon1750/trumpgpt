@@ -52,6 +52,8 @@ export function clippingDesk(app) {
       render();
       return;
     }
+    const plain=event.clipboardData.getData("text/plain");
+    if (plain && !busy && !composing) input.setRangeText(plain,input.selectionStart,input.selectionEnd,"end");
     load(file);
   };
   $("remove-clip").onclick=()=>attach(null);
@@ -114,7 +116,8 @@ export function clippingDesk(app) {
     render();
     try {
       await app.write(chosen.map(({row,conflict})=>({row,uniqueLink:true,allowSimilar:!!conflict})));
-      const remaining=items.filter(i=>!i.chosen && !i.locked);
+      // A duplicate link can carry unique user text. Never delete that text on partial save.
+      const remaining=items.filter(i=>!i.chosen && (!i.locked || i.row.english));
       input.value=remaining.map(({row})=>[row.source,row.english].filter(Boolean).join("\n")).join("\n\n");
       attach(null);
       count=chosen.length;
@@ -134,8 +137,9 @@ export function clippingDesk(app) {
     $("preview-clips").disabled=busy || composing || !app.db || (!input.value.trim() && !photo);
     $("clip-status").hidden=!error && !count;
     $("clip-status").classList.toggle("danger",!!error);
+    const kept = input.value.trim() ? " "+say("Unselected text remains above.","未保存的文字留在输入框中。") : "";
     $("clip-status").textContent=error ? message(error) :
-      count ? say("Saved "+count+" for verification.","已存入待核实队列 "+count+" 条。") : "";
+      count ? say("Saved "+count+" for verification.","已存入待核实队列 "+count+" 条。")+kept : "";
     $("clips-queue").hidden=!count;
     $("clip-preview").hidden=!items.length;
     $("clip-count").replaceChildren(label("Preview · "+items.length,"预览 · "+items.length));
