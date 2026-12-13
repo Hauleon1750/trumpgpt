@@ -141,7 +141,7 @@ export async function parseFile(text) {
       ids.add(row.id);
       rows.push(row);
     } catch (error) {
-      error.line = rows.length + 1;
+      error.recordNumber = rows.length + 1;
       throw error;
     }
   }

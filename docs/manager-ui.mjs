@@ -103,7 +103,9 @@ const errors = {
 
 export function message(error,fallback = "storage") {
   const code = error?.name === "QuotaExceededError" ? "quota" : error?.message;
-  const prefix = error?.line ? say("Record " + error.line,"第 " + error.line + " 条") + " — " : "";
+  // WebKit uses Error.line for the JavaScript source location, even for single-item errors.
+  const number = error?.recordNumber;
+  const prefix = number ? say("Record " + number,"第 " + number + " 条") + " — " : "";
   const field = error?.field && $(error.field.replace(".","-"));
   const name = field?.labels?.[0]?.querySelector("[data-zh]") || field?.labels?.[0];
   const suffix = name ? " (" + [...name.children].map(n => n.textContent).join(" / ") + ")" : "";
@@ -112,6 +114,7 @@ export function message(error,fallback = "storage") {
 
 export function description(row) {
   return (language === "zh" ? row.translation || row.english : row.english || row.translation)
+    || (language === "zh" ? row.document.zh || row.document.en : row.document.en || row.document.zh)
     || row.source || say("Screenshot","仅截图");
 }
 

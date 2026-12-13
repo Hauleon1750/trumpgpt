@@ -30,6 +30,23 @@ def directory(page,pack):
                                                        'buffer':json.dumps(pack).encode()})
 
 
+def menu_width(page,selector):
+    clipped=page.eval_on_selector_all(selector,"""nodes=>{
+      const ctx=document.createElement('canvas').getContext('2d'), errors=[];
+      for(const select of nodes){
+        const style=getComputedStyle(select);
+        ctx.font=style.fontWeight+" "+style.fontSize+" "+style.fontFamily;
+        const usable=select.clientWidth - parseFloat(style.paddingLeft) - 27;
+        for(const option of select.options) {
+          const width=ctx.measureText(option.text).width;
+          if(width>usable) errors.push([select.id,option.text,width,usable]);
+        }
+      }
+      return errors;
+    }""")
+    assert not clipped,(page.viewport_size,clipped)
+
+
 def discovers(browser,url,server):
     ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
     opened(p)
@@ -151,6 +168,9 @@ def clippings(browser,url,server):
     opened(p)
     loc('#select-all').tap()
     loc('#export').tap()
+    assert loc('#outgoing').text_content().count(X)==1
+    expect(loc('#review-help')).not_to_contain_text('第 ')
+    menu_width(p,'#task-mode')
     tasks=set()
     for mode in ['source','speaker','excerpt','translation','complete','json']:
         loc('#task-mode').select_option(mode)
@@ -275,6 +295,9 @@ def defensive(browser,url,server):
         expect(loc('#clip-status.danger')).to_be_visible()
         expect(loc('#clippings')).to_have_value(rejected)
         expect(loc('#clip-preview')).to_be_hidden()
+    loc('#clippings').fill(X+'\n'+TRUTH+'?sig=bad')
+    loc('#preview-clips').tap()
+    expect(loc('#clip-status.danger')).to_contain_text('Record 2')
     assert len(read_db(p))==2 and p.evaluate("requests.length")==0
     assert not errors,errors
     ctx.close()
@@ -298,6 +321,7 @@ def geometry(browser,url,server):
             layout(p)
             loc('#discover-tab').click()
             layout(p)
+            menu_width(p,'#channel,#progress')
             loc('#other-btn').click()
             layout(p)
             loc('#batch-tab').click()
@@ -305,6 +329,24 @@ def geometry(browser,url,server):
         loc('#clippings').focus()
         loc('#preview-clips').scroll_into_view_if_needed()
         layout(p)
+    p.set_viewport_size({'width':320,'height':650})
+    loc('#clippings').fill('\n'.join(X+str(i) for i in range(30)))
+    loc('#preview-clips').tap()
+    expect(loc('#clip-list label')).to_have_count(30)
+    assert loc('#save-clips').bounding_box()['y']+loc('#save-clips').bounding_box()['height'] <= loc('#navigation').bounding_box()['y']
+    loc('#clip-list label').last.tap()
+    expect(loc('#save-clips')).to_contain_text('29')
+    loc('#save-clips').tap()
+    expect(loc('#clip-status')).to_contain_text('29')
+    assert len(read_db(p))==29
+    loc('#clips-queue').tap()
+    for lang in ['both','en','zh']:
+        loc('.masthead [data-lang='+lang+']').tap()
+        loc('.tick').first.tap()
+        loc('#export').tap()
+        menu_width(p,'#task-mode')
+        loc('#close-outbox').tap()
+        loc('#cancel-selection').tap()
     assert not errors,errors
     ctx.close()
     print("PASS collection layout, 320/375/390/430/1024, three languages, long fields and 44px targets.")

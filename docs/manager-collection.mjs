@@ -204,6 +204,7 @@ export function collectionDesk(app) {
   }
 
   function tab(batch) {
+    $("flash").hidden=true;
     $("batch").hidden=!batch;
     $("discover").hidden=batch;
     $("discover-tab").setAttribute("aria-pressed",String(!batch));

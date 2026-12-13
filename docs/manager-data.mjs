@@ -244,7 +244,7 @@ export function packet(rows, published = [], forReview = false) {
 
 export const reviewModes = {
   source:["Check sources only","仅核实来源"],
-  excerpt:["Check sources and extract quotes","核实来源并提取原话"],
+  excerpt:["Check source & extract quote","核实来源并提取原话"],
   speaker:["Check speaker and date","核实发言人与日期"],
   translation:["Review the translation","中英文翻译校对"],
   complete:["Full batch review","批量完整审核"],

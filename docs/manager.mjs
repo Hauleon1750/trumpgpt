@@ -175,6 +175,7 @@ function translate() {
 }
 
 function navigate() {
+  $("flash").hidden = true;
   const view = ["files","sources","collect"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "queue";
   for (const btn of all("[data-view]")) {
     const active = btn.dataset.view === view;

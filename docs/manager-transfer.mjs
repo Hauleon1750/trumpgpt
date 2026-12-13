@@ -1,6 +1,6 @@
 import {packet, reviewModes, reviewTask, states} from "./manager-data.mjs";
 import {backup, backupSize, MAX_FILE, parseFile, previewImport} from "./manager-files.mjs";
-import {$, conflictText, description, message, node, options, say} from "./manager-ui.mjs";
+import {$, conflictText, description, language, message, node, options, say} from "./manager-ui.mjs";
 
 const privacy = () => say(
   "Include private notes, screenshots and their metadata in an unencrypted file? Keep it off public sites.",
@@ -54,8 +54,10 @@ export function transfers(app) {
     $("export-info").textContent = say("Selected " + selected.length,"已选 " + selected.length + " 条");
     $("outgoing").replaceChildren(...selected.map(row => {
       const entry = node("div");
-      entry.append(node("strong","",description(row).slice(0,110)),
-        node("span","small",[row.speaker,row.date].filter(Boolean).join(" · ")),node("span","small",row.source));
+      const title = description(row);
+      entry.append(node("strong","",title === row.source ? title : title.slice(0,110)),
+        node("span","small",[row.speaker,row.date].filter(Boolean).join(" · ")));
+      if (title !== row.source) entry.append(node("span","small",row.source));
       return entry;
     }));
     let reason;
@@ -248,6 +250,12 @@ export function transfers(app) {
 
   return {open,usage,translate() {
     options($("task-mode"),reviewModes);
+    if (language === "both") {
+      const names = {source:"Sources · 仅核实来源",excerpt:"Extract · 核实来源并摘录",
+        speaker:"Who & when · 发言人与日期",translation:"Translation · 中英文校对",
+        complete:"Full review · 批量完整审核",json:"JSON · 生成待审入库 JSON"};
+      for (const option of $("task-mode").options) option.text = names[option.value];
+    }
     usage();
     renderPreview();
     if ($("outbox").open) exportView();

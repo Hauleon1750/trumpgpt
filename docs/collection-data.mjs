@@ -5,10 +5,10 @@ import {validDate} from "./archive-data.mjs";
 
 export const channels = {
   register:["Federal Register","联邦公报"],
-  govinfo:["GovInfo · Presidential documents","总统文献汇编"],
-  whitehouse:["White House · Documents","白宫文献"],
-  videos:["White House · Videos","白宫视频"],
-  nara:["NARA · First term","国家档案馆 · 第一任期"]
+  govinfo:["GovInfo","总统文献汇编"],
+  whitehouse:["White House files","白宫文献"],
+  videos:["White House videos","白宫视频"],
+  nara:["NARA (2017–21)","首届白宫存档"]
 };
 export const feedURL = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Btype%5D%5B%5D=PRESDOCU&order=newest&per_page=10";
 export const maxFeed = 256 * 1024;
@@ -143,7 +143,7 @@ export function batchPreview(text,image,local,published) {
     try {
       if (part.source) sourceURL(part.source,{sharing:true});
       return localRow({...part,image,platform:platformFor(part.source),state:"pending"});
-    } catch (error) { error.line = i+1; throw error; }
+    } catch (error) { error.recordNumber = i+1; throw error; }
   });
   const taken = collectedLinks([...published,...local]);
   return previewImport({rows},local,published).map(item=>{

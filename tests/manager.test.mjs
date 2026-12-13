@@ -110,7 +110,7 @@ test("ordinary JSON discards all approval claims, reports duplicate and publishe
   }
   const pub = await parseFile(JSON.stringify(published.slice(0,1)));
   assert.ok(previewImport(pub,[],published)[0].locked);
-  await assert.rejects(parseFile(JSON.stringify([raw,raw])),error=>error.message === "duplicateId" && error.line === 2);
+  await assert.rejects(parseFile(JSON.stringify([raw,raw])),error=>error.message === "duplicateId" && error.recordNumber === 2);
   const pair = await parseFile(JSON.stringify([{source:candidate.source},{source:candidate.source}]));
   assert.equal(previewImport(pair,[],published)[1].conflict.reason,"source");
 });

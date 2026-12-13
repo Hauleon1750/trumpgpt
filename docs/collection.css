@@ -45,7 +45,7 @@
 #clip-preview,#clip-status { scroll-margin-top:calc(65px + env(safe-area-inset-top)); }
 #clip-preview .list-head { border-top:1px solid var(--ink); margin:16px 0 8px; }
 #toggle-clips { white-space:pre-line; }
-#clip-list { margin-top:10px; }
+#clip-list { margin-top:10px; max-height:46vh; max-height:46dvh; overflow:auto; }
 #clip-list label { display:flex; gap:11px; padding:12px 8px; align-items:flex-start; min-height:50px; cursor:pointer; border-bottom:1px solid var(--line); }
 #clip-list label:has(:checked) { background:var(--tint); }
 #clip-list label.repeated { color:var(--muted); cursor:default; }
@@ -56,6 +56,15 @@
 .source-tools button { flex:none; }
 .task-choice { display:block; margin-top:20px; border-top:1px solid var(--line); padding-top:13px; }
 #sources .file-block a { display:flex; width:fit-content; }
+@media (max-width:650px) {
+  [data-language=both] :is(.find-filters, .source-tools) { display:grid; }
+}
+@media (max-width:460px) {
+  [data-language=en] .find-filters { display:grid; }
+}
+@media (max-width:359px) {
+  [data-language=zh] .find-filters { display:grid; }
+}
 @media (min-width:720px) {
   #discoveries { display:grid; grid-template-columns:1fr 1fr; gap:0 30px; }
   .find { display:flex; flex-direction:column; }
