@@ -159,3 +159,19 @@ test("reject SVG, fake PNG, huge dimensions, large image and wrong MIME type",as
     await assert.rejects(checkedImage(file),/image/);
   }
 });
+
+test("do not share credential-like parameters in original links, including fragments",() => {
+  for (const part of ["#access_token=EXAMPLE","#id_token=EXAMPLE","#/path?auth=EXAMPLE","?%74oken=EXAMPLE",
+      "?X-Amz-Credential=EXAMPLE","?client_secret=EXAMPLE","?api-key=EXAMPLE","?a=1&password=EXAMPLE"]) {
+    assert.throws(()=>sourceURL("https://docs.example/view"+part),/url/,part);
+  }
+  assert.equal(sourceURL("https://docs.example/view?year=2020#page=2").hash,"#page=2");
+});
+
+test("single-line form fields reject hidden extra lines on import instead of losing them on edit",async () => {
+  for (const patch of [{speaker:"a\nb"},{document:{en:"a\nb"}},{publisher:"a\rb"},{topics:{en:["a\rb"]}}]) {
+    await assert.rejects(parseFile(JSON.stringify([{source:candidate.source,...patch}])),/text/);
+  }
+  const input = await parseFile(JSON.stringify([{source:candidate.source,context:{zh:"甲\n乙"}}]));
+  assert.equal(input.rows[0].context.zh,"甲\n乙");
+});

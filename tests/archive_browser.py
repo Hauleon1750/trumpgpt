@@ -133,6 +133,20 @@ def exercise(browser,url,server):
     # Exercise the X mocks only on Chromium. Never open the widget on WebKit.
     if mock_feed:
         widget = 'https://platform.x.com/widgets.js'
+        # Even a direct visit or unsandboxed iframe must not grant the provider first-party privileges.
+        probe = context.new_page()
+        probe.goto(url+'x-feed.html')
+        expect(probe.locator('script[src]')).to_have_count(0)
+        expect(probe.locator('a')).to_have_attribute('href',re.compile('^https://x.com/WhiteHouse'))
+        probe.goto(url+'archives.html')
+        probe.evaluate("""async () => {
+          const f=document.createElement('iframe');
+          f.src='./x-feed.html';
+          await new Promise(resolve=>{ f.onload=resolve; document.body.append(f); });
+        }""")
+        expect(probe.frame_locator('iframe').locator('script[src]')).to_have_count(0)
+        probe.close()
+        assert not outbound
         click('#load-feed')
         expect(loc('#feed-status')).to_contain_text('X did not load')
         expect(loc('#feed-box iframe')).to_have_count(0)

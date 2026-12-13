@@ -29,7 +29,7 @@ export function makeId() {
 export function pastedLink(text) {
   const links = text.match(/https:\/\/[^\s<>"“”「」]+/gi);
   if (links?.length !== 1) return text.trim();
-  return links[0].replace(/[。,，。！!；;、）]+$/u,"");
+  return links[0].replace(/[。,，！!；;、）]+$/u,"");
 }
 
 export function sourceURL(value) {
@@ -39,8 +39,12 @@ export function sourceURL(value) {
   try { url = new URL(value); } catch { invalid("url","source"); }
   if (url.username || url.password || value.split("/")[2].includes("@") ||
       !url.hostname.includes(".") || url.hostname.endsWith(".")) invalid("url","source");
-  for (const key of url.searchParams.keys()) {
-    if (/^(?:access_token|token|api[_-]?key|auth|signature|x-amz-signature|password|secret)$/i.test(key)) invalid("url","source");
+  // A copied sign-in or signed download URL can also carry secrets after '#'.
+  const fragment = new URLSearchParams(url.hash.slice(1).replaceAll("?","&"));
+  for (const key of [...url.searchParams.keys(),...fragment.keys()]) {
+    if (/^(?:(?:access_|refresh_|id_)?token|api[_-]?key|auth|signature|x-amz-(?:signature|credential)|password|(?:client_)?secret)$/i.test(key)) {
+      invalid("url","source");
+    }
   }
   return url;
 }
@@ -84,6 +88,7 @@ export function keysOnly(value, keys) {
 
 function string(value, name, max = limits[name]) {
   if (typeof value !== "string" || value.length > max ||
+      (!["note","context","english","translation"].includes(name) && /[\r\n]/.test(value)) ||
       /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u202a-\u202e\u2066-\u2069]|<\s*\/?\s*[a-z!][^>]*>/iu.test(value)) {
     invalid("text",name);
   }

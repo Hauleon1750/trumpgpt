@@ -47,30 +47,38 @@ def transactions(browser,url,server):
       const a = await openLibrary(), b = await openLibrary();
       const [migrated] = await list(a);
       const simultaneous = await Promise.allSettled(["first","second"].map((note,i) =>
-        save(i ? a : b,[{row:{...migrated,note},base:1}])));
+        save(i ? a : b,[{row:{...migrated,note},base:migrated.revision}])));
       const interim = await list(a);
       const fail = async changes => {
         try { await save(b,changes); return "did not reject"; }
         catch (e) { return e.message; }
       };
       const fresh = localRow({source:"https://example.org/new"});
-      const conflict = await fail([{row:fresh},{row:migrated,base:1}]);
+      const conflict = await fail([{row:fresh},{row:migrated,base:migrated.revision}]);
       const duplicate = await fail([{row:{...migrated,id:"other-id"}}]);
       const capacity = await fail(Array.from({length:500},(_,i) => ({
         row:localRow({source:"https://example.org/"+i})})));
       const after = await list(b);
+      const inserted = (await save(a,[{row:fresh}])).find(r=>r.id===fresh.id);
+      const trashed = (await save(a,[{row:{...inserted,deleted:true},base:inserted.revision}])).find(r=>r.id===fresh.id);
+      await save(a,[{row:trashed,base:trashed.revision,purge:true}]);
+      await save(a,[{row:{...fresh,note:"restored"},restore:true}]);
+      const staleAfterRestore = await fail([{row:inserted,base:inserted.revision}]);
+      const restored = (await list(a)).find(r=>r.id===fresh.id);
       a.close(); b.close();
-      return {dbName,migrated,states:simultaneous.map(s=>s.status).sort(),interim,after,conflict,duplicate,capacity};
+      return {dbName,migrated,states:simultaneous.map(s=>s.status).sort(),interim,after,conflict,duplicate,capacity,staleAfterRestore,restored};
     }""")
     assert 'trumpgpt%2F' in result['dbName']
     assert result['migrated']['state'] == 'draft' and result['migrated']['note'] == 'local marker'
-    assert result['migrated']['revision'] == 1
+    assert result['migrated']['id'] == 'old-id' and len(result['migrated']['revision']) == 34
     assert result['states'] == ['fulfilled','rejected']
     assert result['after'] == result['interim'] and len(result['after']) == 1
-    assert result['after'][0]['revision'] == 2
+    assert result['after'][0]['id'] == 'old-id' and len(result['after'][0]['revision']) == 34
+    assert result['after'][0]['revision'] != result['migrated']['revision']
     assert result['conflict'] == 'conflict' and result['duplicate'] == 'similar' and result['capacity'] == 'capacity'
+    assert result['staleAfterRestore'] == 'conflict' and result['restored']['note'] == 'restored'
     ctx.close()
-    print("PASS text-only IndexedDB migration, two writers, stale updates, duplicates and atomic capacity rollback.")
+    print("PASS text-only IndexedDB migration, two writers, stale edits before and after restore, duplicates and atomic rollback.")
 
 
 if __name__ == '__main__':

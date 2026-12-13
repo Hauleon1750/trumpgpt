@@ -10,7 +10,7 @@ const dialog = $("editor");
 export function editor(app) {
   let current, image, imageURL, timer, writing, error, conflict;
   let dirty = false, composing = false, reading = false, finishing = false;
-  let inferred = "", session = 0;
+  let inferred = "", session = 0, linkRevision = 0;
 
   function preview() {
     if (imageURL) URL.revokeObjectURL(imageURL);
@@ -59,6 +59,7 @@ export function editor(app) {
     composing = dirty = reading = finishing = false;
     conflict = error = null;
     $("keep").checked = false;
+    clearInvalid();
     for (const key of fields) $(key).value = current[key];
     for (const key of pairs) for (const lang of ["en","zh"]) {
       const value = current[key][lang];
@@ -86,7 +87,16 @@ export function editor(app) {
     return localRow(raw);
   }
 
+  function clearInvalid() {
+    for (const field of all("#editor [aria-invalid]")) {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+    $("inline-error").hidden = true;
+  }
+
   function revealError() {
+    clearInvalid();
     if (error?.field) {
       const input = $(error.field.replace(".","-"));
       const details = input?.closest("details");
@@ -94,6 +104,14 @@ export function editor(app) {
       if (input) {
         input.focus({preventScroll:true});
         input.setAttribute("aria-invalid","true");
+        input.setAttribute("aria-describedby","inline-error");
+        const line = $("inline-error");
+        line.textContent = message(error);
+        line.hidden = false;
+        const anchor = input.closest("label,.row") || input;
+        anchor.after(line);
+        input.scrollIntoView({block:"center"});
+        return;
       }
     }
     (conflict && !$("keep").checked ? $("duplicate") : $("editor-message")).scrollIntoView({block:"center"});
@@ -101,7 +119,7 @@ export function editor(app) {
 
   async function persist() {
     clearTimeout(timer);
-    if (writing) await writing;
+    while (writing) await writing;
     if (reading || composing || !dialog.open) return false;
     if (!dirty && current.revision) return true;
     try {
@@ -120,9 +138,15 @@ export function editor(app) {
         .then(() => {
           current = app.rows.find(item => item.id === row.id);
           conflict = null;
-        }).catch(reason => {
+        }).catch(async reason => {
           dirty = true;
           error = reason;
+          if (["conflict","similar"].includes(reason.message)) {
+            try {
+              await app.refresh();
+              if (reason.message === "similar") conflict = duplicateIndex(app.rows).check(row,!!current.revision);
+            } catch (refreshError) { error = refreshError; }
+          }
         }).finally(() => {
           writing = null;
           info();
@@ -141,6 +165,7 @@ export function editor(app) {
     const key = event?.target?.id;
     if (key === "screenshot") return;
     if (key === "source") {
+      linkRevision++;
       const next = platformFor($("source").value.trim());
       if (!$("platform").value || $("platform").value === inferred) $("platform").value = next;
       inferred = next;
@@ -149,7 +174,7 @@ export function editor(app) {
       conflict = null;
       $("keep").checked = false;
     }
-    for (const field of all("#editor [aria-invalid]")) field.removeAttribute("aria-invalid");
+    clearInvalid();
     dirty = true;
     error = null;
     clearTimeout(timer);
@@ -195,7 +220,10 @@ export function editor(app) {
     }
   }
 
-  $("editor").addEventListener("input",changed);
+  // Safari date pickers and selects may only dispatch change on confirmation.
+  const pickers = "select,input[type=date],input[type=checkbox]";
+  dialog.addEventListener("input",event => { if (!event.target.matches(pickers)) changed(event); });
+  dialog.addEventListener("change",event => { if (event.target.matches(pickers)) changed(event); });
   dialog.addEventListener("compositionstart",() => { composing = true; clearTimeout(timer); });
   dialog.addEventListener("compositionend",event => { composing = false; changed(event); });
   dialog.addEventListener("cancel",event => { event.preventDefault(); finish("close"); });
@@ -212,12 +240,13 @@ export function editor(app) {
     if (value && /https:\/\//i.test(value)) { event.preventDefault(); paste(value); }
   });
   $("paste").onclick = async () => {
-    const id = session;
+    const id = session, revision = ++linkRevision;
     try {
       const value = await navigator.clipboard.readText();
-      if (session === id) paste(value);
+      if (!value.trim()) throw Error("paste");
+      if (session === id && linkRevision === revision) paste(value);
     } catch {
-      if (id !== session) return;
+      if (id !== session || linkRevision !== revision) return;
       $("source").focus();
       error = Error("paste");
       info();

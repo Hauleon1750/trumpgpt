@@ -457,5 +457,202 @@ def geometry(browser,url,server):
     print('PASS 320, 375, 390, 430 and 1024 px layouts, three languages, 44 px touch targets, long inputs, reduced height and six sources.')
 
 
+
+def storage_failures(browser,url,server):
+    deny = """Object.defineProperty(window,"indexedDB",{get(){
+      throw new DOMException("Browser denied storage","SecurityError");
+    }});"""
+    ctx,p,errors = init(browser,url,script=deny)
+    expect(p.locator('#storage-error')).to_contain_text('Local storage is unavailable')
+    expect(p.locator('#new')).to_be_disabled()
+    expect(p.locator('#import-file')).to_be_disabled()
+    p.locator('[data-view=sources]').click()
+    expect(p.locator('.directory a')).to_have_count(6)
+    p.goto(url+'archives.html')
+    expect(p.locator('#count')).to_have_text("60")
+    p.goto(url)
+    p.locator('#prompts button').first.click()
+    expect(p.locator('#thread .msg')).to_have_count(3)
+    assert not errors,errors
+    ctx.close()
+
+    quota = """const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (...args) {
+        if (this.name==='candidates' && window.noSpace) {
+          throw new DOMException("Simulated browser quota","QuotaExceededError");
+        }
+        return put.apply(this,args);
+      };"""
+    ctx,p,errors = init(browser,url,script=quota)
+    opened(p)
+    loc = p.locator
+    loc('#new').click()
+    loc('#source').fill(LINK)
+    loc('#save').click()
+    expect(loc('.record')).to_have_count(1)
+    initial = read_db(p)
+    p.evaluate('window.noSpace=true')
+    loc('.record').click()
+    loc('#translation').fill(ZH)
+    loc('#save').click()
+    expect(loc('#editor-message')).to_contain_text('Browser storage is full')
+    expect(loc('#translation')).to_have_value(ZH)
+    assert read_db(p) == initial
+    p.evaluate('window.noSpace=false')
+    loc('#save').click()
+    expect(loc('#editor')).to_be_hidden()
+    assert read_db(p)[0]['translation'] == ZH
+    assert not errors,errors
+    ctx.close()
+    print('PASS IndexedDB denial leaves official site usable. Quota error retains old data and lets the user retry.')
+
+
+def delayed_paste(browser,url,server):
+    ctx,p,errors = init(browser,url,script="""navigator.clipboard.readText = () => new Promise(resolve=>{
+      window.finishPaste = () => resolve('https://example.org/pasted');
+    });""")
+    opened(p)
+    loc = p.locator
+    loc('[data-view=sources]').click()
+    expect(loc('#sources')).to_be_visible()
+    loc('#new').click()
+    loc('#paste').click()
+    loc('#source').fill(LINK)
+    p.evaluate('window.finishPaste()')
+    expect(loc('#source')).to_have_value(LINK,timeout=1000)
+    loc('#save').click()
+    expect(loc('#queue')).to_be_visible(timeout=1200)
+    expect(loc('.record')).to_contain_text(LINK)
+    assert not errors,errors
+    ctx.close()
+    print('PASS delayed clipboard permission cannot overwrite new typing. Save returns to queue from source guide.')
+
+
+def stale_tab(browser,url,server):
+    ctx,a,errors = init(browser,url)
+    opened(a)
+    a.locator('#new').click()
+    a.locator('#source').fill(LINK)
+    a.locator('#save').click()
+    expect(a.locator('.record')).to_have_count(1)
+    b = ctx.new_page()
+    b.goto(url+'manager.html')
+    opened(b)
+    a.locator('.record').click()
+    b.locator('.record').click()
+    b.locator('#translation').fill('较新的版本')
+    b.locator('#save').click()
+    expect(b.locator('#editor')).to_be_hidden()
+    a.locator('#translation').fill('独立的修改')
+    a.locator('#save').click()
+    expect(a.locator('#editor-message')).to_contain_text('changed elsewhere')
+    expect(a.locator('#translation')).to_have_value('独立的修改')
+    assert read_db(a)[0]['translation'] == '较新的版本'
+    confirm(a)
+    a.locator('#leave').click()
+    expect(a.locator('#editor')).to_be_hidden()
+    expect(a.locator('.record')).to_contain_text('较新的版本',timeout=1200)
+    assert not errors,errors
+    ctx.close()
+    print('PASS stale edit warned and preserved, queue refreshed after discarding an out-of-date edit.')
+
+def restore_guard(browser,url,server):
+    ctx,a,errors = init(browser,url,'manager.html#files')
+    opened(a)
+    loc = a.locator
+    upload(a,[{'id':'one-id','source':LINK,'english':'First sample.'},
+              {'id':'two-id','source':LINK,'english':'Other sample.'}])
+    expect(loc('#incoming input:checked')).to_have_count(1)
+    loc('#incoming input:not(:checked)').check()
+    loc('#apply-import').click()
+    expect(loc('#file-status')).to_contain_text('Saved locally')
+    confirm(a)
+    old = download(a,'#backup')
+    upload(a,old)
+    expect(loc('#incoming input:checked')).to_have_count(0)
+    expect(loc('#include-distinct')).to_be_hidden()
+    loc('#incoming input').first.check()
+    confirm(a,False)
+    loc('#apply-import').click()
+    expect(loc('#preview')).to_be_visible()
+    b = ctx.new_page()
+    b.goto(url+'manager.html')
+    opened(b)
+    b.locator('.record').filter(has_text=old['items'][0]['english']).click()
+    b.locator('#translation').fill('新译文')
+    b.locator('#save').click()
+    expect(b.locator('#editor')).to_be_hidden()
+    confirm(a)
+    loc('#apply-import').click()
+    expect(loc('#file-status.danger')).to_contain_text('changed elsewhere')
+    assert any(row['translation'] == '新译文' for row in read_db(a))
+    upload(a,old)
+    expect(loc('#file-status')).to_have_text('')
+    loc('#incoming label').filter(has_text=old['items'][0]['english']).locator('input').check()
+    confirm(a)
+    loc('#apply-import').click()
+    expect(loc('#file-status')).to_contain_text('Saved locally')
+    assert not any(row['translation'] for row in read_db(a))
+    assert not errors,errors
+    ctx.close()
+
+    ctx,p,errors = init(browser,url,'manager.html#files')
+    opened(p)
+    upload(p,old)
+    expect(p.locator('#incoming input:checked')).to_have_count(1)
+    p.locator('#include-distinct').click()
+    expect(p.locator('#incoming input:checked')).to_have_count(2)
+    p.locator('#apply-import').click()
+    expect(p.locator('#file-status')).to_contain_text('Saved locally')
+    assert {row['id'] for row in read_db(p)} == {'one-id','two-id'}
+    assert not errors,errors
+    ctx.close()
+    print('PASS selective restore, stale preview conflict, explicit replacement and same-document batch recovery.')
+
+
+def review_guard(browser,url,server):
+    ctx,p,errors = init(browser,url,script="""navigator.clipboard.readText = navigator.clipboard.writeText =
+      async () => { throw new DOMException('Mock denial','NotAllowedError'); };""")
+    opened(p)
+    loc = p.locator
+    loc('#new').click()
+    loc('#paste').click()
+    expect(loc('#editor-message')).to_contain_text('Paste directly')
+    loc('#source').fill('https://example.org/doc#access_token=EXAMPLE')
+    loc('#save').click()
+    expect(loc('#source')).to_have_attribute('aria-invalid','true')
+    assert not read_db(p)
+    loc('#source').fill(LINK)
+    loc('#state').select_option('ready')
+    loc('#save').click()
+    expect(loc('#english')).to_have_attribute('aria-invalid','true')
+    expect(loc('#inline-error')).to_be_visible()
+    ready(p)
+    loc('#save').click()
+    expect(loc('#editor')).to_be_hidden()
+    loc('#new').click()
+    other_link = 'https://records.example/second'
+    loc('#source').fill(other_link)
+    ready(p)
+    loc('#english').fill('Other sample for the mobile test.')
+    loc('#translation').fill('另一条手机测试示例。')
+    loc('#platform').fill('Example')
+    loc('#save').click()
+    expect(loc('.record')).to_have_count(2)
+    loc('#select-all').click()
+    loc('#export').click()
+    expect(loc('#outgoing')).to_contain_text(LINK)
+    expect(loc('#outgoing')).to_contain_text(other_link)
+    data = download(p,'#export-review')
+    assert len(data['records']) == 2
+    loc('#copy-task').click()
+    expect(loc('#manual-copy')).to_be_visible()
+    task = loc('#task').input_value()
+    assert NOTE not in task and all(r['source'] in task and r['id'] in task for r in data['records'])
+    assert not errors,errors
+    ctx.close()
+    print('PASS invalid links, missing required fields, two-item review packet, full URLs and manual clipboard fallback.')
+
+
 if __name__ == '__main__':
-    run(transactions,edit_flow,importing,offline,geometry)
+    run(transactions,edit_flow,importing,offline,geometry,storage_failures,delayed_paste,stale_tab,restore_guard,review_guard)

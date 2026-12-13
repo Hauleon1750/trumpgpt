@@ -4,7 +4,7 @@ import {$, conflictText, description, message, node, say} from "./manager-ui.mjs
 
 const privacy = () => say(
   "Include private notes, screenshots and their metadata in an unencrypted file? Keep it off public sites.",
-  "确认将私人备注、截图及图片元数据导入未加密的备份文件？请勿上传到公开网站。"
+  "确认将私人备注、截图及图片元数据导出至未加密的备份文件？请勿上传到公开网站。"
 );
 
 function status(target,text = "",bad = false) {
@@ -37,7 +37,12 @@ export function transfers(app) {
 
   function exportView() {
     $("export-info").textContent = say("Selected " + selected.length,"已选 " + selected.length + " 条");
-    $("outgoing").replaceChildren(...selected.map(row => node("div","",description(row).slice(0,110))));
+    $("outgoing").replaceChildren(...selected.map(row => {
+      const entry = node("div");
+      entry.append(node("strong","",description(row).slice(0,110)),
+        node("span","small",[row.speaker,row.date].filter(Boolean).join(" · ")),node("span","small",row.source));
+      return entry;
+    }));
     let reason;
     if (!app.published) reason = Error("catalogue");
     else try { packet(selected,app.published,true); } catch (error) { reason = error; }
@@ -78,7 +83,10 @@ export function transfers(app) {
 
   function updateImportButton() {
     const n = incoming.items.filter(entry => entry.chosen).length;
-    $("apply-import").textContent = say("Import " + n,"导入 " + n + " 条");
+    $("apply-import").textContent = incoming.restoring ?
+      say("Restore " + n,"恢复 " + n + " 条") : say("Import " + n,"导入 " + n + " 条");
+    $("include-distinct").hidden = !incoming.restoring ||
+      !incoming.items.some(item => !item.chosen && !item.locked && !item.replace && item.conflict);
     $("apply-import").disabled = busy || !n;
   }
 
@@ -88,14 +96,14 @@ export function transfers(app) {
     const {items,restoring} = incoming;
     $("preview-title").textContent = (restoring ? say("Restore preview","恢复预览") : say("Import preview","导入预览")) + " · " + items.length;
     const count = items.filter(item => item.conflict).length;
-    $("preview-info").textContent = say(count + " conflicts unchecked. Only selected items will be saved.",
-      count + " 项冲突默认不选，仅写入勾选内容。") + (restoring ? " " + say("Matching local IDs can be explicitly replaced.","可单独勾选以替换本机同 ID 记录。") : "");
+    $("preview-info").textContent = say(count + " possible duplicates. Only checked items will be saved.",
+      count + " 项可能重复，仅写入勾选内容。") + (restoring ? " " + say("Matching local IDs can be explicitly replaced.","可单独勾选以替换本机同 ID 记录。") : "");
     $("incoming").replaceChildren(...items.map(entry => {
       const {row,conflict,locked,replace} = entry;
       const label = node("label",conflict ? "conflict" : "");
       const input = node("input");
       input.type = "checkbox";
-      input.disabled = locked;
+      input.disabled = locked || busy;
       input.checked = entry.chosen;
       input.onchange = () => { entry.chosen = input.checked; updateImportButton(); };
       const details = node("span");
@@ -158,6 +166,8 @@ export function transfers(app) {
     busy = true;
     usage();
     $("cancel-import").disabled = true;
+    $("include-distinct").disabled = true;
+    for (const box of $("incoming").querySelectorAll("input")) box.disabled = true;
     updateImportButton();
     try {
       await app.write(chosen.map(item => ({
@@ -169,7 +179,8 @@ export function transfers(app) {
     finally {
       busy = false;
       $("cancel-import").disabled = false;
-      if (incoming) updateImportButton();
+      $("include-distinct").disabled = false;
+      if (incoming) renderPreview();
       usage();
       $("file-status").scrollIntoView({block:"center"});
     }
@@ -186,6 +197,10 @@ export function transfers(app) {
       $("task").focus();
       $("task").select();
     }
+  };
+  $("include-distinct").onclick = () => {
+    for (const item of incoming.items) if (!item.locked && !item.replace && item.conflict) item.chosen = true;
+    renderPreview();
   };
   $("cancel-import").onclick = cancel;
   $("export-candidates").onclick = () => regular(false);

@@ -26,6 +26,8 @@ input:not([type=checkbox]),select,textarea { display:block; width:100%; padding:
 input, textarea, select { scroll-margin:84px; }
 input[type=date] { -webkit-appearance:none; text-align:left; }
 input[type=checkbox] { min-height:0; flex:none; width:20px; height:20px; cursor:pointer; accent-color:var(--green); }
+[aria-invalid=true] { border:2px solid var(--red); }
+#inline-error { color:var(--red); grid-column:1/-1; }
 textarea { resize:vertical; line-height:1.5; }
 select { text-overflow:ellipsis; }
 label { display:block; font-weight:600; font-size:14px; }
@@ -147,6 +149,8 @@ footer { border-top:1px solid var(--line); padding-top:12px; }
   padding:10px 4px; min-height:48px; cursor:pointer; }
 #incoming label + label,#outgoing > div + div { border-top:1px solid var(--line); }
 #incoming input { margin:0; }
+#outgoing > div { display:grid; gap:1px; cursor:auto; }
+#outgoing span:empty { display:none; }
 #incoming .conflict { color:var(--red); }
 #selection { align-items:center; justify-content:space-around; gap:6px; z-index:5; }
 #cancel-selection,#leave,#close-outbox { padding:0; width:44px; flex:none; border:0; }

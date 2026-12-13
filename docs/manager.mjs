@@ -19,6 +19,7 @@ const app = {
   async write(changes) { replace(await save(app.db,changes)); },
   saved(row) {
     if (!visible(row)) clearFilters();
+    if ($("queue").hidden) location.hash = "queue";
     flash(say("Saved on this device.","已保存到本机。"));
     scrollTo(0,0);
   },

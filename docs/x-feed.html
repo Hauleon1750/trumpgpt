@@ -4,9 +4,12 @@
 <a class="twitter-timeline" data-dnt="true" data-height="420" href="https://x.com/WhiteHouse?ref_src=twsrc%5Etfw" target="_blank" rel="noopener noreferrer">@WhiteHouse on X</a>
 <script>
   // Send only the widget state to the parent. Never inspect the cross-origin timeline.
-  const widget = document.createElement("script");
-  widget.src = "https://platform.x.com/widgets.js";
-  widget.onerror = () => parent.postMessage("timeline-error","*");
-  window.twttr = {_e:[api => api.events.bind("rendered", () => parent.postMessage("timeline-rendered","*"))]};
-  document.body.append(widget);
+  // Never run the provider with this site's storage privileges, including direct visits.
+  if (parent !== window && self.origin === "null") {
+    const widget = document.createElement("script");
+    widget.src = "https://platform.x.com/widgets.js";
+    widget.onerror = () => parent.postMessage("timeline-error","*");
+    window.twttr = {_e:[api => api.events.bind("rendered", () => parent.postMessage("timeline-rendered","*"))]};
+    document.body.append(widget);
+  }
 </script></body></html>

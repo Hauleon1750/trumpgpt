@@ -107,6 +107,7 @@
         <p id="file-status" role="status"></p>
         <div id="preview" hidden>
           <h3 id="preview-title"></h3><p id="preview-info"></p>
+          <button class="text" id="include-distinct" data-zh="一并勾选不同 ID 的相似条目" hidden>Include similar items with distinct IDs</button>
           <div id="incoming"></div>
           <div class="row">
             <button id="cancel-import" data-zh="取消">Cancel</button>
@@ -144,6 +145,7 @@
   <div class="edit-body">
     <div class="edit-info"><div id="editor-language"></div><span id="save-state" role="status"></span></div>
     <div id="editor-message" role="alert" hidden></div>
+    <p id="inline-error" class="danger small" hidden></p>
     <div id="duplicate" class="warning" hidden>
       <p id="duplicate-detail"></p>
       <label class="check"><input id="keep" type="checkbox"><span data-zh="已核对，保留为独立记录">Keep as a separate record</span></label>

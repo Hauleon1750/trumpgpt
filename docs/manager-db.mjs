@@ -1,4 +1,4 @@
-import {duplicateIndex, invalid, localRow} from "./manager-data.mjs";
+import {duplicateIndex, invalid, localRow, makeId} from "./manager-data.mjs";
 import {backupSize, MAX_FILE, MAX_ROWS} from "./manager-files.mjs";
 
 const store = "candidates";
@@ -25,7 +25,7 @@ export function openLibrary(onClose = () => {}) {
           const current = cursor.result;
           if (!current) return;
           try {
-            current.update({...localRow(current.value),revision:1});
+            current.update({...localRow(current.value),revision:makeId()});
             current.continue();
           } catch { request.transaction.abort(); }
         };
@@ -77,7 +77,8 @@ function transaction(db,changes) {
             continue;
           }
           if (!allowSimilar && seen.check(clean,!!existing)) invalid("similar");
-          const saved = {...clean,revision:(base || 0)+1};
+          // A purged ID may return via restore. Never let an old tab's version match it again.
+          const saved = {...clean,revision:makeId()};
           if (!restore) saved.updated = Date.now();
           current.set(saved.id,saved);
           seen.add(saved);
