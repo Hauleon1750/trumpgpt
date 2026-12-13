@@ -2,6 +2,14 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
+## V1.4 开发分支 · 档案管理中心
+
+在本分支的「真实言论」页点「管理」，或启动下方静态服务器后打开 [本机管理页](http://localhost:8000/manager.html)。可先存链接或截图，稍后补全双语资料，导出审核包或复制核实任务。私人备份包含截图和核验备注。清除网站数据可能使本机候选丢失，请定期备份。
+
+候选只留在当前浏览器的 IndexedDB 中，没有账号保护或云端同步。手机端不提供正式入库操作。本分支未发布，正式网站仍为 V1.3.0。
+
+[手机操作与八张预览](review/manager.md) · [工程进度与验收记录](review/V1.4-progress.md) · [人工审核流程](review/README.md#本地候选审核)
+
 ## v1.3.0 · Presidential Archives Expansion
 
 2026-12-12 发布。本次从 12 条扩充到 60 条，加入中英检索、同主题追问、本地收藏及候选审核工具。喜剧与档案引文独立署名。保留 V1.2 的 36 条喜剧答复和语言偏好。
@@ -25,13 +33,16 @@
 python3 -m http.server 8000 --directory docs
 ```
 
-下面的检查依次使用 Node.js 22.8+、Python Playwright 与 Chromium、Python 标准库。浏览器回归在本机的临时目录中用 Git 提取 V1.2 的 `docs` 以检查升级，因此要有基准提交 `896d7e6`。若已安装 Playwright WebKit，也可运行 `ARCHIVE_BROWSER=webkit python3 tests/archive_browser.py`。两种引擎都会在断开本地服务器后检查离线使用。X 模拟只在 Chromium 执行。最后一个命令联网核对已登记政府文献，不连接社交平台。
+自动化检查使用 Node.js 22.8+、Python 3、Python Playwright 和系统 Chromium。升级测试从 Git 临时提取 V1.2 和 V1.3 的静态文件，需要有 `896d7e6` 和 `c050449` 的本地历史。浏览器测试默认使用 Chromium，也可在安装 Playwright WebKit 后为每条 Python 测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
 python3 tests/archive_browser.py
-python3 scripts/verify-sources.py
+python3 tests/manager_browser.py
+python3 tests/manager_journey.py
 ```
+
+管理页测试自带独立的本机服务器和全新浏览器环境。首次使用测试可通过 `MANAGER_PREVIEWS` 指定输出目录，仅使用演示材料。若日后编辑正式库，另外运行 `python3 scripts/verify-sources.py` 联网核对已登记政府原件。该命令不连接社交平台。
 
 [检索测试集](tests/queries.json)含 64 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 60 对原文与译文、追问、审核和导出。
 
@@ -39,7 +50,7 @@ python3 scripts/verify-sources.py
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。在已安装 V1.2 的 iPhone 联网打开一次，等更新后关闭再重开，核对 60 条及语言偏好。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。在有 V1.3.0 的测试环境中，更新前先收藏一条引言并设置语言。装入候选版本后联网打开一次，等更新后关闭再重开，核对 60 条、收藏及语言偏好。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
 
 ### V1.2 回退路径
 
