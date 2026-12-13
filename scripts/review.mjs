@@ -49,16 +49,20 @@ function candidate(row) {
 
 function evidence(row,sources) {
   const source = sources[row.source];
+  // A transcript can have many excerpts with different paragraph references.
+  const documentRoles = roleKeys.filter(k => k !== "locator" || row.platform !== govInfo);
   if (!isVerified(row) || !source?.attributionNote?.trim() ||
       source.rights !== (row.platform === govInfo ? govRights : new URL("/copyright/",row.source).href) ||
-      ["speaker","kind","date","platform","publisher",...roleKeys].some(k => source[k] !== row[k])) {
+      ["speaker","kind","date","platform","publisher",...documentRoles].some(k => source[k] !== row[k])) {
     fail("Not eligible for publication. Check source, rights and attribution for " + row.id);
   }
   if (row.platform === govInfo) {
     // The editor must record both the precise paragraph and the preceding speaker label.
     // A valid URL or a different reviewed quotation in the same transcript is insufficient.
     const anchor = source.excerpts?.[row.id];
-    const digest = hash([row.english,row.translation,row.document.en,row.document.zh,row.context.en,row.context.zh]);
+    const fields = [row.english,row.translation,row.document.en,row.document.zh,row.context.en,row.context.zh];
+    if (Object.hasOwn(row,"locator")) fields.push(row.locator);
+    const digest = hash(fields);
     if (!/^[0-9a-f]{64}$/.test(source.textSha256) || !anchor ||
         !Number.isSafeInteger(anchor.turn) || !Number.isSafeInteger(anchor.paragraph) ||
         anchor.turn < 1 || anchor.turn > anchor.paragraph || anchor.sha256 !== digest) {

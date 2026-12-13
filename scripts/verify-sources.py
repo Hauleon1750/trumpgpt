@@ -12,6 +12,7 @@ from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 RECORDS = Path(__file__).resolve().parents[1] / 'docs/data/quotes.json'
 HOSTS = {'www.whitehouse.gov', 'trumpwhitehouse.archives.gov', 'www.govinfo.gov'}
+GPO_RIGHTS = 'https://www.govinfo.gov/about/policies#copyright'
 
 
 class SourceText(HTMLParser):
@@ -41,15 +42,24 @@ def norm(text):
     return re.sub(r'\s+', ' ', text).strip()
 
 
-def dcpd(row, review, text):
+def extract_text(stream):
+    raw = stream.read(4_194_305)
+    if len(raw) > 4_194_304:
+        raise ValueError('Review oversized document manually')
+    parser = SourceText()
+    parser.feed(raw.decode('utf-8'))
+    parser.close()
+    return ''.join(parser.parts)
+
+
+def dcpd_anchor(row, text, turn, paragraph):
     # Number paragraphs from one after the title, administration, heading and event date.
     # The digest pins the entire normalized transcript, including intervening turns and notes.
     lines = [norm(x) for x in text.splitlines() if x.strip()]
     name = row['id']
     match = re.fullmatch(r'https://www\.govinfo\.gov/content/pkg/(DCPD-(20\d\d)\d{5})/html/\1\.htm', row['source'])
     if not match or len(lines) < 6 or row['kind'] != 'speech' or row['speaker'] != 'Donald J. Trump' or \
-            row['platform'] != 'GovInfo (GPO)' or row['publisher'] != 'Office of the Federal Register (NARA)' or \
-            review['rights'] != 'https://www.govinfo.gov/about/policies#copyright':
+            row['platform'] != 'GovInfo (GPO)' or row['publisher'] != 'Office of the Federal Register (NARA)':
         raise ValueError('Wrong GovInfo source or role: '+name)
     package = match[1].replace('-','')
     date = datetime.date.fromisoformat(row['date'])
@@ -59,8 +69,6 @@ def dcpd(row, review, text):
             or 'not available for verification' in norm(text).lower()
             or not any(line.startswith('NOTE: The President spoke') for line in lines)):
         raise ValueError('Check DCPD identity, date or qualification: '+name)
-    anchor = review['excerpts'][name]
-    turn, paragraph = anchor['turn'], anchor['paragraph']
     body = lines[4:]
     end = next(i for i,x in enumerate(body) if x.startswith('NOTE:'))
     if type(turn) is not int or type(paragraph) is not int or not 1 <= turn <= paragraph <= end or \
@@ -76,14 +84,39 @@ def dcpd(row, review, text):
     excerpt = row['english']
     if body[paragraph-1].count(excerpt) != 1 or sum(line.count(excerpt) for line in body[:end]) != 1:
         raise ValueError('Not one exact uninterrupted DCPD excerpt: '+name)
-    digest = hashlib.sha256('\n'.join(lines).encode()).hexdigest()
-    if digest != review['textSha256']:
-        raise ValueError('Official transcript changed. Recheck all speakers and context: '+name)
     fields = [excerpt,row['translation'],row['document']['en'],row['document']['zh'],
               row['context']['en'],row['context']['zh']]
+    if 'locator' in row:
+        fields.append(row['locator'])
+    if not all(isinstance(value,str) and value.strip() for value in fields):
+        raise ValueError('Missing bilingual text or locator: '+name)
     digest = hashlib.sha256(json.dumps(fields,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
-    if digest != anchor['sha256']:
+    return {'textSha256':hashlib.sha256('\n'.join(lines).encode()).hexdigest(),
+            'excerpts':{name:{'turn':turn,'paragraph':paragraph,'sha256':digest}}}
+
+
+def dcpd(row, review, text):
+    name = row['id']
+    if review['rights'] != GPO_RIGHTS:
+        raise ValueError('Check GPO reuse conditions: '+name)
+    anchor = review['excerpts'][name]
+    computed = dcpd_anchor(row, text, anchor['turn'], anchor['paragraph'])
+    if computed['textSha256'] != review['textSha256']:
+        raise ValueError('Official transcript changed. Recheck all speakers and context: '+name)
+    if computed['excerpts'][name]['sha256'] != anchor['sha256']:
         raise ValueError('Recheck wording or translation: '+name)
+
+
+def local_anchor(records, name, html, turn, paragraph):
+    # A human selects one ID and two paragraph numbers. Never trust a downloaded approval
+    # flag, fetch an input URL, copy notes or alter the official ledger here.
+    if len(name) > 100 or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)+',name):
+        raise ValueError('Use a valid candidate ID')
+    rows = [row for row in records if row.get('id') == name]
+    if len(rows) != 1:
+        raise ValueError('Select exactly one candidate with this ID')
+    with Path(html).open('rb') as src:
+        return dcpd_anchor(rows[0], extract_text(src), int(turn), int(paragraph))
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -94,7 +127,16 @@ class NoRedirect(HTTPRedirectHandler):
 def main():
     options = argparse.ArgumentParser(description=__doc__)
     options.add_argument('catalogue', type=Path, nargs='?', default=RECORDS)
-    records = json.loads(options.parse_args().catalogue.read_text())['records']
+    options.add_argument('--anchor', nargs=4, metavar=('ID','LOCAL_HTML','TURN','PARAGRAPH'),
+                         help='Local DCPD digest suggestion only. No requests, approval or writes.')
+    args = options.parse_args()
+    records = json.loads(args.catalogue.read_text(encoding='utf-8'))['records']
+    if args.anchor:
+        try:
+            print(json.dumps(local_anchor(records, *args.anchor),indent=2))
+        except (ValueError, KeyError, AttributeError, TypeError, OSError) as err:
+            options.error('Cannot prepare anchor. Check the local file, ID and paragraphs. '+type(err).__name__)
+        return
     reviews = json.loads((RECORDS.parents[2] / 'review/sources.json').read_text())
     sources = {}
     last_archive = None
@@ -116,13 +158,7 @@ def main():
             with client.open(Request(url, headers={'User-Agent': 'TrumpGPT-Archive-Review/1.5'}), timeout=25) as response:
                 if response.status != 200 or response.url != url or response.headers.get_content_type() != 'text/html':
                     raise ValueError('Unexpected source response for ' + url)
-                raw = response.read(4_194_305)
-                if len(raw) > 4_194_304:
-                    raise ValueError('Review oversized document manually')
-                parser = SourceText()
-                parser.feed(raw.decode('utf-8'))
-                parser.close()
-                sources[url] = ''.join(parser.parts)
+                sources[url] = extract_text(response)
             if archive:
                 last_archive = time.monotonic()
         if parsed.netloc == 'www.govinfo.gov':

@@ -53,3 +53,23 @@ test("all new copied citations name the DCPD publisher, retain the original URL 
     }
   }
 });
+
+test("two excerpts in one transcript can have separate, individually reviewed paragraph locators",()=>{
+  const pair=fresh.filter(row=>row.source.includes("DCPD-202600651")).slice(0,2);
+  assert.equal(pair.length,2);
+  const ledger=structuredClone(sources);
+  const items=pair.map(row=>{
+    const anchor=ledger[row.source].excerpts[row.id];
+    const locator="第 "+anchor.paragraph+" 段";
+    const fields=[row.english,row.translation,row.document.en,row.document.zh,row.context.en,row.context.zh,locator];
+    anchor.sha256=createHash("sha256").update(JSON.stringify(fields)).digest("hex");
+    return {...row,locator};
+  });
+  assert.notEqual(items[0].locator,items[1].locator);
+  let queue=review("import",[],[],ledger,[items]);
+  assert.throws(()=>review("approve",queue,[],sources,[items[0].id,items[0].verification.checked]),/changed reviewed/);
+  for (const item of items) queue=review("approve",queue,[],ledger,[item.id,item.verification.checked]);
+  assert.deepEqual(review("build",queue,[],ledger),items);
+  queue[0].locator=items[1].locator;
+  assert.throws(()=>review("build",queue,[],ledger),/changed reviewed/);
+});
