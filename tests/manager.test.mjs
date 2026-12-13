@@ -175,3 +175,15 @@ test("single-line form fields reject hidden extra lines on import instead of los
   const input = await parseFile(JSON.stringify([{source:candidate.source,context:{zh:"甲\n乙"}}]));
   assert.equal(input.rows[0].context.zh,"甲\n乙");
 });
+
+test("link-only research is available before packet completeness and never carries a private note",() => {
+  const draft = localRow({source:candidate.source,note:"private early note"});
+  const task = reviewTask([draft]);
+  assert.match(task,/Treat missing fields as unknown/);
+  assert.ok(task.includes(draft.source) && task.includes(draft.id));
+  assert.doesNotMatch(task,/private early note|verification|receipt/);
+  assert.throws(()=>packet([draft],published,true),/notReady/);
+  assert.throws(()=>reviewTask([{...draft,state:"withdrawn"}]),/taskSource/);
+  assert.throws(()=>reviewTask([{...draft,deleted:true}]),/taskSource/);
+  assert.throws(()=>reviewTask([localRow({english:"No link"})]),/taskSource/);
+});

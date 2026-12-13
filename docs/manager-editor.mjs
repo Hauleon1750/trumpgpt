@@ -1,7 +1,7 @@
 import {sections} from "./archive-data.mjs";
 import {cleanFields, duplicateIndex, localRow, pastedLink, platformFor, splitTopics, states, types} from "./manager-data.mjs";
 import {checkedImage} from "./manager-files.mjs";
-import {$, all, conflictText, flash, message, options, say} from "./manager-ui.mjs";
+import {$, all, conflictText, flash, label, message, options, say} from "./manager-ui.mjs";
 
 const fields = ["source","english","translation","speaker","publisher","platform","date","kind","section","state","note"];
 const pairs = ["document","context","topics"];
@@ -48,7 +48,8 @@ export function editor(app) {
     options($("kind"),types,empty);
     options($("section"),sections,empty);
     if (!dialog.open) return;
-    $("editor-title").textContent = say("Candidate","候选编辑");
+    $("editor-title").replaceChildren(label("Candidate","候选编辑"));
+    if (error && !$("inline-error").hidden) $("inline-error").textContent = message(error);
     info();
   }
 

@@ -73,7 +73,7 @@ function selectState(key) {
 
 function selection(pool) {
   $("selection").hidden = !selected.size;
-  $("selected-count").textContent = say(selected.size + " selected","已选 " + selected.size + " 条");
+  $("selected-count").replaceChildren(label(selected.size + " selected","已选 " + selected.size + " 条"));
   $("select-all").hidden = !pool.length || filter("state").value === "trash";
   const checked = pool.length && pool.every(row => selected.has(row.id));
   $("select-all").textContent = checked ? say("Deselect","取消全选","\n") : say("Select all","全选","\n");
@@ -122,7 +122,7 @@ function render() {
   const counts = {draft:0,pending:0,needs:0,ready:0,withdrawn:0,trash:0};
   for (const row of app.rows) counts[row.deleted ? "trash" : row.state]++;
   const state = filter("state").value;
-  const ledger = {draft:states.draft,pending:["To verify","待核实"],needs:["To fill","待补充"],ready:["Ready","待提交审核"]};
+  const ledger = {draft:["Drafts","草稿"],pending:["To verify","待核实"],needs:["Incomplete","待补充"],ready:["Ready","待提交审核"]};
   $("counts").replaceChildren(...Object.entries(ledger).map(([key,title]) => {
     const btn = node("button");
     btn.dataset.queue = key;
@@ -161,6 +161,7 @@ function clearFilters() {
   reset();
 }
 function translate() {
+  $("flash").hidden = true;
   options(filter("state"),{...states,trash:["Trash","回收站"]},["Active queue","在办候选"]);
   options(filter("section"),sections,["All sections","全部栏目"]);
   options(filter("kind"),types,["All types","全部类型"]);

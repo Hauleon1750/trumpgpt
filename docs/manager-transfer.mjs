@@ -7,10 +7,23 @@ const privacy = () => say(
   "确认将私人备注、截图及图片元数据导出至未加密的备份文件？请勿上传到公开网站。"
 );
 
-function status(target,text = "",bad = false) {
+// Redraw active notices on a language switch without recreating download URLs.
+const notices = new Map();
+function status(target,words,bad = false) {
   const line = $(target);
   line.classList.toggle("danger",bad);
-  line.replaceChildren(text);
+  line.replaceChildren();
+  if (!words) { notices.delete(target); return; }
+  const label = node("span");
+  line.append(label);
+  const refresh = () => {
+    label.textContent = words();
+    const link = line.querySelector("a");
+    if (link) link.textContent = say("Save JSON again","重新保存 JSON");
+  };
+  notices.set(target,refresh);
+  refresh();
+  if (bad) line.scrollIntoView({block:"center"});
 }
 
 function download(text,name,target) {
@@ -19,18 +32,20 @@ function download(text,name,target) {
   link.href = URL.createObjectURL(file);
   link.download = "trumpgpt-" + name + "-" + new Date().toISOString().slice(0,10) + ".json";
   // Keep a user-tappable link for Safari when an asynchronous click is suppressed.
-  status(target,say("File ready.","文件已生成。") + " ");
+  status(target,() => say("File ready.","文件已生成。") + " ");
   $(target).append(link);
+  $(target).scrollIntoView({block:"nearest"});
   link.click();
   setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); },60000);
 }
 
 export function transfers(app) {
-  let selected = [], incoming, busy = false;
+  let selected = [], incoming, taskText, busy = false;
 
   function usage() {
-    const count = app.rows.length, size = (backupSize(app.rows)/1048576).toFixed(2);
-    $("usage").textContent = say(count + " on device, including trash","本机共 " + count + " 条，含回收站") + " · ≈ " + size + " MiB";
+    const count = app.rows.length, bytes = count ? backupSize(app.rows) : 0;
+    const size = bytes < 1048576 ? Math.ceil(bytes/1024) + " KiB" : (bytes/1048576).toFixed(2) + " MiB";
+    $("usage").textContent = say(count + " on device, including trash","本机共 " + count + " 条，含回收站") + " · ≈ " + size;
     $("backup").disabled = !app.db || busy || !count;
     $("import-file").disabled = !app.db || busy;
   }
@@ -46,9 +61,15 @@ export function transfers(app) {
     let reason;
     if (!app.published) reason = Error("catalogue");
     else try { packet(selected,app.published,true); } catch (error) { reason = error; }
-    $("export-review").disabled = $("copy-task").disabled = !!reason;
+    $("export-review").disabled = !!reason;
     $("review-help").textContent = reason ? message(reason) :
       say("For independent review only. This does not publish anything.","仅供人工复核，不会发布。");
+    taskText = "";
+    try {
+      taskText = reviewTask(selected);
+      $("task-help").textContent = reason ? say("You can still copy a source-check task.","有公开链接的在办候选可以先复制核实任务。") : "";
+    } catch (error) { $("task-help").textContent = message(error); }
+    $("copy-task").disabled = !taskText;
   }
 
   function open(rows) {
@@ -64,7 +85,7 @@ export function transfers(app) {
     try {
       const data = packet(selected,app.published || [],forReview);
       download(JSON.stringify(data),forReview ? "review" : "candidates","export-status");
-    } catch (error) { status("export-status",message(error,"download"),true); }
+    } catch (error) { status("export-status",() => message(error,"download"),true); }
   }
 
   async function privateCopy(single) {
@@ -73,11 +94,11 @@ export function transfers(app) {
     const target = single ? "export-status" : "file-status";
     const button = single ? $("private-selection") : $("backup");
     button.disabled = true;
-    status(target,say("Preparing backup…","正在生成备份…"));
+    status(target,() => say("Preparing backup…","正在生成备份…"));
     try {
       const rows = single ? selected : await app.refresh();
       download(await backup(rows),"PRIVATE-backup",target);
-    } catch (error) { status(target,message(error,"download"),true); }
+    } catch (error) { status(target,() => message(error,"download"),true); }
     finally { busy = false; button.disabled = false; usage(); }
   }
 
@@ -135,7 +156,7 @@ export function transfers(app) {
     busy = true;
     cancel();
     usage();
-    status("file-status",say("Checking file…","正在检查文件…"));
+    status("file-status",() => say("Checking file…","正在检查文件…"));
     try {
       if (!file.size || file.size > MAX_FILE) throw Error("file");
       let text;
@@ -147,7 +168,7 @@ export function transfers(app) {
       for (const item of items) item.chosen = !item.conflict && !item.locked;
       incoming = {items,restoring:parsed.restoring};
       status("file-status");
-    } catch (error) { status("file-status",message(error,"format"),true); }
+    } catch (error) { status("file-status",() => message(error,"format"),true); }
     finally {
       busy = false;
       usage();
@@ -174,8 +195,9 @@ export function transfers(app) {
         row:item.row,base:item.replace || undefined,allowSimilar:!!item.conflict,restore:incoming.restoring
       })));
       cancel();
-      status("file-status",say("Saved locally · " + chosen.length + ". No publication.","已保存 " + chosen.length + " 条至本机，未发布。"));
-    } catch (error) { status("file-status",message(error),true); }
+      const count = chosen.length;
+      status("file-status",() => say("Saved locally · " + count + ". No publication.","已保存 " + count + " 条至本机，未发布。"));
+    } catch (error) { status("file-status",() => message(error),true); }
     finally {
       busy = false;
       $("cancel-import").disabled = false;
@@ -187,10 +209,10 @@ export function transfers(app) {
   };
 
   $("copy-task").onclick = async () => {
-    const text = reviewTask(selected,app.published);
+    const text = taskText;
     try {
       await navigator.clipboard.writeText(text);
-      status("export-status",say("Review task copied. Nothing sent.","审核任务已复制，未发送。"));
+      status("export-status",() => say("Review task copied. Nothing sent.","审核任务已复制，未发送。"));
     } catch {
       $("manual-copy").hidden = false;
       $("task").value = text;
@@ -210,6 +232,8 @@ export function transfers(app) {
     $("task").value = "";
     $("outgoing").replaceChildren();
     selected = [];
+    taskText = "";
+    status("export-status");
   };
   $("backup").onclick = () => privateCopy(false);
   $("private-selection").onclick = () => privateCopy(true);
@@ -218,5 +242,6 @@ export function transfers(app) {
     usage();
     renderPreview();
     if ($("outbox").open) exportView();
+    for (const refresh of notices.values()) refresh();
   }};
 }

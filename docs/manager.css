@@ -131,8 +131,10 @@ button.record::after { content:"›"; position:absolute; right:0; top:calc(50% -
 #privacy { margin-top:22px; border-top:1px solid var(--ink); padding:15px 0 7px; color:var(--muted); font-size:14px; }
 #privacy strong { color:var(--ink); }
 #privacy p { margin-top:5px; }
-#privacy a,.link { display:inline-flex; min-height:44px; align-items:center; font-weight:600; }
+#privacy a,.link { display:inline-flex; gap:6px; flex-wrap:wrap; min-height:44px; align-items:center; font-weight:600; }
 footer { border-top:1px solid var(--line); padding-top:12px; }
+/* Account for sticky controls when the browser restores a section fragment. */
+main > section { scroll-margin-top:calc(10rem + env(safe-area-inset-top)); }
 .chapter { margin-top:24px; }
 .chapter h1 { padding-bottom:13px; border-bottom:4px double var(--ink); }
 .chapter p,#outbox p { font-size:15px; margin:10px 0 14px; color:var(--muted); }
@@ -155,6 +157,9 @@ footer { border-top:1px solid var(--line); padding-top:12px; }
 #selection { align-items:center; justify-content:space-around; gap:6px; z-index:5; }
 #cancel-selection,#leave,#close-outbox { padding:0; width:44px; flex:none; border:0; }
 #selected-count { font-size:14px; }
+#export { flex:none; }
+[data-language=both] #editor-title span + span { font-size:15px; margin-top:2px; }
+#task-help:empty { display:none; }
 #flash { position:fixed; width:max-content; max-width:90vw; left:50%; transform:translateX(-50%); z-index:7;
   bottom:calc(100px + env(safe-area-inset-bottom)); background:var(--ink); color:white; padding:10px 16px; font-size:14px; }
 dialog { color:var(--ink); background:var(--paper); padding:0; border:0; width:min(100%,680px); max-width:100%;
@@ -189,6 +194,9 @@ details p { margin-top:10px; }
 #outbox hr { border:0; border-top:1px solid var(--line); }
 #outbox #export-status,#files #file-status { color:var(--green); font-weight:600; }
 #outbox #export-status.danger,#files #file-status.danger,#editor #save-state.danger { color:var(--red); }
+@media (max-width:719px) {
+  body:has(#selection:not([hidden])) #navigation { visibility:hidden; }
+}
 @media (max-width:670px) {
   dialog { margin:auto auto 0; max-height:calc(100vh - env(safe-area-inset-top)); max-height:calc(100dvh - env(safe-area-inset-top)); }
   #editor { height:100%; }
