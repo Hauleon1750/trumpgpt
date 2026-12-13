@@ -1,7 +1,10 @@
 const scope = self.registration.scope;
 const prefix = "trumpgpt:" + encodeURIComponent(scope) + ":";
-const version = prefix + "v1.3.0";
-const files = ["./", "./index.html", "./style.css", "./app.js", "./archives.html", "./x-feed.html", "./archives.css", "./archives.mjs", "./archive-data.mjs", "./search.mjs", "./citation.mjs", "./assets/files.svg", "./data/quotes.json", "./comedy.mjs", "./locale.mjs", "./manifest.webmanifest", "./assets/press-mics.png", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png"];
+const version = prefix + "v1.4-manager-1";
+const files = ["./", "./index.html", "./style.css",
+  "./manager.html", "./manager.css", "./manager.mjs", "./manager-db.mjs", "./manager-data.mjs", "./manager-files.mjs",
+  "./manager-ui.mjs", "./manager-editor.mjs", "./manager-transfer.mjs", "./assets/card-file.svg",
+  "./app.js", "./archives.html", "./x-feed.html", "./archives.css", "./archives.mjs", "./archive-data.mjs", "./search.mjs", "./citation.mjs", "./assets/files.svg", "./data/quotes.json", "./comedy.mjs", "./locale.mjs", "./manifest.webmanifest", "./assets/press-mics.png", "./assets/icon-180.png", "./assets/icon-192.png", "./assets/icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(version);

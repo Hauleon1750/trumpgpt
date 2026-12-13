@@ -56,10 +56,16 @@ function transaction(db,changes) {
         const current = new Map(request.result.map(row => [row.id,row]));
         const seen = duplicateIndex(request.result);
         // Keep conflict checks and writes together. No await in a live Safari transaction.
-        for (const {row,base,allowSimilar,restore} of changes) {
+        for (const {row,base,allowSimilar,restore,purge} of changes) {
           const clean = localRow(row);
           const existing = current.get(clean.id);
           if (existing?.revision !== base) invalid("conflict");
+          if (purge) {
+            if (!existing?.deleted) invalid("conflict");
+            table.delete(clean.id);
+            current.delete(clean.id);
+            continue;
+          }
           if (!allowSimilar && seen.check(clean,!!existing)) invalid("similar");
           const saved = {...clean,revision:(base || 0)+1};
           if (!restore) saved.updated = Date.now();

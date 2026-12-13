@@ -80,7 +80,7 @@ def exercise(browser,url,server):
         for lang in ('en','zh','both'):
             click('[data-lang="'+lang+'"]')
             layout()
-        for selector in ('#browse-tab','#ask-tab','#saved-tab','#load-feed','.archive .choices button','#search',
+        for selector in ('.archive .manage','#browse-tab','#ask-tab','#saved-tab','#load-feed','.archive .choices button','#search',
                          '.source-link','#filters','#random','.copy','.bookmark'):
             box = loc(selector).first.bounding_box()
             assert box['height'] >= 44, (selector,box)
@@ -215,10 +215,13 @@ def exercise(browser,url,server):
     print('PASS 375x812 DPR 3, synthetic IME, offline launch, three comedy modes, citations, bilingual copy, archive entry.')
 
 
-def upgrade(browser,url,server,served):
-    # Boot the actual 1.2 site at the same Pages subpath, then switch the local server to this branch.
-    base = '896d7e6060b528a3b736d3381decec96301f4efb'
-    old = served.parent/'v12'
+def upgrade(browser,url,server,served,release):
+    # Boot a released site at the same Pages subpath, then switch the local server to this branch.
+    base,old_cache = {
+        '1.2': ('896d7e6060b528a3b736d3381decec96301f4efb','v1.2-archives-1'),
+        '1.3': ('c0504490435fafa663a29d0344c01a330189d65f','v1.3.0')
+    }[release]
+    old = served.parent/release
     files = subprocess.check_output(['git','ls-tree','-r','--name-only',base,'docs'],cwd=ROOT,text=True)
     # Extraction today would make the old files newer and cause spurious HTTP 304s.
     stamp = int(subprocess.check_output(['git','show','-s','--format=%ct',base],cwd=ROOT))
@@ -232,15 +235,22 @@ def upgrade(browser,url,server,served):
     context = browser.new_context(**MOBILE)
     page = context.new_page()
     page.goto(url+'archives.html')
-    expect(page.locator('#results article')).to_have_count(12)
     page.locator('[data-lang="zh"]').click()
-    # V1.2 saved only the language. Seed a compatible bookmark to exercise retention.
-    page.evaluate("""localStorage.setItem('trumpgpt.archives.saved',JSON.stringify(['2018-carrots-recount']))""")
+    if release == '1.2':
+        expect(page.locator('#results article')).to_have_count(12)
+        # This version only persisted language. Seed a compatible bookmark.
+        page.evaluate("""localStorage.setItem('trumpgpt.archives.saved',JSON.stringify(['2018-carrots-recount']))""")
+    else:
+        expect(page.locator('#count')).to_have_text("60")
+        page.locator('#search').fill('Carrots refused to concede')
+        expect(page.locator('#results article')).to_have_attribute('data-id','2018-carrots-recount')
+        page.locator('.bookmark').click()
+        assert '2018-carrots-recount' in page.evaluate("localStorage.getItem('trumpgpt.archives.saved')")
     previous_storage = page.evaluate('Object.entries(localStorage).sort()')
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('!!navigator.serviceWorker.controller')
     page.evaluate('caches.open("unrelated-local-cache")')
-    assert any('v1.2-archives-1' in name for name in page.evaluate('caches.keys()'))
+    assert any(old_cache in name for name in page.evaluate('caches.keys()'))
     served.unlink()
     served.symlink_to(ROOT/'docs',target_is_directory=True)
     # update() resolves before the new worker has precached all resources.
@@ -259,8 +269,8 @@ def upgrade(browser,url,server,served):
     }""")
     page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
     keys = page.evaluate('caches.keys()')
-    assert any(k.endswith(':v1.3.0') for k in keys), keys
-    assert not any('v1.2-' in k for k in keys), keys
+    assert any(k.endswith(':v1.4-manager-1') for k in keys), keys
+    assert not any(old_cache in k for k in keys), keys
     assert 'unrelated-local-cache' in keys
     disconnect(server,context)
     page.reload()
@@ -280,8 +290,13 @@ def upgrade(browser,url,server,served):
                          ('白宫文件提到过纸吸管吗？','白宫')]:
         page.locator('#search').fill(query)
         expect(page.locator('#results .speaker').first).to_have_text(author)
+    page.locator('.manage').click()
+    expect(page.locator('#new')).to_be_enabled()
+    expect(page.locator('#published')).to_contain_text('60')
+    expect(page.locator('.masthead [data-lang="zh"]')).to_have_attribute('aria-pressed','true')
+    assert page.evaluate('Object.entries(localStorage).sort()') == previous_storage
     context.close()
-    print('PASS installed 1.2 → 1.3.0, offline search, Chinese preference, seeded bookmark and unrelated cache isolation.')
+    print('PASS installed',release,'→ 1.4, offline manager & search, Chinese preference, bookmark and cache isolation.')
 
 
 if __name__ == '__main__':
@@ -294,7 +309,7 @@ if __name__ == '__main__':
         else:
             browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
         print('Engine',browser.browser_type.name,browser.version)
-        for check,args in [(exercise,()),(upgrade,(served,))]:
+        for check,args in [(exercise,()),(upgrade,(served,'1.2')),(upgrade,(served,'1.3'))]:
             with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
                 threading.Thread(target=server.serve_forever,daemon=True).start()
                 try:

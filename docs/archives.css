@@ -12,7 +12,7 @@
 .archive .bar { height:58px; }
 .archive .brand { color:var(--ink); font:bold 26px Georgia,serif; gap:0; text-decoration:none; letter-spacing:-1.8px; }
 .archive .brand span, .archive h1 em { color:var(--red); }
-.folio { font:bold 12px var(--mono); letter-spacing:.13em; }
+.archive .manage { min-width:46px; padding:0 6px; color:var(--green); font-size:14px; font-weight:600; text-decoration:underline; }
 .back::before { content:"←"; margin-right:6px; }
 .back { font-size:14px; font-weight:bold; text-decoration:none; }
 .archive-head { padding:20px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:4px double var(--ink); }
@@ -125,7 +125,8 @@ html[data-language="both"] .archive .cn-title { font-size:.47em; margin-top:8px;
 @media (max-width:720px) {
   .archive .bar { height:50px; }
   .archive .brand { font-size:23px; }
-  .folio { display:none; }
+  .archive .manage, .archive .back { flex-direction:column; font-size:12px; gap:0; }
+  .archive .back::before { content:none; }
   .archive-head { position:relative; padding:15px 0 13px; }
   .archive-head > div { width:100%; }
   .archive-head img { position:absolute; width:34%; top:14%; right:-2%; }
