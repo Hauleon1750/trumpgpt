@@ -4,6 +4,7 @@ import {existsSync, readFileSync, mkdirSync, writeFileSync, renameSync} from "no
 import {dirname,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {collection,fingerprint,isVerified,sections,validDate} from "../docs/archive-data.mjs";
+import {cleanFields,roleKeys,types} from "../docs/manager-data.mjs";
 
 const project = fileURLToPath(new URL("../",import.meta.url));
 const read = file => JSON.parse(readFileSync(file,"utf8"));
@@ -24,7 +25,7 @@ function candidate(row) {
   if (url.protocol !== "https:" || url.username || url.password) fail("Use an HTTPS source without credentials");
   if (!validDate(out.date)) fail("Invalid date");
   if (!Object.keys(sections).includes(out.section)) fail("Invalid section");
-  if (!["speech","prepared","institutional","personal","office","repost","other"].includes(out.kind)) fail("Invalid kind");
+  if (!Object.hasOwn(types,out.kind)) fail("Invalid kind");
   if (out.english.split(/\s+/).length > 35 || out.english.length > 350) fail("Excerpt too long");
   if (!/[A-Za-z]/.test(out.english) || !/\p{Script=Han}/u.test(out.translation)) fail("Check languages");
   for (const field of ["document","context","topics"]) {
@@ -40,14 +41,16 @@ function candidate(row) {
   const id = row.id ?? "q-" + hash([url.href,fingerprint(out.english)]).slice(0,20);
   if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(id)) fail("Invalid ID");
   // Never inherit a verification status, approval, credentials or arbitrary extra fields.
-  return {id,...out,verification:{status:"candidate"}};
+  const extra = Object.fromEntries(roleKeys.map(key => [key,row[key]]));
+  const clean = cleanFields({id,...out,...extra});
+  return {id,...out,...Object.fromEntries(roleKeys.filter(k=>clean[k]).map(k=>[k,clean[k]])),verification:{status:"candidate"}};
 }
 
 function evidence(row,sources) {
   const source = sources[row.source];
   if (!isVerified(row) || !source?.attributionNote?.trim() ||
       source.rights !== new URL("/copyright/",row.source).href ||
-      ["speaker","kind","date","platform","publisher"].some(k => source[k] !== row[k])) {
+      ["speaker","kind","date","platform","publisher",...roleKeys].some(k => source[k] !== row[k])) {
     fail("Not eligible for publication. Check source, rights and attribution for " + row.id);
   }
   return hash([row,source]);

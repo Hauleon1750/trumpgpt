@@ -1,4 +1,4 @@
-import {cleanFields, duplicateIndex, invalid, keysOnly, localRow, plainObject, publicKeys} from "./manager-data.mjs";
+import {cleanFields, duplicateIndex, invalid, keysOnly, localRow, plainObject, publicKeys, roleKeys} from "./manager-data.mjs";
 
 export const MAX_IMAGE = 5 * 1024 * 1024;
 export const MAX_FILE = 32 * 1024 * 1024;
@@ -130,11 +130,11 @@ export async function parseFile(text) {
       if (!plainObject(raw)) invalid("format");
       let row;
       if (restoring) {
-        keysOnly(raw,localKeys);
+        keysOnly(raw,[...localKeys,...roleKeys]);
         if (localKeys.some(k => !Object.hasOwn(raw,k))) invalid("format");
         row = localRow({...raw,image:await decodeImage(raw.image)});
       } else {
-        keysOnly(raw,[...publicKeys,"verification","receipt","status","state"]);
+        keysOnly(raw,[...publicKeys,...roleKeys,"verification","receipt","status","state"]);
         row = localRow(cleanFields(raw)); // no imported state, approval, notes or attachment
       }
       if (ids.has(row.id)) invalid("duplicateId");
