@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = "trumpgpt:" + encodeURIComponent(scope) + ":";
-const version = prefix + "v1.4-manager-1";
+const version = prefix + "v1.4.0";
 const files = ["./", "./index.html", "./style.css",
   "./manager.html", "./manager.css", "./manager.mjs", "./manager-db.mjs", "./manager-data.mjs", "./manager-files.mjs",
   "./manager-ui.mjs", "./manager-editor.mjs", "./manager-transfer.mjs", "./assets/card-file.svg",

@@ -402,7 +402,7 @@ def offline(browser,url,server):
     expect(loc('#file-status')).to_contain_text('Saved locally')
     assert len(read_db(p)) == 2
     keys = p.evaluate("""async () => {
-      const key = (await caches.keys()).find(k=>k.endsWith(':v1.4-manager-1'));
+      const key = (await caches.keys()).find(k=>k.endsWith(':v1.4.0'));
       return (await (await caches.open(key)).keys()).map(req=>req.url);
     }""")
     assert len(keys) >= 30 and all(k.startswith(url) and '?' not in k for k in keys),keys
