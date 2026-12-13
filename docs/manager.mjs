@@ -75,7 +75,7 @@ function selection(pool) {
   $("selected-count").textContent = say(selected.size + " selected","已选 " + selected.size + " 条");
   $("select-all").hidden = !pool.length || filter("state").value === "trash";
   const checked = pool.length && pool.every(row => selected.has(row.id));
-  $("select-all").textContent = checked ? say("Deselect","取消全选") : say("Select all","全选");
+  $("select-all").textContent = checked ? say("Deselect","取消全选","\n") : say("Select all","全选","\n");
   $("select-all").onclick = () => {
     for (const row of pool) if (checked) selected.delete(row.id); else selected.add(row.id);
     render();
@@ -139,16 +139,16 @@ function render() {
   const filtered = keys.some(key => filter(key).value);
   const searching = filtered || $("search").value.trim();
   $("filters").classList.toggle("filtered",filtered);
-  $("list-title").replaceChildren(say(...(states[state] || (state === "trash" ? trash : ["Candidates","候选记录"]))),
+  $("list-title").replaceChildren(node("span","",say(...(states[state] || (state === "trash" ? trash : ["Candidates","候选记录"])))),
     node("small","",pool.length));
   $("cards").replaceChildren(...pool.slice(0,limit).map(row => card(row,pool)));
   $("more").hidden = pool.length <= limit;
   $("purge").hidden = state !== "trash" || !counts.trash;
   $("empty").hidden = !!pool.length || !app.db;
-  $("empty-title").textContent = searching ? say("No matches","没有匹配记录") : say("Save your first source","保存第一份资料");
+  $("empty-title").replaceChildren(searching ? label("No matches","没有匹配记录") : label("Save your first source","保存第一份资料"));
   $("empty-tip").textContent = searching ? say("Try another term or clear the filters.","请换个关键词，或清除筛选条件。") :
     say("A link or screenshot is enough for a draft.","只用链接或截图就能保存草稿。");
-  $("start").textContent = searching ? say("Clear filters","清除筛选") : say("+ New candidate","＋ 新增候选");
+  $("start").textContent = searching ? say("Clear filters","清除筛选") : "＋ " + say("New candidate","新增候选");
   $("start").onclick = () => searching ? clearFilters() : edit.open();
   selection(pool);
 }

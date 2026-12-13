@@ -42,6 +42,16 @@ export function openLibrary(onClose = () => {}) {
   });
 }
 
+// Some WebKit data stores reject Blob/File in IndexedDB. Store typed bytes and
+// reconstruct a display Blob at the boundary, without base64 or filename metadata.
+function unpack(row) {
+  const image = row.image;
+  if (image?.bytes instanceof ArrayBuffer) {
+    return {...row,image:new Blob([image.bytes],{type:image.type})};
+  }
+  return row;
+}
+
 function transaction(db,changes) {
   return new Promise((resolve,reject) => {
     const tx = db.transaction(store,changes ? "readwrite" : "readonly");
@@ -51,12 +61,12 @@ function transaction(db,changes) {
     tx.oncomplete = () => resolve(result);
     tx.onabort = () => reject(failure || tx.error || Error("storage"));
     request.onsuccess = () => {
-      if (!changes) { result = request.result; return; }
+      if (!changes) { result = request.result.map(unpack); return; }
       try {
-        const current = new Map(request.result.map(row => [row.id,row]));
+        const current = new Map(request.result.map(row => [row.id,unpack(row)]));
         const seen = duplicateIndex(request.result);
         // Keep conflict checks and writes together. No await in a live Safari transaction.
-        for (const {row,base,allowSimilar,restore,purge} of changes) {
+        for (const {row,base,allowSimilar,restore,purge,attachment} of changes) {
           const clean = localRow(row);
           const existing = current.get(clean.id);
           if (existing?.revision !== base) invalid("conflict");
@@ -71,7 +81,7 @@ function transaction(db,changes) {
           if (!restore) saved.updated = Date.now();
           current.set(saved.id,saved);
           seen.add(saved);
-          table.put(saved);
+          table.put({...saved,image:attachment});
         }
         result = [...current.values()];
         if (result.length > MAX_ROWS || backupSize(result) > MAX_FILE) invalid("capacity");
@@ -84,4 +94,12 @@ function transaction(db,changes) {
 }
 
 export const list = db => transaction(db);
-export const save = (db,changes) => transaction(db,changes);
+export async function save(db,changes) {
+  const prepared = [];
+  for (const change of changes) {
+    const image = change.row.image;
+    const attachment = image && !change.purge ? {type:image.type,bytes:await image.arrayBuffer()} : null;
+    prepared.push({...change,attachment});
+  }
+  return transaction(db,prepared);
+}
