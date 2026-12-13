@@ -79,7 +79,7 @@ export function clippingDesk(app) {
   function controls() {
     const n=items.filter(item=>item.chosen).length;
     $("save-clips").disabled=!n || !app.db || busy;
-    $("save-clips").textContent=say("Save "+n+" to queue","存入待核实队列 "+n+" 条");
+    $("save-clips").textContent=say("Save "+n+" to queue","存入待核实队列 "+n+" 条","\n");
     $("toggle-clips").disabled=busy || !items.some(item=>!item.locked && !item.conflict);
     $("toggle-clips").textContent=n ? say("Deselect","取消全选","\n") : say("Select new","勾选新项","\n");
   }

@@ -43,8 +43,17 @@
 #clip-thumb { max-width:56%; max-height:130px; }
 #batch .photo-tools { margin-bottom:8px; }
 #clip-preview,#clip-status { scroll-margin-top:calc(65px + env(safe-area-inset-top)); }
-#clip-preview .list-head { border-top:1px solid var(--ink); margin:16px 0 8px; }
-#toggle-clips { white-space:pre-line; }
+#clip-preview { margin-top:16px; display:flex; flex-direction:column; }
+#clip-preview .list-head { border-top:1px solid var(--ink); margin:0 0 8px; }
+#toggle-clips,#save-clips { white-space:pre-line; }
+#clip-preview > :not(#clip-list) { flex:none; }
+/* Leave the masthead, navigation and both safe areas free. Only the list shrinks. */
+@media (min-height:540px) {
+  #clip-preview {
+    max-height:calc(100vh - 165px);
+    max-height:calc(100dvh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+}
 #clip-list { margin-top:10px; max-height:46vh; max-height:46dvh; overflow:auto; }
 #clip-list label { display:flex; gap:11px; padding:12px 8px; align-items:flex-start; min-height:50px; cursor:pointer; border-bottom:1px solid var(--line); }
 #clip-list label:has(:checked) { background:var(--tint); }
