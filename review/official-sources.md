@@ -28,3 +28,25 @@
 - **爱国者与共产主义者。** 检查了[2025](https://www.whitehouse.gov/presidential-actions/2025/11/anti-communism-week-2025/)和[2026](https://www.whitehouse.gov/presidential-actions/2026/11/anti-communism-week-2026/)反共产主义周文件，以及 [9 月 11 日](https://www.whitehouse.gov/videos/america-will-never-be-a-socialist-communist-country/)和 [9 月 13 日](https://www.whitehouse.gov/videos/america-will-never-be-a-communist-country/)的两个相关白宫视频页面。标题与这条线索不同。所检查的页面未提供能确认此句的逐字稿。[10 月 9 日的总统讲话](https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm)提及爱国者及共产主义者，分处不同句段，不能拼成候选表述。
 - **引进第三世界与成为第三世界。** 查阅了白宫[一月](https://www.whitehouse.gov/releases/2026/01/walz-is-wrong-president-trumps-immigration-policies-are-saving-lives/)、[三月](https://www.whitehouse.gov/releases/2026/03/america-first-in-action-u-s-records-net-negative-migration-across-every-metro-area/)、[十一月](https://www.whitehouse.gov/releases/2026/11/president-trumps-immigration-policies-are-saving-american-lives/)相关文件、[2025 年 6 月 11 日视频页](https://www.whitehouse.gov/videos/third-world-insurrection-riots-on-american-soil/)和[同名页面](https://www.whitehouse.gov/videos/third-world-insurrection-riots-on-american-soil-2/)。[10 月 7 日](https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm)和[10 月 20 日](https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm)实录中有相关英文词组，未出现与两段因果表述相符的连续原文。
 - 两条均维持未核实。仍需可访问的首发帖、完整署名实录或有时间码的原始音视频，核对说话者、日期和上下文。未收录，未推断发言人。查证范围限于可合规读取的资料，不能据此认定这些话从未出现。
+
+## 本分支的人工选材记录
+
+本次查证限于原话身份、日期、英文措辞、语境和中文译文。引文里的自述、夸张、预测及评价不代表本站认定事实。根据 OFR 的出版说明和 GPO 的政府作品使用提示，仅摘录履行公务期间的讲话，保留原始标点和逐字用语。没有使用第三方照片、来稿、竞选宣传或未经授权的社交帖子。两处直接引语属于发言人自己演示的说法，语境中注明。每段 7–31 个英文词。
+
+下表时间为 2026 年活动日期。编号可直达 GPO 原件。段号从日期下第一段开始，含记者问句、小标题和其他人的发言。原文内嵌的换行不另计，使用政府 HTML 文本版的非空段落。未收录的 [DCPD-202600663](https://www.govinfo.gov/content/pkg/DCPD-202600663/html/DCPD-202600663.htm) 注明核验音频不可用。
+
+| 活动日期 | DCPD 编号 | 段号 | 选材与核对 |
+| --- | --- | --- | --- |
+| 09-27 | [646](https://www.govinfo.gov/content/pkg/DCPD-202600646/html/DCPD-202600646.htm) | 3 | 芝加哥机场谈总统杯，记者打招呼后的总统发言 |
+| 09-29 | [651](https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm) | 1、9、47、49 | 梅隆礼堂介绍 America.gov，包括产品、设计团队、人工智能双关及现场媒体 |
+| 09-29 | [654](https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm) | 230、253 | 白宫西翼问答，分别为阿莫代伊发言前和扎克伯格发言后的总统回应 |
+| 10-07 | [683](https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm) | 60、107 | 椭圆形办公室谈薪水与送纪念币，舍去克鲁兹谈汉堡的原话 |
+| 10-08 | [689](https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm) | 13、20 | 美国和平研究所颁奖，对听众和获奖者开玩笑，不推测未听清的回答 |
+| 10-09 | [690](https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm) | 184 | 白宫东厅比较规划中的拱门和凯旋门，排除活动末尾他人模仿总统的段落 |
+| 10-15 | [711](https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm) | 1、30、159 | 玫瑰园午餐会的入场音乐、自我评价和虚拟的纪念币二选一 |
+| 10-19 | [725](https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm) | 18、19、71 | 玫瑰园活动的草地、坐垫和婴儿，逐段区分第一夫人与总统 |
+| 10-19 | [727](https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm) | 220 | 白宫南草坪记者询问球费，回答先评价了球场 |
+| 10-20 | [730](https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm) | 297、387 | 椭圆形办公室问答，区分同席人士的反应、记者的比喻和总统的回应 |
+| 10-21 | [733](https://www.govinfo.gov/content/pkg/DCPD-202600733/html/DCPD-202600733.htm) | 13 | 白宫东厅圆桌会议开场，介绍肖恩·凯恩克罗斯时的姓氏读音 |
+
+[来源台账](sources.json)单列发言人、汇编出版机构、发布平台、活动日期、归属依据、权利说明、原件文本摘要，以及各 ID 对应的发言轮次起始段、节选段和中英内容摘要。只有上述逐条审阅的 ID 使用独立的 `approve` 步骤加入分支的拟发布版本。任何目录项都不能自行写入台账。

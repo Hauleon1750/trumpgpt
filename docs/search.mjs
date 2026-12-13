@@ -59,6 +59,7 @@ export function filterRecords(records,filters = {}) {
 // Resolve the publishing site and explicit locations before the institutional speaker.
 // A WhiteHouse.gov transcript can describe a speech delivered elsewhere.
 const constraints = [
+  ["platform","GovInfo (GPO)",/\b(?:govinfo(?: gov)?|gpo|dcpd)\b|总统文献汇编/g],
   ["platform","WhiteHouse.gov",/\b(?:whitehouse gov|(?:the )?(?:official )?white house (?:official )?(?:website|site))\b|白宫(?:官网|官方网站|网站)上?/g],
   ["venue","at the white house",/\b(?:at|in|inside) (?:the )?white house\b(?! (?:fact sheets?|statements?))|在\s*(?:美国)?白宫(?!的?(?:文件|声明|机构文件|情况说明))/g],
   ["speaker","Donald J. Trump",/\b(?:donald (?:j )?)?trump\b|唐纳德 特朗普|特朗普|川普/g],

@@ -2374,6 +2374,894 @@
         "checked": "2026-12-12"
       },
       "section": "life"
+    },
+    {
+      "id": "2026-golfers",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600646/html/DCPD-202600646.htm",
+      "english": "You'll be seeing the best players, the best golfers anywhere in the world. It's going to be great.",
+      "translation": "你们将看到最好的球员，全世界最好的高尔夫球手。一定会很精彩。",
+      "date": "2026-09-27",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Upon Arrival in Chicago, Illinois",
+        "zh": "抵达伊利诺伊州芝加哥时的讲话与答记者问"
+      },
+      "context": {
+        "en": "On arrival in Chicago, Trump told reporters what to expect at the Presidents Cup golf tournament.",
+        "zh": "抵达芝加哥时，特朗普向记者介绍即将观看的总统杯高尔夫球赛。"
+      },
+      "topics": {
+        "en": [
+          "golf",
+          "golfers",
+          "presidents cup",
+          "chicago"
+        ],
+        "zh": [
+          "高尔夫",
+          "高尔夫球",
+          "总统杯",
+          "芝加哥"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-ultimate-product",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm",
+      "english": "It's the ultimate product. It's called \"America,\" when you think about it.",
+      "translation": "这是终极产品。仔细想想，它的名字就叫“美国”。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks on Improving Government Service Delivery Through Artificial Intelligence",
+        "zh": "关于运用人工智能改善政府服务的讲话"
+      },
+      "context": {
+        "en": "Opening the America.gov presentation, Trump described the event as a product launch and extended the comparison to the country.",
+        "zh": "在介绍 America.gov 的活动开场时，特朗普把这场活动称作产品发布会，顺势拿国家作比喻。"
+      },
+      "topics": {
+        "en": [
+          "america gov",
+          "product",
+          "product launch",
+          "government services"
+        ],
+        "zh": [
+          "政府服务",
+          "产品",
+          "发布会",
+          "终极产品"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-design-price",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm",
+      "english": "We got them for the right price. I think it's nothing.",
+      "translation": "我们请到他们，价钱很合适。我看是一分钱也没花。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on Improving Government Service Delivery Through Artificial Intelligence",
+        "zh": "关于运用人工智能改善政府服务的讲话"
+      },
+      "context": {
+        "en": "After thanking members of the National Design Studio, Trump joked about the cost of recruiting them. He did not give a payroll figure.",
+        "zh": "感谢国家设计工作室的成员后，特朗普拿请他们来工作的成本打趣。这里没有给出实际薪酬数字。"
+      },
+      "topics": {
+        "en": [
+          "design",
+          "national design studio",
+          "price",
+          "pay"
+        ],
+        "zh": [
+          "设计",
+          "设计工作室",
+          "价钱",
+          "报酬"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-artificial-news",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm",
+      "english": "Artificial intelligence is like the news—fake news.",
+      "translation": "人工智能就像新闻一样——假新闻。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks on Improving Government Service Delivery Through Artificial Intelligence",
+        "zh": "关于运用人工智能改善政府服务的讲话"
+      },
+      "context": {
+        "en": "Arguing for the term “super intelligence,” Trump played on the double meaning of “artificial” as man-made or fake.",
+        "zh": "特朗普主张改称“超级智能”，借 artificial 既可指“人造的”也可指“假的”来玩双关。"
+      },
+      "topics": {
+        "en": [
+          "ai",
+          "artificial intelligence",
+          "fake news",
+          "super intelligence"
+        ],
+        "zh": [
+          "人工智能",
+          "假新闻",
+          "超级智能",
+          "双关"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-two-reporters",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm",
+      "english": "There's some back there that are fabulous, like about two.",
+      "translation": "后面有几位棒极了，大概有两位吧。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks on Improving Government Service Delivery Through Artificial Intelligence",
+        "zh": "关于运用人工智能改善政府服务的讲话"
+      },
+      "context": {
+        "en": "After joking about “artificial news,” Trump pointed out the press at the back of the room and qualified his praise.",
+        "zh": "拿“人工新闻”开过玩笑后，特朗普提到会场后排的媒体，夸完又补了一个人数。"
+      },
+      "topics": {
+        "en": [
+          "press",
+          "reporters",
+          "praise",
+          "artificial news"
+        ],
+        "zh": [
+          "媒体",
+          "记者",
+          "夸奖",
+          "人工新闻"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-careful-dario",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm",
+      "english": "Whatever he says is okay. Be careful, Dario.",
+      "translation": "他说什么都行。达里奥，说话可得小心啊。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks Following a Meeting on Artificial Intelligence and an Exchange With Reporters",
+        "zh": "人工智能会议后的讲话与答记者问"
+      },
+      "context": {
+        "en": "A reporter asked to hear from Anthropic CEO Dario Amodei on slowing AI development. Trump interjected before Amodei answered.",
+        "zh": "记者想听听 Anthropic 首席执行官达里奥·阿莫代伊对放慢人工智能发展步伐的看法。阿莫代伊回答前，特朗普插了这两句。"
+      },
+      "topics": {
+        "en": [
+          "ai",
+          "artificial intelligence",
+          "dario",
+          "amodei",
+          "anthropic",
+          "at the white house"
+        ],
+        "zh": [
+          "人工智能",
+          "达里奥",
+          "阿莫代伊",
+          "放慢发展",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-ai-safety",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm",
+      "english": "What Mark says is very important: safe. We want it all to be safe.",
+      "translation": "马克说的这一点很重要，就是安全。我们希望这一切都安全。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "politics",
+      "document": {
+        "en": "Remarks Following a Meeting on Artificial Intelligence and an Exchange With Reporters",
+        "zh": "人工智能会议后的讲话与答记者问"
+      },
+      "context": {
+        "en": "Trump responded after Meta CEO Mark Zuckerberg described an agreement on the safe development of AI.",
+        "zh": "Meta 首席执行官马克·扎克伯格介绍了一项有关安全开发人工智能的协议，特朗普随后作出回应。"
+      },
+      "topics": {
+        "en": [
+          "ai",
+          "artificial intelligence",
+          "safety",
+          "safe",
+          "zuckerberg",
+          "meta",
+          "at the white house"
+        ],
+        "zh": [
+          "人工智能",
+          "安全",
+          "协议",
+          "扎克伯格",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-below-two-hundred",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm",
+      "english": "I wanted to keep it below the 200 because a lot of people think 200 is a lot still.",
+      "translation": "我想把数字压到二十万以下，因为很多人觉得二十万还是挺多的。",
+      "date": "2026-10-07",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on the Trump Accounts Children's Savings Program and an Exchange With Reporters",
+        "zh": "关于儿童储蓄计划“特朗普账户”的讲话与答记者问"
+      },
+      "context": {
+        "en": "Frank Bisignano said he thought he made over $200,000. Trump was joking about the salary figure he had just given, in thousands of dollars.",
+        "zh": "弗兰克·比西尼亚诺说自己记得年薪超过二十万美元。特朗普拿自己刚报的数字打趣，原话中的 200 以千美元为单位。"
+      },
+      "topics": {
+        "en": [
+          "salary",
+          "pay",
+          "bisignano",
+          "trump accounts",
+          "at the white house"
+        ],
+        "zh": [
+          "薪水",
+          "年薪",
+          "工资",
+          "比西尼亚诺",
+          "特朗普账户",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-coin-offer",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm",
+      "english": "This is what everybody wants. They want this. Unless you don't want it. Would you like that?",
+      "translation": "这就是大家都想要的。人人都想要这个。除非你不想要。你想要吗？",
+      "date": "2026-10-07",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on the Trump Accounts Children's Savings Program and an Exchange With Reporters",
+        "zh": "关于儿童储蓄计划“特朗普账户”的讲话与答记者问"
+      },
+      "context": {
+        "en": "At a children's savings event, Trump invited the children forward and offered a coin, waiting for a child's answer.",
+        "zh": "在儿童储蓄计划活动上，特朗普招呼孩子们上前，递出一枚纪念币，问孩子想不想要。"
+      },
+      "topics": {
+        "en": [
+          "coin",
+          "coins",
+          "children",
+          "savings",
+          "trump accounts",
+          "at the white house"
+        ],
+        "zh": [
+          "纪念币",
+          "儿童",
+          "储蓄",
+          "特朗普账户",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-high-iq",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm",
+      "english": "And so we're going to have lots of meetings and other things, but we have an extremely high-IQ audience for a change.",
+      "translation": "接下来我们要开不少会，还要办些别的事。不过这回可不一样，台下的听众智商高得很。",
+      "date": "2026-10-08",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Presenting the National Medal of Science and National Medals of Technology and Innovation",
+        "zh": "颁授国家科学奖章和国家技术与创新奖章时的讲话"
+      },
+      "context": {
+        "en": "Trump welcomed scientists, innovators and technology leaders to a medal ceremony and a summit on the future of science.",
+        "zh": "特朗普在颁奖仪式上欢迎出席科学发展峰会的科学家、创新者和科技界领袖，拿听众的智商打趣。"
+      },
+      "topics": {
+        "en": [
+          "iq",
+          "scientists",
+          "science",
+          "medals",
+          "audience"
+        ],
+        "zh": [
+          "智商",
+          "科学家",
+          "科学",
+          "奖章",
+          "听众"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-medal-agreement",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm",
+      "english": "And every one of our winners today wanted you. I've never seen that before. Might be the only thing they are in agreement on, if you want to know the truth.",
+      "translation": "今天这些获奖者，个个都中意你。这我以前可没见过。说真的，这也许是他们唯一意见一致的事。",
+      "date": "2026-10-08",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Presenting the National Medal of Science and National Medals of Technology and Innovation",
+        "zh": "颁授国家科学奖章和国家技术与创新奖章时的讲话"
+      },
+      "context": {
+        "en": "After asking NASA Administrator Jared Isaacman to stand, Trump addressed him about the six medal recipients.",
+        "zh": "特朗普请美国国家航空航天局局长贾里德·艾萨克曼起身，接着当面拿六位获奖者的共识开玩笑。"
+      },
+      "topics": {
+        "en": [
+          "science",
+          "medals",
+          "agreement",
+          "isaacman",
+          "winners"
+        ],
+        "zh": [
+          "科学",
+          "奖章",
+          "共识",
+          "艾萨克曼",
+          "获奖者"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-larger-arch",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm",
+      "english": "In Paris, you have the Arc de Triomphe. We have one that blows it away. It's more beautiful. Slightly larger, of course. We have to do that.",
+      "translation": "巴黎有凯旋门。我们这座把它远远比下去了。更漂亮。当然，也稍微大一点。这一点我们得做到。",
+      "date": "2026-10-09",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks at a Columbus Day Celebration",
+        "zh": "哥伦布日庆祝活动上的讲话"
+      },
+      "context": {
+        "en": "At the Columbus Day event Trump compared a planned triumphal arch in Washington with the Arc de Triomphe in Paris. The comparison was his own.",
+        "zh": "在哥伦布日活动上，特朗普把华盛顿计划兴建的凯旋门与巴黎凯旋门相比较，表达了个人看法。"
+      },
+      "topics": {
+        "en": [
+          "paris",
+          "arch",
+          "arc de triomphe",
+          "monument",
+          "columbus day",
+          "at the white house"
+        ],
+        "zh": [
+          "巴黎",
+          "凯旋门",
+          "纪念碑",
+          "哥伦布日",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-entrance-song",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm",
+      "english": "That song, I never get tired of hearing it. Am I right?",
+      "translation": "那首歌，我怎么听都听不腻。是不是？",
+      "date": "2026-10-15",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks at a Rose Garden Lunch for Law Enforcement Officials",
+        "zh": "在玫瑰园执法人员午餐会上的讲话"
+      },
+      "context": {
+        "en": "Opening a Rose Garden lunch for law enforcement officials, Trump asked the audience about the music playing as he arrived.",
+        "zh": "在白宫玫瑰园为执法人员举行的午餐会开场时，特朗普问听众是否也喜欢他入场时播放的音乐。"
+      },
+      "topics": {
+        "en": [
+          "song",
+          "music",
+          "entrance",
+          "rose garden",
+          "lunch",
+          "at the white house"
+        ],
+        "zh": [
+          "歌曲",
+          "音乐",
+          "入场",
+          "玫瑰园",
+          "午餐会",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-controversial",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm",
+      "english": "I don't happen to be a controversial person, so I'm very happy.",
+      "translation": "我碰巧是个没什么争议的人，所以我很高兴。",
+      "date": "2026-10-15",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "politics",
+      "document": {
+        "en": "Remarks at a Rose Garden Lunch for Law Enforcement Officials",
+        "zh": "在玫瑰园执法人员午餐会上的讲话"
+      },
+      "context": {
+        "en": "While discussing the controversy around Ken Paxton, Trump made this aside about himself. The transcript notes laughter.",
+        "zh": "谈到肯·帕克斯顿引发的争议时，特朗普插了一句，说起自己。实录在这句话后标注了笑声。"
+      },
+      "topics": {
+        "en": [
+          "controversial",
+          "controversy",
+          "paxton",
+          "rose garden",
+          "at the white house"
+        ],
+        "zh": [
+          "争议",
+          "争议人物",
+          "帕克斯顿",
+          "玫瑰园",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-coin-or-trump",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm",
+      "english": "They have a choice of the coin or meeting Trump. They say, \"We'll take the coin, please.\"",
+      "translation": "让他们在拿纪念币和见特朗普之间二选一。他们说：“麻烦给我们纪念币吧。”",
+      "date": "2026-10-15",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks at a Rose Garden Lunch for Law Enforcement Officials",
+        "zh": "在玫瑰园执法人员午餐会上的讲话"
+      },
+      "context": {
+        "en": "As he announced a commemorative coin for the lunch guests, Trump imagined how they would answer a choice he posed.",
+        "zh": "特朗普宣布会给午餐会来宾发纪念币，随后设想来宾面对这道选择题会怎样回答。引号里是他虚拟的对白。"
+      },
+      "topics": {
+        "en": [
+          "coin",
+          "coins",
+          "choice",
+          "lunch",
+          "rose garden",
+          "at the white house"
+        ],
+        "zh": [
+          "纪念币",
+          "二选一",
+          "选择",
+          "午餐会",
+          "玫瑰园",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-wet-grass",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm",
+      "english": "If it didn't rain for two weeks, the grass was soaking wet.",
+      "translation": "哪怕两个星期不下雨，那片草地也是湿透的。",
+      "date": "2026-10-19",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Signing an Executive Order on Advancing Women's Health",
+        "zh": "签署促进女性健康的行政令时的讲话"
+      },
+      "context": {
+        "en": "At the women's health order signing, Trump recalled the Rose Garden lawn as he explained his preference for the new stone surface.",
+        "zh": "在签署女性健康行政令的活动上，特朗普回忆起玫瑰园原来的草坪，解释自己为什么更喜欢现在的石质铺面。"
+      },
+      "topics": {
+        "en": [
+          "grass",
+          "lawn",
+          "wet",
+          "rain",
+          "rose garden",
+          "at the white house"
+        ],
+        "zh": [
+          "草地",
+          "草坪",
+          "湿地",
+          "下雨",
+          "玫瑰园",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-yellow-cushions",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm",
+      "english": "They're supposed to be a half an inch high. I said, \"How about 4 inches?\" Don't they feel nice?",
+      "translation": "原本说是半英寸厚。我说：“四英寸怎么样？”坐着舒服吧？",
+      "date": "2026-10-19",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Signing an Executive Order on Advancing Women's Health",
+        "zh": "签署促进女性健康的行政令时的讲话"
+      },
+      "context": {
+        "en": "Trump pointed to the yellow cushions at the Rose Garden ceremony and said he had them specially made for the guests.",
+        "zh": "在玫瑰园的仪式上，特朗普指着黄色坐垫，说自己特意为来宾定做了这些坐垫。"
+      },
+      "topics": {
+        "en": [
+          "cushions",
+          "cushion",
+          "yellow",
+          "inches",
+          "rose garden",
+          "at the white house"
+        ],
+        "zh": [
+          "坐垫",
+          "黄色",
+          "英寸",
+          "玫瑰园",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-little-youth",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm",
+      "english": "Bring that baby up. We need a little youth. We need a little youth in here. Be careful.",
+      "translation": "把那个小宝宝也抱上来吧。我们需要一点朝气。这里得添点年轻气息。当心点。",
+      "date": "2026-10-19",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Signing an Executive Order on Advancing Women's Health",
+        "zh": "签署促进女性健康的行政令时的讲话"
+      },
+      "context": {
+        "en": "After signing the order, Trump invited guests to come forward and asked for a baby to join them.",
+        "zh": "签完行政令后，特朗普请来宾上前，还招呼大家把一个小宝宝也抱过来。"
+      },
+      "topics": {
+        "en": [
+          "baby",
+          "youth",
+          "rose garden",
+          "signing",
+          "at the white house"
+        ],
+        "zh": [
+          "宝宝",
+          "婴儿",
+          "朝气",
+          "玫瑰园",
+          "签署仪式",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-tired-course",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm",
+      "english": "It's old. It's tired. It's beaten up. It's useless. It doesn't do much business.",
+      "translation": "它老了。没精神了。破破烂烂的。不中用了。也没多少生意。",
+      "date": "2026-10-19",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Prior to Departure for Park City, Kansas",
+        "zh": "赴堪萨斯州帕克城前的讲话与答记者问"
+      },
+      "context": {
+        "en": "Asked about the price of a round at East Potomac Golf Links, Trump first gave his view of the course's condition and then discussed renovation.",
+        "zh": "记者问在东波托马克高尔夫球场打一轮要多少钱。特朗普先评价了球场现状，接着谈到翻修计划。"
+      },
+      "topics": {
+        "en": [
+          "golf",
+          "golf course",
+          "east potomac",
+          "renovation",
+          "at the white house"
+        ],
+        "zh": [
+          "高尔夫",
+          "高尔夫球场",
+          "东波托马克",
+          "翻修",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-getting-bored",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm",
+      "english": "Are you guys okay with this, or are you bored?",
+      "translation": "你们听着还行吗，还是觉得无聊了？",
+      "date": "2026-10-20",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks Announcing the Fraud Whistleblower Incentive Program and an Exchange With Reporters",
+        "zh": "宣布欺诈举报奖励计划时的讲话与答记者问"
+      },
+      "context": {
+        "en": "During a lengthy press exchange, Trump paused to ask others present how they were doing. The Vice President and Mehmet Oz answered him.",
+        "zh": "在一场较长的记者问答中，特朗普停下来问在场的人是否还听得下去。副总统和梅赫梅特·奥兹随后作答。"
+      },
+      "topics": {
+        "en": [
+          "bored",
+          "boredom",
+          "questions",
+          "oval office",
+          "at the white house"
+        ],
+        "zh": [
+          "无聊",
+          "厌倦",
+          "问答",
+          "椭圆形办公室",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-hotline",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm",
+      "english": "I think it's going to ring off the hook. Yes.",
+      "translation": "我看电话会响个不停。对。",
+      "date": "2026-10-20",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "politics",
+      "document": {
+        "en": "Remarks Announcing the Fraud Whistleblower Incentive Program and an Exchange With Reporters",
+        "zh": "宣布欺诈举报奖励计划时的讲话与答记者问"
+      },
+      "context": {
+        "en": "A reporter asked whether the fraud tip line would “ring off the hook.” Trump echoed the phrase as a prediction about calls.",
+        "zh": "记者问欺诈举报热线会不会“响个不停”。特朗普沿用记者的说法，预测来电会很多。"
+      },
+      "topics": {
+        "en": [
+          "hotline",
+          "phone",
+          "fraud",
+          "whistleblower",
+          "tips",
+          "at the white house"
+        ],
+        "zh": [
+          "热线",
+          "电话",
+          "欺诈",
+          "举报",
+          "举报人",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "2026-first-name",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600733/html/DCPD-202600733.htm",
+      "english": "Cairncross. Is that good? Cairncross. I see you all the time, but I never heard your damn name.",
+      "translation": "凯恩克罗斯。念对了吗？凯恩克罗斯。我老是见到你，可愣是没听过你这姓。",
+      "date": "2026-10-21",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks in a Roundtable Discussion on Cybercrime and an Exchange With Reporters",
+        "zh": "网络犯罪圆桌讨论中的讲话与答记者问"
+      },
+      "context": {
+        "en": "Introducing National Cyber Director Sean Cairncross, Trump tried out the surname and then said he knew him simply as Sean.",
+        "zh": "介绍国家网络主任肖恩·凯恩克罗斯时，特朗普试着念他的姓，随后解释自己平时只管他叫“肖恩”。"
+      },
+      "topics": {
+        "en": [
+          "cairncross",
+          "sean",
+          "surname",
+          "pronunciation",
+          "name",
+          "at the white house"
+        ],
+        "zh": [
+          "凯恩克罗斯",
+          "肖恩",
+          "姓氏",
+          "读音",
+          "名字",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-13"
+      }
     }
   ]
 }

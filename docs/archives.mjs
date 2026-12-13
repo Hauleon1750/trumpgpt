@@ -93,7 +93,7 @@ function card(r) {
   }
   const byline = node("div","byline");
   byline.append(localize(node("p","speaker"),r.speaker,speakers[r.speaker]),
-    node("span","platform",r.platform === platforms[0] ? r.platform : say("White House · NARA","白宫 · 美国国家档案馆")));
+    node("span","platform",r.platform === platforms[1] ? say("White House · NARA","白宫 · 美国国家档案馆") : r.platform));
   const link = localize(node("a","source-link"),"Source · " + r.document.en,"原文 · " + r.document.zh);
   link.href = r.source;
   link.target = "_blank";
@@ -170,7 +170,7 @@ function renderFilters() {
     year:[...new Set(records.map(r => r.date.slice(0,4)))].sort().reverse().map(y => [y,y]),
     section:Object.entries(sections).map(([id,names]) => [id,say(...names)]),
     speaker:Object.entries(speakers).map(([en,zh]) => [en,say(en,zh)]),
-    platform:platforms.map((v,i) => [v,i ? say("NARA","美国国家档案馆") : v]),
+    platform:platforms.map((v,i) => [v,i===1 ? say("NARA","美国国家档案馆") : v]),
     kind:Object.entries(kinds).map(([id,names]) => [id,say(...names)])
   };
   $("active-filters").replaceChildren();

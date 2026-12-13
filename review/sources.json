@@ -241,5 +241,247 @@
     "platform": "WhiteHouse.gov",
     "attributionNote": "The White House describes a naming directive in a fact sheet. The statement is neither a quotation from Wayne nor from Trump.",
     "rights": "https://www.whitehouse.gov/copyright/"
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600646/html/DCPD-202600646.htm": {
+    "date": "2026-09-27",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "On the O'Hare tarmac Trump introduced the Presidents Cup before questions about other subjects. The quoted turn follows a reporter's greeting.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "48f26eb239f83acb44e0a4c25b60155d435a9aac2a95106c3802ed0ecdd17e77",
+    "excerpts": {
+      "2026-golfers": {
+        "turn": 3,
+        "paragraph": 3,
+        "sha256": "d7e063d1ea0097170a5f14b28d1940968e6cde47a7c2a19515c7be2bd40a1ef9"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm": {
+    "date": "2026-09-29",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "At Mellon Auditorium Trump presented America.gov, thanked its design team and played with the word artificial. His uninterrupted opening remarks precede the guest speakers.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "1d16b340cd70895b120679d2c6d126115aa5e187cb851687715980576a67e235",
+    "excerpts": {
+      "2026-ultimate-product": {
+        "turn": 1,
+        "paragraph": 1,
+        "sha256": "585f0897b2c92dbd6cf5121e43a9ae4471a4b4ef3827173ed0bfd36d444242d0"
+      },
+      "2026-design-price": {
+        "turn": 1,
+        "paragraph": 9,
+        "sha256": "9153fb42c24b43e76570270c7c3ce670c3ebc0c59067f9448c6adcaecefa0ad5"
+      },
+      "2026-artificial-news": {
+        "turn": 1,
+        "paragraph": 47,
+        "sha256": "c20c2a12bf1ef853ba3ca71ca3309621238db78bdbc3495fe5bcc26bfa65674d"
+      },
+      "2026-two-reporters": {
+        "turn": 1,
+        "paragraph": 49,
+        "sha256": "c888b928788bca4676b94a465763d26b981d563f50132c2db26d8019a051174a"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm": {
+    "date": "2026-09-29",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump spoke on the West Wing Portico. One aside was directed to Dario Amodei before he answered. The other follows Mark Zuckerberg's account of an accord on safe AI development.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "44fe0e2b4a3368d42402f9f1550099208e21417e5bf53d2a2d493dc4c1979a17",
+    "excerpts": {
+      "2026-careful-dario": {
+        "turn": 230,
+        "paragraph": 230,
+        "sha256": "f385cf7a80f2f1489b45504eb696c84169666b8ad432cc0cc85a1e5ea22febc2"
+      },
+      "2026-ai-safety": {
+        "turn": 253,
+        "paragraph": 253,
+        "sha256": "510cb949b940755163564195e10fa42d25d73249b77c1f920378f1118494bdcd"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm": {
+    "date": "2026-10-07",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In the Oval Office Trump responded to Commissioner Frank Bisignano's correction and later distributed coins to children. The Big Mac anecdote in the transcript is another speaker's.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "801f42c7125e959aeb9544dde71e2eebcb94b20763d78dd33c7d826adb010739",
+    "excerpts": {
+      "2026-below-two-hundred": {
+        "turn": 60,
+        "paragraph": 60,
+        "sha256": "4b10b056060ae02dfef0cc725e4aadd24c79bc4565734a87f513028c3097f72d"
+      },
+      "2026-coin-offer": {
+        "turn": 105,
+        "paragraph": 107,
+        "sha256": "4c6a0797db25b43a0ecd2d2b727391a7bbcd0bd5ce6e2a8b01111ed3461e85c4"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm": {
+    "date": "2026-10-08",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In the opening presidential turn at the U.S. Institute of Peace, Trump greeted the scientists and later asked NASA Administrator Jared Isaacman to stand. Isaacman's reply is marked inaudible.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "a1528fb354adc4c4d3177f85cc46e176669039d1d7cee9c391260e15dfed31f5",
+    "excerpts": {
+      "2026-high-iq": {
+        "turn": 1,
+        "paragraph": 13,
+        "sha256": "7d364d2bccbf5b64881371bd3cb90b098b9e69b4d07ccfc3ecb40ef0f9c917e9"
+      },
+      "2026-medal-agreement": {
+        "turn": 1,
+        "paragraph": 20,
+        "sha256": "779e2f9983b2b6c0edc351bc883b753a58079f30eca37915ff8196f430ba5099"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm": {
+    "date": "2026-10-09",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In the East Room, Trump resumed speaking after Brett Rugo and later compared a proposed arch with the one in Paris. The closing impersonation by Christopher Macchio is excluded.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "7c087a760cc813c0b1a360af55b9ba44cc96fee9a381e2ef7c9854872acd4909",
+    "excerpts": {
+      "2026-larger-arch": {
+        "turn": 158,
+        "paragraph": 184,
+        "sha256": "33acc69c1c6a41c496bd7c7a84f071d5037e5259cca8e7ab6c1d2ba32923556d"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm": {
+    "date": "2026-10-15",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In the Rose Garden, Trump referred to the entrance music, joked about his own reputation and imagined a choice between a coin and meeting him. No hypothetical participant is quoted as a separate source.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "28b0a4a0c868ea4150dac1b474f68607cca113a0c59766a5e074d4301461d49c",
+    "excerpts": {
+      "2026-entrance-song": {
+        "turn": 1,
+        "paragraph": 1,
+        "sha256": "b727310d49ca112a194c94ab3ea230adca599aaed26aa7d74c8f4e077c222e15"
+      },
+      "2026-controversial": {
+        "turn": 6,
+        "paragraph": 30,
+        "sha256": "fbd862179f1a7d9d19f9c788860fea915870aaa339c9c455b2c13346259fbba0"
+      },
+      "2026-coin-or-trump": {
+        "turn": 153,
+        "paragraph": 159,
+        "sha256": "7289ce41154ae22da251adda7073aeaa23462d8398b7a9da20b187217501abee"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm": {
+    "date": "2026-10-19",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "At the Rose Garden signing Trump discussed the former lawn, the seat cushions and inviting guests forward. All three lines are in his own turns, separate from the First Lady's remarks.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "b7a4d1634963d9e1968c32ff06f140f996e3c2f577d538222b6b14182cc74716",
+    "excerpts": {
+      "2026-wet-grass": {
+        "turn": 16,
+        "paragraph": 18,
+        "sha256": "2119d8826aad5c657ed395e074a418060e67a962c5d1122bd4b8d518fb0bd69b"
+      },
+      "2026-yellow-cushions": {
+        "turn": 16,
+        "paragraph": 19,
+        "sha256": "0aa9aaa3ec3e978b476b85aead759b35d88489b1ec03cfca952a7e0f353b342f"
+      },
+      "2026-little-youth": {
+        "turn": 70,
+        "paragraph": 71,
+        "sha256": "eff9186ab3d6b9b4bbee9e63d134b9a1e9b4adf82c24cbb125c2115c37d88691"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm": {
+    "date": "2026-10-19",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "On the South Lawn a reporter asked about the cost of a round at East Potomac Golf Links. Trump's assessment of the current course precedes his description of a proposed renovation.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "e633e8531637893239ba7f90d24ffba59e1ed2336a459df493826222f7cf0947",
+    "excerpts": {
+      "2026-tired-course": {
+        "turn": 220,
+        "paragraph": 220,
+        "sha256": "6e26ee98a48b0e9e0f3553a153cdbc2c51210fd027f931fcdd7948f30d2d2650"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm": {
+    "date": "2026-10-20",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "During Oval Office questions, Trump briefly addressed others present. He later picked up a reporter's metaphor about the volume of hotline calls. The replies from the Vice President and Dr. Oz are excluded.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "4334ba0ce4f508a148296a83f88fc6d1ec2d19bd0ecb9182dd64c1d5cb02b104",
+    "excerpts": {
+      "2026-getting-bored": {
+        "turn": 297,
+        "paragraph": 297,
+        "sha256": "0e8a80430214cae374812b5d20981a20d282ad83a7acbc5d58224526b3634f7a"
+      },
+      "2026-hotline": {
+        "turn": 387,
+        "paragraph": 387,
+        "sha256": "80518d8d17004a063876720d436849a2af32d8cf29bf7e0a31b93b78689385b2"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600733/html/DCPD-202600733.htm": {
+    "date": "2026-10-21",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In his opening East Room acknowledgments Trump worked through Sean Cairncross's surname and explained that he usually just called him Sean.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "1145887fb685308608c04b11adabd04196a44945d6775ed655e567f7314bbd16",
+    "excerpts": {
+      "2026-first-name": {
+        "turn": 1,
+        "paragraph": 13,
+        "sha256": "04e7e0ad6d3cfabfb02d27be34ce23132270505b90ca496d2ed42f5727671a7d"
+      }
+    }
   }
 }

@@ -3,7 +3,7 @@ import {createHash} from "node:crypto";
 import {existsSync, readFileSync, mkdirSync, writeFileSync, renameSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
-import {collection,fingerprint,isVerified,sections,validDate} from "../docs/archive-data.mjs";
+import {collection,fingerprint,govInfo,govRights,isVerified,sections,validDate} from "../docs/archive-data.mjs";
 import {cleanFields,roleKeys,types} from "../docs/manager-data.mjs";
 
 const project = fileURLToPath(new URL("../",import.meta.url));
@@ -49,9 +49,20 @@ function candidate(row) {
 function evidence(row,sources) {
   const source = sources[row.source];
   if (!isVerified(row) || !source?.attributionNote?.trim() ||
-      source.rights !== new URL("/copyright/",row.source).href ||
+      source.rights !== (row.platform === govInfo ? govRights : new URL("/copyright/",row.source).href) ||
       ["speaker","kind","date","platform","publisher",...roleKeys].some(k => source[k] !== row[k])) {
     fail("Not eligible for publication. Check source, rights and attribution for " + row.id);
+  }
+  if (row.platform === govInfo) {
+    // The editor must record both the precise paragraph and the preceding speaker label.
+    // A valid URL or a different reviewed quotation in the same transcript is insufficient.
+    const anchor = source.excerpts?.[row.id];
+    const digest = hash([row.english,row.translation,row.document.en,row.document.zh,row.context.en,row.context.zh]);
+    if (!/^[0-9a-f]{64}$/.test(source.textSha256) || !anchor ||
+        !Number.isSafeInteger(anchor.turn) || !Number.isSafeInteger(anchor.paragraph) ||
+        anchor.turn < 1 || anchor.turn > anchor.paragraph || anchor.sha256 !== digest) {
+      fail("Missing or changed reviewed DCPD excerpt: " + row.id);
+    }
   }
   return hash([row,source]);
 }
