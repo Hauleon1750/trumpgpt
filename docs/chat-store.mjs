@@ -1,7 +1,7 @@
 // One local, opt-in snapshot per installation. User text is always plain text.
 // No drafts, responses, archive documents, management records or attachments.
 import {modes} from "./comedy.mjs";
-import {jokes,pools} from "./repertoire.mjs";
+import {lineFor,pools} from "./repertoire.mjs";
 import {suggestions} from "./chat-text.mjs";
 import {strategies} from "./conversation.mjs";
 
@@ -68,7 +68,8 @@ function validateRoom(scene,room) {
     check(typeof topic==="string" && pools.has(scene+"/"+topic) && ["new","why","doubt","more","source"].includes(intent));
     check(root===id || (intent!=="new" && (root===0 || (roots.has(root) && roots.get(root)===topic))));
     if (root===id) roots.set(root,topic);
-    const line=jokes.get(joke);
+    const line=lineFor(joke);
+    if (line?.parent) check(["why","doubt"].includes(intent));
     check(joke==="" || (line?.scene===scene && line.topic===topic && strategy!=="quote" && intent!=="source"));
     check(view!=="idle" || (strategy==="comedy" && !!joke));
     check(typeof quote==="string" && (!quote || /^[a-z0-9-]{1,100}$/.test(quote)));

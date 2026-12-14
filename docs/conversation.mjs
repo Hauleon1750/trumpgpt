@@ -1,6 +1,6 @@
 import {classify,draw,normalize,reactionTo} from "./dialogue.mjs";
 import {chatSearch} from "./search.mjs";
-import {jokes} from "./repertoire.mjs";
+import {callbacks,lineFor} from "./repertoire.mjs";
 
 export const strategies=["comedy","quote","mix"];
 export const memory=6;
@@ -113,22 +113,41 @@ export function reference(turn,turns,records) {
   return {...turn,quote:(fresh || results[0]).id,view:"shown"};
 }
 
+// Only IDs of superseded jokes, scoped to the life of this in-memory room.
+// Never persist a second transcript of content the user replaced.
+const replaced=new WeakMap();
+function recent(turns) {
+  const changes=replaced.get(turns);
+  return turns.slice().reverse().flatMap(t=>[t.joke,...(changes?.get(t.id) || [])]);
+}
+
 export function respond(scene,strategy,question,turns,records,{preset=false,random=Math.random}={}) {
   const {quoteOnly,...turn}=plan(question,strategy,turns);
   turn.id=(turns.at(-1)?.id || 0)+1;
   turn.root=turn.root || turn.id;
   turn.preset=preset;
   const focus=turns.find(t=>t.id===turn.root)?.question || question;
-  turn.joke=quoteOnly ? "" : draw(scene,turn.topic,focus,turns.map(t=>t.joke).reverse(),random).id;
+  turn.joke="";
+  if (!quoteOnly) {
+    const history=recent(turns);
+    const setup=turns.at(-1);
+    const reply=setup?.root===turn.root && ["why","doubt"].includes(turn.intent) &&
+      callbacks.get(setup.joke+"/reply");
+    turn.joke=reply && reply.scene===scene && !history.slice(0,memory).includes(reply.id) ?
+      reply.id : draw(scene,turn.topic,focus,history,random).id;
+  }
   turn.quote="";
   turn.view="idle";
   return quoteOnly || strategy==="mix" ? reference(turn,turns,records) : turn;
 }
 
 export function reroll(turn,turns,random=Math.random) {
-  const line=jokes.get(turn.joke);
+  const line=lineFor(turn.joke);
   if (!line) return turn;
-  const earlier=turns.filter(t=>t.id!==turn.id).map(t=>t.joke).reverse();
+  const changes=replaced.get(turns) || new Map();
+  const earlier=[turn.joke,...(changes.get(turn.id) || [])].slice(0,memory);
+  changes.set(turn.id,earlier);
+  replaced.set(turns,changes);
   const question=turns.find(t=>t.id===turn.root)?.question || turn.question;
-  return {...turn,joke:draw(line.scene,line.topic,question,[turn.joke,...earlier],random).id};
+  return {...turn,joke:draw(line.scene,line.topic,question,[...earlier,...recent(turns)],random).id};
 }

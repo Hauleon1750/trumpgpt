@@ -525,3 +525,70 @@ set("absurd",{
       "应急箱里还有一个小一号的紧急情况。别打开。我知道这种套娃是怎么回事。"]
   ]
 });
+
+// These lines answer a challenge to one specific setup. Never draw one out of context.
+export const callbacks=new Map();
+function after(parent,en,zh) {
+  const id=parent+"/reply";
+  const setup=jokes.get(parent);
+  if (!setup || callbacks.has(id)) throw Error("Unknown or repeated callback "+parent);
+  callbacks.set(id,Object.freeze({id,scene:setup.scene,topic:setup.topic,parent,en,zh}));
+}
+export const lineFor=id=>jokes.get(id) || callbacks.get(id);
+
+after("qa/space/mars",
+  "On Earth, “next year” is a delay. On Mars, by the time the file comes back, it’s practically a memoir.",
+  "在地球上，说「明年再办」算拖延。到了火星，等文件转回来，都快成回忆录了。");
+after("qa/food/soup",
+  "Of course I could reheat the soup. That would reopen the debate.",
+  "汤当然可以再热。可那样一来，辩论也得重开。");
+after("qa/tech/wifi",
+  "The mop was in the closet before I got there. It has a permanent post. Mine folds up.",
+  "我搬进扫帚间之前，拖把就在那儿了。人家有固定工位，我的工位是折叠的。");
+after("qa/ai/speech",
+  "I sent the chatbot a short example. It wrote back, “That’s the title.”",
+  "我给聊天机器人发了个简短的例子。它回了一句：「这只是标题。」");
+after("qa/holiday/turkey",
+  "The turkey insisted on two signed copies. It wanted one for its lawyer and one for the chef.",
+  "火鸡坚持要两份签过字的赦免书。一份给律师，一份给厨师。");
+after("qa/sport/golf",
+  "Watch the ball first. Once it stops rolling, point with absolute confidence.",
+  "先盯着球看。等它滚停了，再满怀信心地伸手一指。");
+
+after("press/space/mars",
+  "It’s the signal delay to Mars. By the time my answer arrives, your follow-up is already halfway here.",
+  "是火星通信有延迟。等我的回答传到那儿，你的追问都已经飞了一半了。");
+after("press/tech/wifi",
+  "Two words, all lowercase. If you’d put down the microphone and typed “no comment,” you’d be online.",
+  "两个词，全小写。你要是放下话筒，敲进「no comment（无可奉告）」，早就连上网了。");
+after("press/press/last",
+  "The last question is a tradition. I like to observe it several times at every briefing.",
+  "「最后一个问题」是个传统。每场记者会，我都喜欢把这个传统多发扬几次。");
+after("press/ai/summary",
+  "The AI left out every pause. I took one just now. You won’t find it in tomorrow’s summary.",
+  "AI 把停顿全删了。我刚才就停了一下。明天的摘要里你可找不到它。");
+after("press/holiday/turkey",
+  "The turkey started looking at its watch. Have you ever seen a bird go to the trouble of buying a watch?",
+  "火鸡都开始看表了。你见过哪只鸟会特意去买块表吗？");
+after("press/budget/cut",
+  "The figures haven’t changed. The margins are considerably tighter. Please get that part in the headline.",
+  "数字没变，页边距确实紧缩了不少。标题里务必把「紧缩」写上。");
+
+after("crisis/space/rocket",
+  "We borrowed the model rocket. Nobody mentioned that the ladder was billed by the foot.",
+  "火箭模型是借来的。可谁也没说，租梯子要按英尺收费。");
+after("crisis/tech/printer",
+  "The printer now has both pages. Send a postcard this time. I want a paper trail.",
+  "现在两张纸都在打印机肚子里了。这次寄张明信片吧，得留点书面证据。");
+after("crisis/absurd/duck",
+  "The duck has the chair. I have the bread. For the first time today, both sides have something to offer.",
+  "椅子在鸭子那儿，面包在我手里。今天头一回，双方都有了谈判的筹码。");
+after("crisis/ai/loop",
+  "Every “you’re welcome” starts another round of thanks. Whatever you do, don’t tell them you appreciate it.",
+  "每句「不客气」都会引来新一轮道谢。千万别再跟它俩说「辛苦了」。");
+after("crisis/holiday/turkey",
+  "My name’s on the seating chart twice. Once beside the host. Once between the potatoes and the gravy.",
+  "座次表上我的名字出现了两回。一回在主人旁边，一回在土豆和肉汁中间。");
+after("crisis/budget/balance",
+  "We weighed both halves of the budget. Without that paper clip, the spending side hits the desk.",
+  "我们把预算的收支两边放在天平上称了称。没了那个回形针，支出那头就直接砸到桌面上了。");

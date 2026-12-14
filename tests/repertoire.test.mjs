@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {modes} from "../docs/comedy.mjs";
 import {chinese} from "../docs/locale.mjs";
-import {jokes,pools} from "../docs/repertoire.mjs";
+import {jokes,pools,callbacks,lineFor} from "../docs/repertoire.mjs";
 
 const rows = [...jokes.values()];
 const normalize = s => s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
@@ -41,4 +41,23 @@ test("all three scenes can respond to every topic, including the original 36 unc
     }
   }
   assert.equal(legacy,36);
+});
+
+test("eighteen contextual responses follow a unique setup and never enter the general draw",()=>{
+  assert.equal(callbacks.size,18);
+  const all=[...rows,...callbacks.values()];
+  for (const lang of ["en","zh"]) assert.equal(new Set(all.map(r=>normalize(r[lang]))).size,216);
+  for (const scene of Object.keys(modes)) assert.equal(all.filter(row=>row.scene===scene).length,72);
+  for(const c of callbacks.values()){
+    assert.equal(lineFor(c.id),c);
+    assert.equal(c.id,c.parent+"/reply");
+    assert.equal(c.topic,jokes.get(c.parent).topic);
+    assert.equal(c.scene,jokes.get(c.parent).scene);
+    assert.ok(!jokes.has(c.id));
+    assert.match(c.en,/[a-z]/);
+    assert.doesNotMatch(c.en,/\p{Script=Han}/u);
+    assert.match(c.zh,/\p{Script=Han}/u);
+    assert.ok(c.en.length<=240 && c.zh.length<=140);
+    assert.doesNotMatch(c.en+c.zh,/[<>]|https?:|Donald J\. Trump|唐纳德·特朗普/);
+  }
 });

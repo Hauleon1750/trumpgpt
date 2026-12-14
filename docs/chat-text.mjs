@@ -1,7 +1,7 @@
 import {citation,wording} from "./citation.mjs";
 import {modes,disclaimer} from "./comedy.mjs";
 import {displayText} from "./locale.mjs";
-import {jokes} from "./repertoire.mjs";
+import {lineFor} from "./repertoire.mjs";
 
 export const separated="Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately.";
 const archiveNotice=["Unofficial AI Satire · Presidential Archives. Only attributed excerpts are quotations.",
@@ -52,8 +52,9 @@ export function questionText(scene,turn,language) {
 }
 
 export function comicPair(turn) {
-  const row=jokes.get(turn.joke);
+  const row=lineFor(turn.joke);
   if (!row) return null;
+  if (row.parent) return [row.en,row.zh];
   const options=replies[row.scene][turn.intent];
   const intro=row.topic==="general" ? fallback : options?.[(turn.id+row.slug.length)%options.length];
   return intro ? [intro[0]+" "+row.en,intro[1]+row.zh] : [row.en,row.zh];

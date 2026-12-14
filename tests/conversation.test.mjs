@@ -138,3 +138,51 @@ test("titles, institutions and explicit checks constrain sources even in a comic
   }
   assert.equal(ask("白宫记者会谈预算").topic,"budget");
 });
+
+test("repeated rerolls rotate even with a constant random source, discards stay out of storage",async()=>{
+  const {emptyBook,active,encode,decode}=await import("../docs/chat-store.mjs");
+  const book=emptyBook(),turns=active(book).turns;
+  book.strategy="mix";
+  const fixed=()=>0;
+  turns.push(respond("qa","mix","火星",turns,records,{random:fixed}));
+  const draws=[];
+  for(let i=0;i<9;i++){
+    const t=turns[0];
+    assert.ok(!draws.slice(-2).includes(t.joke),i);
+    assert.equal(t.quote,"2025-mars");
+    draws.push(t.joke);
+    turns[0]=reroll(t,turns,fixed);
+  }
+  assert.equal(new Set(draws).size,3);
+  assert.ok(!encode(book).includes(draws.at(-1)));
+  assert.deepEqual(decode(encode(book)),book);
+});
+
+test("why and doubt can answer a specific setup, without changing evidence or combining quotes",async()=>{
+  const {callbacks}=await import('../docs/repertoire.mjs');
+  const {comicPair}=await import('../docs/chat-text.mjs');
+  const {emptyBook,active,encode,decode}=await import('../docs/chat-store.mjs');
+  for (const line of callbacks.values()) {
+    const book=emptyBook();
+    book.scene=line.scene;
+    const turns=active(book).turns;
+    const first=respond(line.scene,"comedy","Topic",turns,records);
+    turns.push({...first,topic:line.topic,joke:line.parent});
+    for (const q of ["Why?", "你确定吗？"]) {
+      const follow=respond(line.scene,"comedy",q,turns,records);
+      assert.equal(follow.joke,line.id);
+      assert.deepEqual(comicPair(follow),[line.en,line.zh]);
+      assert.equal(follow.quote,"");
+      turns.push(follow);
+      assert.deepEqual(decode(encode(book)),book);
+      turns.pop();
+    }
+    const more=respond(line.scene,"comedy","One more",turns,records);
+    assert.ok(!callbacks.has(more.joke));
+  }
+  const q=respond("qa","mix","Trump on Mars",[],records);
+  const follow=respond("qa","mix","为什么？",[q],records);
+  assert.match(comicPair(follow)[1],/火星/);
+  assert.equal(follow.quote,q.quote);
+  assert.ok(!respond("qa","mix","他的原话呢？",[q,follow],records).joke);
+});
