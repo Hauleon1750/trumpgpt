@@ -9,14 +9,14 @@ export function normalize(text) {
 // Each row contains specific phrases, ordinary cues, then incidental words.
 // A cue contributes once per tier. The order breaks otherwise equal scores.
 const lexicon = [
-  ["shutdown", /\b(?:government (?:shut ?down|closure)|funding (?:gap|lapse)|lapse in (?:appropriations|funding)|furloughs?|(?:government|federal) (?:offices?|departments?|agencies) (?:close|closed|closing) (?:due to|for) (?:a )?(?:lack of|insufficient|no) (?:money|funding|funds))\b|停摆|停擺|政府.{0,5}(?:关门|關門|没钱开门|停止运转|无法运转)/,
+  ["shutdown", /\b(?:government (?:shutdown|shut(?:s|ting)? down|closure)|funding (?:gap|lapse)|lapse in (?:appropriations|funding)|furloughs?|(?:government|federal) (?:offices?|departments?|agencies) (?:close|closed|closing) (?:due to|for) (?:a )?(?:lack of|insufficient|no) (?:money|funding|funds))\b|停摆|停擺|政府.{0,5}(?:关门|關門|没钱开门|停止运转|无法运转)/,
     /\b(?:shutdowns?|shut down the government|run out of funding)\b|断供|拨款中断/],
   ["ai", /\b(?:ai|a i|artificial intelligence|chat ?bots?|chat ?gpt|llm[s]?|language models?|machine learning|generative|deepfakes?|robots?|neural networks?)\b|人工智[能慧]|大模型|语言模型|机器人|机器学习|生成式|生成模型|智能助手|深度学习|深度伪造|算法/,
     /\b(?:algorithms?|prompts?|automation|digital assistant|machine .{0,25}(?:creat|writ|think|learn|compos)\w*)\b|自动化|智能写作/],
   ["decor", /\b(?:renovat\w*|remodel\w*|redecorat\w*|interior design|ballrooms?|gold leaf|wallpaper)\b|装[修潢]|翻修|翻新|改建|宴会厅|舞厅|镀金|金箔|墙纸|刷漆|椭圆形?办公室.{0,12}(?:布置|铺|色|换|材料|设计)/,
     /\b(?:paint\w*|carpets?|rugs?|sofas?|curtains?|wall color|furniture|architecture|architects?|construction|buildings?)\b|窗帘|油漆|墙面|装饰|地毯|沙发|建筑|家具|重建|扩建/,
     /\boval office\b|椭圆形?办公室/],
-  ["space", /\b(?:mars|red planet|astronauts?|rockets?|zero gravity|space ?(?:x|craft|ships?|station|travel|force)|nasa|moon|lunar|apollo|galax\w+|orbits?|weightless\w*)\b|太空|宇航|航天|火箭|飞船|登月|月球|月亮|火星|失重|阿波罗|星际|外星|宇宙|星球|真空/,
+  ["space", /\b(?:mars|red planet|astronauts?|rockets?|zero gravity|space ?(?:x|craft|ships?|station|travel|force)|nasa|moon|lunar|apollo|galax\w+|orbits?|weightless\w*)\b|太空|宇航|航天|火箭|飞船|登月|月球|月亮|火星|失重|阿波罗|星际|外星(?:人|生命|文明|球|飞船|生物|探测|世界|来客|$)|宇宙|星球|真空/,
     /\b(?:space|planets?|aliens?|gravity|satellites?)\b|卫星|引力|行星/],
   ["transit", /\b(?:traffic|commut\w+|potholes?|infrastructure|motorcades?|railways?|subways?|highways?|freeways?|gridlock|bumper to bumper|rush hour|roadworks?|railroads?)\b|堵车|塞车|通勤|交通|基础设施|基建|公路|地铁|高铁|火车|铁路|车队|车祸|[早晚]高峰|路况|路[好难]走|路上堵|修路|修桥|路面|航班/,
     /\b(?:trains?|bus(?:es)?|roads?|bridges?|airports?|flights?|planes?|bicycles?|cabs?|driv(?:e|ing)|tunnels?|parking|cars?)\b|公交|机场|桥梁|大桥|隧道|开车|飞机|坐车|停车|高峰|道路/],
@@ -59,7 +59,7 @@ const reactions = [
 
 export function reactionTo(text) {
   if (text.length>70) return;
-  const plain = text.replace(/^(?:but |so |can you |could you |would you (?:care to )?|mind if i ask |please |请问|可是|所以|那么|请)/,"")
+  const plain = text.replace(/^(?:but |so |can you |could you |would you (?:care to )?|mind if i ask |please |请问|可是|所以|那么|(?:你|您)?(?:可以|可否|能否|能不能)|请)/,"")
     .replace(/(?: please|[啊呀吗呢嘛吧呗])$/,"");
   return reactions.find(([,pattern])=>pattern.test(text) || pattern.test(plain))?.[0];
 }

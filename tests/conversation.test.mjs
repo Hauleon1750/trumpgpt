@@ -186,3 +186,22 @@ test("why and doubt can answer a specific setup, without changing evidence or co
   assert.equal(follow.quote,q.quote);
   assert.ok(!respond("qa","mix","他的原话呢？",[q,follow],records).joke);
 });
+
+test("polite follow-ups carry a subject, but a named topic replaces it",()=>{
+  const prior=respond("qa","comedy","政府预算",[],records);
+  for (const q of ["可以展开说说吗？","您能否细说一下？","你可以解释一下吗？"]) {
+    const follow=respond("qa","comedy",q,[prior],records);
+    assert.equal(follow.intent,"why",q);
+    assert.equal(follow.root,prior.id,q);
+    assert.equal(follow.topic,"budget",q);
+  }
+  for (const q of ["The federal government shuts down.", "Is the government shutting down?",
+    "可以说说政府停摆吗？"]) {
+    const next=respond("qa","comedy",q,[prior],records);
+    assert.equal(next.topic,"shutdown",q);
+    assert.equal(next.root,next.id,q);
+    assert.equal(respond("qa","comedy","Seriously?",[prior,next],records).topic,"shutdown");
+  }
+  assert.equal(classify("有没有外星文明？").topic,"space");
+  assert.equal(classify("外星海豚会说法语吗？").topic,"general");
+});
