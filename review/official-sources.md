@@ -29,7 +29,7 @@
 - **引进第三世界与成为第三世界。** 查阅了白宫[一月](https://www.whitehouse.gov/releases/2026/01/walz-is-wrong-president-trumps-immigration-policies-are-saving-lives/)、[三月](https://www.whitehouse.gov/releases/2026/03/america-first-in-action-u-s-records-net-negative-migration-across-every-metro-area/)、[十一月](https://www.whitehouse.gov/releases/2026/11/president-trumps-immigration-policies-are-saving-american-lives/)相关文件、[2025 年 6 月 11 日视频页](https://www.whitehouse.gov/videos/third-world-insurrection-riots-on-american-soil/)和[同名页面](https://www.whitehouse.gov/videos/third-world-insurrection-riots-on-american-soil-2/)。[10 月 7 日](https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm)和[10 月 20 日](https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm)实录中有相关英文词组，未出现与两段因果表述相符的连续原文。
 - 两条均维持未核实。仍需可访问的首发帖、完整署名实录或有时间码的原始音视频，核对说话者、日期和上下文。未收录，未推断发言人。查证范围限于可合规读取的资料，不能据此认定这些话从未出现。
 
-## 本分支的人工选材记录
+## V1.5 人工选材记录
 
 本次查证限于原话身份、日期、英文措辞、语境和中文译文。引文里的自述、夸张、预测及评价不代表本站认定事实。根据 OFR 的出版说明和 GPO 的政府作品使用提示，仅摘录履行公务期间的讲话，保留原始标点和逐字用语。没有使用第三方照片、来稿、竞选宣传或未经授权的社交帖子。两处直接引语属于发言人自己演示的说法，语境中注明。每段 7–31 个英文词。
 
