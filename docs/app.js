@@ -74,6 +74,9 @@ $("history").onclick=()=>{
   renderLibrary();
   library.showModal();
 };
+// The room list contains user text and handlers for the previous book. It is
+// rebuilt on every open, so don't keep a hidden copy after a delete or clear.
+library.onclose=()=>{ if (!library.open) $("rooms").replaceChildren(); };
 // A consent or clear transaction must finish before the user can close the
 // dialog and start typing into a conversation which is about to be replaced.
 async function changeStorage(next,operation) {
@@ -207,7 +210,22 @@ const events={
   async toggle(t) {
     if (t.view==="shown" && byId.has(t.quote)) return replace(t,{...t,view:"hidden"},".related-toggle");
     if (t.view==="hidden" && byId.has(t.quote)) return replace(t,{...t,view:"shown"},".related-toggle");
-    if (!records) await loadArchive();
+    if (!records) {
+      const saved=!!t.quote;
+      await loadArchive();
+      // All restored cards share the same catalogue. Refresh them together so
+      // the visible transcript and the clipboard agree, even after a room switch.
+      if (records) render(position());
+      if (!turns().includes(t)) return;
+      if (saved) {
+        // Failed retries must not clear an ID, successful ones must not re-rank it.
+        if (!records) return notice("archiveError");
+        if (t.view==="hidden") return replace(t,{...t,view:"shown"},".related-toggle");
+        const card=elementFor(t.id).querySelector(".related-quote");
+        if (card) follow(card);
+        return;
+      }
+    }
     if (turns().includes(t)) replace(t,reference(t,turns(),records),".related-toggle");
   }
 };

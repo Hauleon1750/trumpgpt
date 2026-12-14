@@ -157,5 +157,63 @@ def outage(browser,url,server):
     print('PASS missing archive leaves offline comedy usable, manual retry recovers citation without changing the joke.')
 
 
+def restore_outage(browser,url,server):
+    # A missing catalogue during boot must not replace earlier choices on retry.
+    ctx,p,errors=init(browser,url,'',"""{
+      const get=window.fetch;
+      window.fetch=(path,opts)=>String(path).endsWith('/data/quotes.json') && sessionStorage.failArchive ?
+        Promise.reject(new TypeError('test outage on restore')) : get(path,opts);
+    }""")
+    l=p.locator
+    ready(p)
+    l('[data-strategy=quote]').click()
+    send(p,'白宫文件谈纸吸管')
+    send(p,'白宫文件谈纸吸管')
+    first,second=l('article').evaluate_all('els=>els.map(el=>el.dataset.id)')
+    assert first!=second
+    confirm(p)
+    l('.delete-turn').first.click()
+    send(p,'Trump on Mars')
+    opted(p,True)
+    text=clip(p,l('#copyBtn'))
+    before=read(p)
+    p.evaluate("sessionStorage.failArchive='1'")
+    p.reload()
+    ready(p)
+    expect(l('.related-hint')).to_have_count(2)
+    assert 'https://' not in clip(p,l('#copyBtn'))
+    l('.related-toggle').first.click()
+    expect(l('#notice')).to_contain_text('档案馆暂不可用')
+    assert read(p)==before
+    p.evaluate("sessionStorage.removeItem('failArchive')")
+    l('.related-toggle').first.click()
+    expect(l('article').first).to_be_visible()
+    ids=l('article').evaluate_all('els=>els.map(el=>el.dataset.id)')
+    copy=clip(p,l('#copyBtn'))
+    print('Recovered visible/source counts',ids,copy.count('https://'),'expected',[second,'2025-mars'])
+    assert ids==[second,'2025-mars']
+    assert copy==text and read(p)==before
+    assert not errors,errors
+    ctx.close()
+    print('PASS retry after cold restore keeps original IDs, visible articles, transcript and snapshot.')
+
+
+def clear_dom(browser,url,server):
+    ctx,p,errors=init(browser,url,'')
+    ready(p)
+    l=p.locator
+    send(p,'SYNTHETIC-CLEAR-MARKER')
+    opted(p,True)
+    l('#history').click()
+    confirm(p)
+    l('#clear').click()
+    expect(l('#library')).to_be_hidden()
+    assert 'SYNTHETIC-CLEAR-MARKER' not in read(p)
+    expect(l('#rooms')).to_be_empty()
+    assert not errors,errors
+    ctx.close()
+    print('PASS clearing also discards hidden room titles.')
+
+
 if __name__=='__main__':
-    run(malformed,colliding,denied,quota,outage)
+    run(malformed,colliding,denied,quota,outage,restore_outage,clear_dom)
