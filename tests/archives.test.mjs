@@ -58,7 +58,9 @@ test("publication matches the separately reviewed source attribution and rights 
   const reviews = JSON.parse(await readFile(new URL("../review/sources.json",import.meta.url),"utf8"));
   for (const row of published) {
     const reviewed = reviews[row.source];
-    assert.ok(reviewed?.attributionNote && reviewed.rights.endsWith("/copyright/"),row.id);
+    assert.ok(reviewed?.attributionNote,row.id);
+    assert.equal(reviewed.rights,row.platform === "GovInfo (GPO)" ?
+      "https://www.govinfo.gov/about/policies#copyright" : new URL("/copyright/",row.source).href,row.id);
     for (const field of ["date","speaker","kind","publisher","platform"]) {
       assert.equal(row[field],reviewed[field],row.id + " " + field);
     }

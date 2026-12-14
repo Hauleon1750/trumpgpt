@@ -64,6 +64,13 @@ export function languages(redraw) {
 }
 
 const errors = {
+  batchSize:["Use at most 30 entries and 24,000 characters.","最多 30 条、共 24,000 字符。"],
+  photoBatch:["Attach the screenshot to one entry at a time.","截图只能附在单条记录上，请分开保存。"],
+  ambiguous:["Separate each link and its own text with a blank line between entries.","请将每条链接和对应文字放在一起，记录之间留一空行。"],
+  directory:["Invalid directory. Use an unmodified public index file. Previous entries are intact.","目录无效。请使用本地工具生成的原始目录，原有记录已保留。"],
+  older:["This directory is older than the saved copy.","该文件早于已保留的目录。"],
+  network:["Access failed. Previous entries kept. Paste a public link instead.","访问失败，已保留上次结果。可以改用手动粘贴。"],
+  restricted:["Access restricted. Refresh paused. Use public links manually.","访问受限，已暂停刷新。请手动粘贴公开链接。"],
   url:["Use one public HTTPS link without credentials or access tokens.","请使用单个公开 HTTPS 链接，去掉登录信息及访问令牌。"],
   date:["Check the publication date.","请检查发表日期。"],
   id:["Invalid candidate ID.","候选 ID 不合法。"],
@@ -96,7 +103,9 @@ const errors = {
 
 export function message(error,fallback = "storage") {
   const code = error?.name === "QuotaExceededError" ? "quota" : error?.message;
-  const prefix = error?.line ? say("Record " + error.line,"第 " + error.line + " 条") + " — " : "";
+  // WebKit uses Error.line for the JavaScript source location, even for single-item errors.
+  const number = error?.recordNumber;
+  const prefix = number ? say("Record " + number,"第 " + number + " 条") + " — " : "";
   const field = error?.field && $(error.field.replace(".","-"));
   const name = field?.labels?.[0]?.querySelector("[data-zh]") || field?.labels?.[0];
   const suffix = name ? " (" + [...name.children].map(n => n.textContent).join(" / ") + ")" : "";
@@ -105,6 +114,7 @@ export function message(error,fallback = "storage") {
 
 export function description(row) {
   return (language === "zh" ? row.translation || row.english : row.english || row.translation)
+    || (language === "zh" ? row.document.zh || row.document.en : row.document.en || row.document.zh)
     || row.source || say("Screenshot","仅截图");
 }
 

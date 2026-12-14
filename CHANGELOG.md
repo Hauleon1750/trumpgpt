@@ -1,5 +1,15 @@
 # TrumpGPT 版本更新记录
 
+## [v1.5.0](https://github.com/Hauleon1750/trumpgpt/tree/v1.5.0) · 2026-12-14
+
+### 官方言论收集与核验中心
+
+- 新增[收集中心](https://hauleon1750.github.io/trumpgpt/manager.html#collect)。支持用户主动获取联邦公报总统文件目录，加载本地工具导出的 GovInfo、白宫和存档目录，查看进度并一键保存候选。访问失败时保留旧目录与手工录入。
+- 支持 X 和 Truth Social 公开链接、手工摘录及本机图片。每批最多 30 条，预览按网址、帖子编号、文号与规范化原文提示重复。可区分作者、发言人、发布账号、转发者和被转引原件。
+- 复制六种审核任务，支持先查链接。审核工具增加 GovInfo 逐条定位、实录摘要和双语内容校验。没有启用社交平台程序化读取或自动发布。
+- [正式馆藏](review/official-sources.md#v15-人工选材记录)新增 11 份 GovInfo 总统实录中的 22 条短节选，合计 82 条、38 份文献。原有 36 条喜剧未改动。
+- 静态缓存升级为 `v1.5.0`。保留 IndexedDB 版本和 V1.4 候选备份格式，政府目录与查看进度独立保留。[手机指南](review/collection.md) · [工程记录](review/V1.5-progress.md) · [保留候选的回退方法](README.md#回退到-v140)
+
 ## [v1.4.0](https://github.com/Hauleon1750/trumpgpt/tree/v1.4.0) · 2026-12-13
 
 ### 手机档案管理中心

@@ -10,10 +10,14 @@ from playwright.sync_api import sync_playwright
 from archive_browser import Handler, MOBILE, ROOT
 
 
-def run(*checks):
+def run(*checks, prepare=None):
     with tempfile.TemporaryDirectory() as directory, sync_playwright() as playwright:
         served = Path(directory)/'trumpgpt'
-        served.symlink_to(ROOT/'docs',target_is_directory=True)
+        if prepare:
+            shutil.copytree(ROOT/'docs',served)
+            prepare(served)
+        else:
+            served.symlink_to(ROOT/'docs',target_is_directory=True)
         handler = functools.partial(Handler,directory=directory)
         if os.environ.get('ARCHIVE_BROWSER') == 'webkit':
             browser = playwright.webkit.launch(executable_path=playwright.webkit.executable_path)

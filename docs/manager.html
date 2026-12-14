@@ -2,7 +2,7 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self' https://www.federalregister.gov/api/v1/documents.json; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f6ef">
@@ -10,12 +10,15 @@
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./manager.css">
+  <link rel="stylesheet" href="./collection.css">
   <title>Archive Desk · TrumpGPT</title>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
   <symbol id="drawer" viewBox="0 0 24 24"><path d="M3 10h5l1 3h6l1-3h5v10H3zM3 10l3-6h12l3 6M9 7h6"/></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="M6 4h15v15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h3v10M9 8h4v4H9zM16 8h2m-2 4h2m-9 4h9"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></symbol>
   <symbol id="guide" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6V4h8l2 3h10v13H2zM2 10h20"/></symbol>
   <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></symbol>
@@ -35,6 +38,7 @@
   <nav id="navigation" aria-label="Archive Desk / 档案管理中心">
     <button data-view="queue" aria-current="page"><svg><use href="#drawer"/></svg><span data-zh="队列">Queue</span></button>
     <button id="new" disabled><svg><use href="#plus"/></svg><span data-zh="新增">New</span></button>
+    <button data-view="collect"><svg><use href="#clip"/></svg><span data-zh="收集">Collect</span></button>
     <button data-view="sources"><svg><use href="#guide"/></svg><span data-zh="来源">Sources</span></button>
     <button data-view="files"><svg><use href="#folder"/></svg><span data-zh="文件">Files</span></button>
   </nav>
@@ -78,9 +82,86 @@
         <button id="trash"></button>
       </div>
     </section>
+    <section id="collect" aria-labelledby="collect-title" hidden>
+      <div class="hero">
+        <div>
+          <a class="desk-link" href="#sources" data-zh="按平台浏览来源 ↗">Browse sources ↗</a>
+          <h1 id="collect-title" data-zh="官方来源收集">Source desk</h1>
+        </div>
+        <img src="./assets/source-desk.svg" alt="" width="220" height="158">
+      </div>
+      <div class="desk-tabs">
+        <button id="discover-tab" aria-controls="discover" aria-pressed="true" data-zh="最新发现">Recent finds</button>
+        <button id="batch-tab" aria-controls="batch" aria-pressed="false" data-zh="粘贴与截图">Paste &amp; clip</button>
+      </div>
+      <div id="discover">
+        <div class="bulletin">
+          <div class="row">
+            <div>
+              <h2 data-zh="联邦公报">Federal Register</h2>
+              <span id="check-status" role="status"></span>
+            </div>
+            <button id="check-now" class="primary"><svg><use href="#refresh"/></svg><span data-zh="刷新">Refresh</span></button>
+          </div>
+          <p id="checked-at" class="small"></p>
+          <p class="small" data-zh="点刷新才会联网读取总统文件目录，本站不会发出候选资料。">Refresh contacts the public presidential index. No candidate data is sent.</p>
+          <p id="check-error" class="danger" role="status" hidden></p>
+          <a id="register-home" class="link" href="https://www.federalregister.gov/presidential-documents" target="_blank" rel="noopener noreferrer" data-zh="打开官方目录 ↗" hidden>Open official index ↗</a>
+        </div>
+        <div class="desk-actions">
+          <label class="picker"><input id="directory-file" type="file" accept=".json,application/json"><span data-zh="导入目录文件">Load directory</span></label>
+          <button id="other-btn" aria-expanded="false" aria-controls="how-discover" class="text" data-zh="其他来源">Other sources</button>
+          <div id="how-discover" hidden>
+            <p class="small" data-zh="X 与 Truth Social 请手动复制链接或截图。受跨域限制，白宫、GovInfo 及国家档案馆需由本地工具生成目录 JSON。目录只供选材，保存后才进入待核实队列。">Paste X or Truth Social links manually. For White House, GovInfo and NARA, load directory JSON from the local tool. Only saved links enter the verification queue.</p>
+            <a href="#sources" class="link" data-zh="查看来源与收集方式 →">Sources and methods →</a>
+          </div>
+        </div>
+        <p id="directory-status" role="status" hidden></p>
+        <div id="finds" hidden>
+          <div class="find-filters">
+            <select id="channel" aria-label="Directory / 来源目录"></select>
+            <select id="progress" aria-label="Progress / 查看进度"></select>
+          </div>
+          <div class="list-head"><h2 id="find-count"></h2><a class="desk-link" href="#queue" data-zh="查看队列 →">Queue →</a></div>
+          <p id="find-tip" class="small"></p>
+          <div id="discoveries"></div>
+          <button id="find-more" class="wide" data-zh="显示更多" hidden>Show more</button>
+        </div>
+        <p id="desk-storage" class="warning" data-zh="浏览器无法保留目录与查看进度。请先把所需材料保存到队列并备份。" hidden>Directory progress could not be stored. Save needed items to the queue and back up.</p>
+        <div id="no-finds">
+          <h3 data-zh="尚无目录记录">No entries yet</h3>
+          <p class="small" data-zh="刷新、导入目录，或直接粘贴原帖链接。">Refresh, load a directory or paste a link.</p>
+          <button id="paste-instead" class="text" data-zh="粘贴 X 或 Truth Social 链接 →">Paste X or Truth Social links →</button>
+        </div>
+      </div>
+      <div id="batch" hidden>
+        <label for="clippings" data-zh="链接或复制的原文">Links or copied text</label>
+        <textarea id="clippings" rows="5" autocapitalize="off" autocomplete="off" spellcheck="false" dir="auto"></textarea>
+        <p class="small" data-zh="每行一条链接，文字较长时用空行分隔记录。最多 30 条。仅识别链接格式，不读取或核实原帖。">One link per line. Separate longer entries with a blank line. Up to 30. No posts are fetched or verified.</p>
+        <div class="photo-tools">
+          <label class="picker"><input id="batch-photo" type="file" accept="image/png,image/jpeg"><svg><use href="#picture"/></svg><span data-zh="本机截图">Screenshot</span></label>
+          <button id="clear-clips" class="text" data-zh="清空">Clear</button>
+        </div>
+        <div id="clip-image" hidden><img id="clip-thumb" alt="Private screenshot / 本机截图"><button id="remove-clip" data-zh="移除截图">Remove image</button></div>
+        <p class="small" data-zh="单条可附一张 PNG 或 JPEG（≤ 5 MiB）。截图仅供参考。">Attach one private PNG or JPEG to a single item (≤ 5 MiB). Images alone cannot verify a quote.</p>
+        <button id="preview-clips" class="primary wide" data-zh="预览与查重">Preview &amp; check duplicates</button>
+        <p id="clip-status" role="status" hidden></p>
+        <div id="clip-preview" hidden>
+          <div class="list-head"><h2 id="clip-count"></h2><button id="toggle-clips" class="text"></button></div>
+          <p class="small" data-zh="仅保存勾选项。账号为链接线索，发言人和日期仍待查证。">Only selected items will be saved. Account paths are hints. Speaker and date remain unknown.</p>
+          <div id="clip-list"></div>
+          <button id="save-clips" class="primary wide"></button>
+        </div>
+        <a href="#queue" id="clips-queue" class="link" data-zh="前往候选队列 →" hidden>View queue →</a>
+      </div>
+    </section>
     <section id="sources" class="chapter" aria-labelledby="sources-title" hidden>
       <h1 id="sources-title" data-zh="来源导航">Source guide</h1>
       <p data-zh="打开外部网页需联网。核对发表日期、账号身份和原始发言人，区分转发与原话。">External sites need a connection. Check dates, account roles and the original speaker before citing a repost.</p>
+      <div class="source-tools">
+        <select id="source-platform" aria-label="Source platform / 来源平台"></select>
+        <button id="guide-paste" class="primary" data-zh="粘贴收集">Paste links</button>
+      </div>
       <div class="directory">
         <a href="https://x.com/WhiteHouse" target="_blank" rel="noopener noreferrer"><strong>X · @WhiteHouse</strong><span data-zh="白宫机构账号，可能发布他人言论。">White House institutional account. Posts can quote others.</span></a>
         <a href="https://x.com/POTUS" target="_blank" rel="noopener noreferrer"><strong>X · @POTUS</strong><span data-zh="总统职务账号，随政府交接。">Office of the President, transferred between administrations.</span></a>
@@ -90,6 +171,12 @@
         <a href="https://www.archives.gov/presidential-libraries" target="_blank" rel="noopener noreferrer"><strong data-zh="美国国家档案馆">National Archives</strong><span data-zh="历届总统档案入口。档案保存机构与原发布者可能不同。">Presidential libraries. The custodian may differ from the publisher.</span></a>
       </div>
       <a class="link" href="./archives.html#dispatch" data-zh="前往档案馆的白宫 X 动态 →">White House feed in the archives →</a>
+      <section class="file-block">
+        <h2 data-zh="公开文献目录">Public indexes</h2>
+        <p data-zh="《联邦公报》可在收集页按需刷新。GovInfo 及白宫等目录使用本地 discover.py 工具生成文件，手机选择导入目录文件即可。刊登日或修改日可能不同于发言日。">Refresh the Federal Register in Collect. For GovInfo and White House directories, open a file prepared with discover.py. Publication and update dates can differ from event dates.</p>
+        <a class="link" href="https://www.govinfo.gov/app/collection/cpd" rel="noopener noreferrer" target="_blank" data-zh="GovInfo 总统文献 ↗">GovInfo presidential documents ↗</a>
+        <a class="link" href="#collect" data-zh="前往收集 →">Collect →</a>
+      </section>
     </section>
     <section id="files" class="chapter" aria-labelledby="files-title" hidden>
       <h1 id="files-title" data-zh="文件与备份">Files &amp; backups</h1>
@@ -174,11 +261,16 @@
       <div class="grid">
         <label><span data-zh="发言人或机构">Speaker or institution</span><input id="speaker" autocomplete="off"></label>
         <label><span data-zh="发布账号或机构">Publishing account</span><input id="publisher" autocomplete="off"></label>
-        <label><span data-zh="发表日期">Date published</span><input id="date" type="date"></label>
+        <label><span data-zh="发言或发表日期">Event or publication date</span><input id="date" type="date"></label>
         <label><span data-zh="平台">Platform</span><input id="platform" autocomplete="off"></label>
         <label><span data-zh="文献类型">Document type</span><select id="kind"></select></label>
         <label><span data-zh="栏目">Section</span><select id="section"></select></label>
+        <label><span data-zh="文献作者">Document author</span><input id="author" autocomplete="off"></label>
+        <label><span data-zh="转发者">Reposted by</span><input id="sharedBy" autocomplete="off"></label>
+        <label><span data-zh="被转引的原始链接">Quoted source URL</span><input id="originalSource" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        <label><span data-zh="段落或视频时间码">Paragraph or timecode</span><input id="locator" autocomplete="off"></label>
       </div>
+      <p class="small" data-zh="只填写已知角色。出处字段随普通候选导出，私人资料请写在核验备注内。">Leave unknown roles blank. Attribution fields are exported. Keep private information in notes.</p>
     </details>
     <details id="context-fields"><summary data-zh="文献、语境与关键词">Document, context &amp; topics</summary>
       <div class="grid">
@@ -211,6 +303,7 @@
     <button id="export-candidates" class="wide" data-zh="导出候选 JSON">Export candidate JSON</button>
     <p id="review-help"></p>
     <button id="export-review" class="primary wide" data-zh="导出审核包">Export review packet</button>
+    <label class="task-choice"><span data-zh="Codex 审核任务">Codex task</span><select id="task-mode"></select></label>
     <p id="task-help"></p>
     <button id="copy-task" class="wide" data-zh="复制 Codex 审核任务">Copy Codex review task</button>
     <p id="export-status" role="status"></p>

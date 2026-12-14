@@ -2,7 +2,7 @@
 import json
 from urllib.parse import urlsplit
 from playwright.sync_api import expect
-from archive_browser import disconnect
+from archive_browser import CATALOG, disconnect
 from manager_storage import MOBILE, ROOT, run, transactions
 
 PNG = (ROOT/'docs/assets/icon-180.png').read_bytes()
@@ -31,7 +31,7 @@ def init(browser,url,path='manager.html',script=''):
 
 def opened(page):
     expect(page.locator('#new')).to_be_enabled()
-    expect(page.locator('#published')).to_contain_text('60')
+    expect(page.locator('#published')).to_contain_text(str(len(CATALOG)))
 
 
 def read_db(page):
@@ -332,7 +332,7 @@ def importing(browser,url,server):
     loc('#close-outbox').click()
     loc('#cancel-selection').click()
     page.goto(url+'archives.html#ask')
-    expect(loc('#count')).to_have_text('60')
+    expect(loc('#count')).to_have_text(str(len(CATALOG)))
     loc('#query').fill('CobaltQuartzNotebook')
     loc('#find').click()
     expect(loc('#archive-thread .empty')).to_contain_text('No verified excerpt')
@@ -402,13 +402,13 @@ def offline(browser,url,server):
     expect(loc('#file-status')).to_contain_text('Saved locally')
     assert len(read_db(p)) == 2
     keys = p.evaluate("""async () => {
-      const key = (await caches.keys()).find(k=>k.endsWith(':v1.4.0'));
+      const key = (await caches.keys()).find(k=>k.endsWith(':v1.5.0'));
       return (await (await caches.open(key)).keys()).map(req=>req.url);
     }""")
     assert len(keys) >= 30 and all(k.startswith(url) and '?' not in k for k in keys),keys
     assert not any('backup' in k or 'candidate' in k for k in keys)
     p.goto(url+'archives.html')
-    expect(loc('#count')).to_have_text('60')
+    expect(loc('#count')).to_have_text(str(len(CATALOG)))
     loc('#search').fill('Carrots refused to concede')
     expect(loc('#results article')).to_have_attribute('data-id','2018-carrots-recount')
     p.goto(url)
@@ -483,7 +483,7 @@ def storage_failures(browser,url,server):
     p.locator('[data-view=sources]').click()
     expect(p.locator('.directory a')).to_have_count(6)
     p.goto(url+'archives.html')
-    expect(p.locator('#count')).to_have_text("60")
+    expect(p.locator('#count')).to_have_text(str(len(CATALOG)))
     p.goto(url)
     p.locator('#prompts button').first.click()
     expect(p.locator('#thread .msg')).to_have_count(3)

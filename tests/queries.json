@@ -59,6 +59,22 @@
     ["Did Trump mention Mars at the White House?",null],
     ["White House fact sheet on straws and packaging","2025-paper-straws"]
   ],
+  "officialPapers": [
+    ["GovInfo 特朗普 纪念币 二选一","2026-coin-or-trump"],
+    ["GovInfo 假新闻","2026-artificial-news"],
+    ["GovInfo 人工智能 安全","2026-ai-safety"],
+    ["GovInfo 2026 Dario","2026-careful-dario"],
+    ["DCPD high IQ","2026-high-iq"],
+    ["2026年玫瑰园草坪","2026-wet-grass"],
+    ["在白宫 坐垫","2026-yellow-cushions"],
+    ["GovInfo 热线","2026-hotline"],
+    ["特朗普在白宫谈过高尔夫吗？","2026-tired-course"],
+    ["总统文献汇编 争议","2026-controversial"],
+    ["DCPD 姓氏","2026-first-name"],
+    ["彭斯谈过黄色坐垫吗",null],
+    ["白宫官网高尔夫",null],
+    ["GovInfo 白宫文件",null]
+  ],
   "miss": [
     ["谁发明了量子计算机？",null],
     ["marshmallows",null],

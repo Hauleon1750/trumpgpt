@@ -9,7 +9,10 @@ export const kinds = {
   speech:["Speech transcript","讲话实录"], prepared:["Prepared remarks","预备讲稿"],
   institutional:["White House document","白宫机构文件"]
 };
-export const platforms = ["WhiteHouse.gov","Trump White House Archives (NARA)"];
+export const govInfo = "GovInfo (GPO)";
+export const ofr = "Office of the Federal Register (NARA)";
+export const platforms = ["WhiteHouse.gov","Trump White House Archives (NARA)",govInfo];
+export const govRights = "https://www.govinfo.gov/about/policies#copyright";
 const text = value => typeof value === "string" && value.trim().length > 0;
 const han = value => text(value) && /\p{Script=Han}/u.test(value);
 const bilingual = value => value && text(value.en) && han(value.zh);
@@ -33,7 +36,16 @@ export function isVerified(r) {
       !bilingual(r.context) || !bilingual(r.document) ||
       !keywords(r.topics?.en,text) || !keywords(r.topics?.zh,han) ||
       r.verification?.status !== "verified" || !validDate(r.verification.checked) ||
-      r.verification.checked < r.date || r.publisher !== "The White House") return false;
+      r.verification.checked < r.date) return false;
+  if (r.platform === govInfo) {
+    // Only the official HTML edition of a matching presidential transcript. No social links,
+    // prepared material or interchangeable roles under this source rule.
+    const match = typeof r.source === "string" &&
+      r.source.match(/^https:\/\/www\.govinfo\.gov\/content\/pkg\/(DCPD-(20\d\d)\d{5})\/html\/\1\.htm$/);
+    return !!match && match[2] === r.date.slice(0,4) && r.kind === "speech" &&
+      r.speaker === "Donald J. Trump" && r.publisher === ofr;
+  }
+  if (r.publisher !== "The White House") return false;
   if ((r.kind === "institutional") !== (r.speaker === "The White House")) return false;
   try {
     const url = new URL(r.source);

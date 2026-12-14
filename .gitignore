@@ -4,3 +4,4 @@ __pycache__/
 trumpgpt-candidates-*.json
 trumpgpt-review-*.json
 trumpgpt-PRIVATE-backup-*.json
+trumpgpt-directory-*.json

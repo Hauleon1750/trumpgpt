@@ -2,11 +2,25 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
+## v1.5.0 · 官方言论收集与核验中心
+
+2026-12-14 · [打开收集中心](https://hauleon1750.github.io/trumpgpt/manager.html#collect) · [管理本机候选](https://hauleon1750.github.io/trumpgpt/manager.html) · [浏览档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [喜剧问答](https://hauleon1750.github.io/trumpgpt/)
+
+正式馆藏包含 **82 条节选、38 份政府原件**。新增 22 条来自 GovInfo 上的 11 份总统讲话及答记者问实录。原有 60 条、27 份来源记录和 36 条喜剧回复保留。
+
+1. 点「真实言论 → 管理 → 收集」。主动刷新美国《联邦公报》的总统文件目录，或从电脑按需准备 GovInfo、白宫和国家档案馆的目录文件。已有目录条目可以点一次存入本机待核实队列。
+2. 从 X 和 Truth Social 手动粘贴公开链接、原文或本机截图。可批量预览、查重和勾选。链接中的账号只作线索，程序不会抓取原帖或推断发言人。
+3. 勾选候选，点「导出与审核」。仅有链接即可选择查证任务。复制任务不会发送给任何服务。审核包与私有备份分开，导入的资料无法自行获得核准状态。正式引文必须经独立复核、逐项批准和发布审阅。
+
+**升级前请导出私有备份并妥善保管。** 备份未加密，含截图及核验备注。目录和查看标记与候选分开保存在本机，不随候选备份导出。避免清除网站数据。
+
+[手机操作与七张预览](review/collection.md) · [来源条件与选材记录](review/official-sources.md) · [人工审核与定位](review/README.md#本地候选审核) · [工程检查点和验收](review/V1.5-progress.md) · [版本记录](CHANGELOG.md)
+
 ## v1.4.0 · 档案管理中心
 
 2026-12-13 发布。[打开管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [浏览正式档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [返回喜剧问答](https://hauleon1750.github.io/trumpgpt/)
 
-在「真实言论」页点「管理」，可以先存链接或截图，随后补齐原文、中文译文和出处。按进度、栏目、类型或平台整理候选。勾选后可导出审核包或复制 Codex 核实任务，网站不会自动发送。公开问答仍只检索已审核的 60 条引言。
+在「真实言论」页点「管理」，可以先存链接或截图，随后补齐原文、中文译文和出处。按进度、栏目、类型或平台整理候选。勾选后可导出审核包或复制 Codex 核实任务，网站不会自动发送。V1.4 的公开问答只检索当时已审核的 60 条引言。
 
 **请定期导出私有备份。** 候选保存在当前浏览器的 IndexedDB 中，没有账号保护或云端同步。截图和核验备注只随明确确认的私有备份导出，该文件未加密。清除网站数据、卸载应用或系统回收空间可能导致资料丢失。初次联网完成缓存后可离线使用。
 
@@ -20,7 +34,7 @@
 
 [手机馆藏](review/previews/mobile.png) · [中文问答](review/previews/ask.png) · [桌面馆藏](review/previews/desktop.png) · [资料来源与审核工具](review/README.md)
 
-当前馆藏有 60 条经核对的节选，来自 27 份文献。浏览页按核验日期倒序展示，同日按编辑顺序排列。每次展示六条，支持按年份、主题、发言人或机构、平台和文献类型筛选。随机浏览限于当前结果。收藏只保存本机的记录 ID。清除网站数据会一并清除收藏。
+V1.3 与 V1.4 的馆藏有 60 条经核对的节选，来自 27 份文献。浏览页按核验日期倒序展示，同日按编辑顺序排列。每次展示六条，支持按年份、主题、发言人或机构、平台和文献类型筛选。随机浏览限于当前结果。收藏只保存本机的记录 ID。清除网站数据会一并清除收藏。
 
 - 「引言问答」检索本地档案，每次返回一条完整节选。可输入「彭斯谈太空」「2019 日本 玉米」或 “Trump 2020 canvas”。同主题追问可用「还有其他类似的话吗？」或 “Any more?”。无匹配、没有更多引文时会分别提示。切换语言保留当前引文。
 - 检索使用手工维护的中英词表与倒排索引。先限定署名和年份，再匹配原文、译文和主题，按字面匹配及关键词相关性排序。多个已知主题必须同时匹配。不能可靠识别的词可能导致漏检，尝试缩短提问或使用主题索引。检索无法判断一段话是否在全网存在，也不进行生成式推理。
@@ -32,27 +46,42 @@
 静态目录为 `docs/`，无构建步骤。使用 Python 3 启动本地静态服务器，在电脑打开 http://localhost:8000/ 。
 
 ```sh
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-自动化检查使用 Node.js 22.8+、Python 3、Python Playwright 和系统 Chromium。升级测试从 Git 临时提取 V1.2 和 V1.3 的静态文件，需要有 `896d7e6` 和 `c050449` 的本地历史。浏览器测试默认使用 Chromium，也可在安装 Playwright WebKit 后为每条 Python 测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
+直接打开 [V1.5 收集页](http://localhost:8000/manager.html#collect)。自动化检查使用 Node.js 22.8+、Python 3.10+、Python Playwright 和系统 Chromium。升级和演练从 Git 临时提取 V1.2、V1.3 和 V1.4 的静态文件，需要有 `896d7e6`、`c050449`、`c2409f9` 的本地历史和 `v1.4.0` 标签。浏览器测试默认使用 Chromium，安装 Playwright WebKit 后可为浏览器测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
+python3 -m unittest discover -s tests -p '*_test.py'
 python3 tests/archive_browser.py
 python3 tests/manager_browser.py
 python3 tests/manager_journey.py
+python3 tests/collection_browser.py
+python3 tests/collection_journey.py
 ```
 
-管理页测试自带独立的本机服务器和全新浏览器环境。首次使用测试可通过 `MANAGER_PREVIEWS` 指定输出目录，仅使用演示材料。若日后编辑正式库，另外运行 `python3 scripts/verify-sources.py` 联网核对已登记政府原件。该命令不连接社交平台。
+管理和收集测试自带独立的本机服务器和全新浏览器环境。分别通过 `MANAGER_PREVIEWS` 和 `COLLECTION_PREVIEWS` 为对应的旅程脚本指定预览目录。收集旅程在临时副本中模拟录入与独立审核，不修改仓库资料。若日后编辑馆藏，按[核验步骤](review/README.md#govinfo-实录逐条定位)先检查原件。`python3 scripts/verify-sources.py` 不加 `--anchor` 时会联网核对登记的政府文献。该命令不连接社交平台。
 
-[检索测试集](tests/queries.json)含 64 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 60 对原文与译文、追问、审核和导出。
+[检索测试集](tests/queries.json)含 78 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 82 对原文与译文、追问、审核和导出。
 
 ## 发布与手机验收
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。从 V1.3.0 升级时，先联网打开一次，等更新后关闭再重开，核对 60 条、收藏、语言偏好和「管理」入口。不要清除网站数据。再用 Safari 分享菜单添加到主屏幕，检查中文选词、软键盘遮挡、滚动、剪贴板、收藏、断网启动与外链返回。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。从 V1.4 升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。核对 82 条、收藏、语言偏好、候选、截图和「收集」入口。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[真机清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+
+### 回退到 V1.4.0
+
+[原始标签 v1.4.0](https://github.com/Hauleon1750/trumpgpt/tree/v1.4.0) 对应 `c2409f98c00d6e19972c18c42c8bda3adfe333ea`。旧编辑器无法完整保留新版的文献类型、作者、转发者等字段。线上回退时，恢复 V1.4 的公开页面、检索与 60 条馆藏，保留兼容新旧候选的 V1.5 管理组件和数据库。若故障在管理组件，先暂停编辑和导入，保留本机资料，勿用旧编辑器覆盖。
+
+先提示使用者导出私有备份。在工作区干净、基线为 `v1.5.0` 的临时修复分支执行以下操作。只修改发布目录，不用旧脚本重建馆藏。
+
+```sh
+git restore --source=v1.4.0 --staged --worktree -- docs/archive-data.mjs docs/archives.html docs/archives.mjs docs/citation.mjs docs/data/quotes.json docs/search.mjs
+```
+
+在 `docs/sw.js` 将缓存版本改成未用过的值，例如 `v1.4.0-compat-1`，并将此文件加入同一提交。检查差异，在同一测试地址演练更新、管理中心导出、截图、备注、收藏和离线启动后再走发布流程。恢复新版时还原该回退提交，另用新缓存版本，例如 `v1.5.0-restore-1`，再核对 82 条和备份一致性。每次只清理本项目旧静态缓存，**不要删除 IndexedDB、清除站点数据、卸载 PWA 或改写历史**。下节仅用于历史版本 V1.4 回退 V1.3。
 
 ### 回退到 V1.3.0
 

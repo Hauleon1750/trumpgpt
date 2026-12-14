@@ -1,9 +1,9 @@
 import {sections} from "./archive-data.mjs";
-import {cleanFields, duplicateIndex, localRow, pastedLink, platformFor, splitTopics, states, types} from "./manager-data.mjs";
+import {cleanFields, duplicateIndex, localRow, pastedLink, platformFor, postHint, roleKeys, splitTopics, states, types} from "./manager-data.mjs";
 import {checkedImage} from "./manager-files.mjs";
 import {$, all, conflictText, flash, label, message, options, say} from "./manager-ui.mjs";
 
-const fields = ["source","english","translation","speaker","publisher","platform","date","kind","section","state","note"];
+const fields = ["source","english","translation","speaker","publisher","platform","date","kind","section","state","note",...roleKeys];
 const pairs = ["document","context","topics"];
 const dialog = $("editor");
 
@@ -27,8 +27,9 @@ export function editor(app) {
     const platform = platformFor($("source").value.trim());
     const text = $("english").value.trim();
     const words = text ? text.split(/\s+/).length : 0;
-    $("recognition").textContent = (platform ? platform + " · " : "") +
-      say("Link format only. No post read or verified.","仅识别链接格式，未读取或核实原帖。");
+    const hint = postHint($("source").value.trim());
+    $("recognition").textContent = [platform,hint?.handle,hint?.id,
+      say("Link format only. No post read or verified.","仅识别链接格式，未读取或核实原帖。")].filter(Boolean).join(" · ");
     $("length").textContent = say(words + " / 35 words for review",words + " / 35 词（审核上限）") + " · " + text.length + " / 350";
     $("add-photo").textContent = image ? say("Replace image","更换截图") : say("Add screenshot","添加截图");
     $("edit-actions").hidden = !current.revision;
@@ -61,7 +62,7 @@ export function editor(app) {
     conflict = error = null;
     $("keep").checked = false;
     clearInvalid();
-    for (const key of fields) $(key).value = current[key];
+    for (const key of fields) $(key).value = current[key] ?? "";
     for (const key of pairs) for (const lang of ["en","zh"]) {
       const value = current[key][lang];
       $(key+"-"+lang).value = key === "topics" ? value.join(", ") : value;

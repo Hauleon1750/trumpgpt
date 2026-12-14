@@ -66,7 +66,7 @@ function transaction(db,changes) {
         const current = new Map(request.result.map(row => [row.id,unpack(row)]));
         const seen = duplicateIndex(request.result);
         // Keep conflict checks and writes together. No await in a live Safari transaction.
-        for (const {row,base,allowSimilar,restore,purge,attachment} of changes) {
+        for (const {row,base,allowSimilar,uniqueLink,restore,purge,attachment} of changes) {
           const clean = localRow(row);
           const existing = current.get(clean.id);
           if (existing?.revision !== base) invalid("conflict");
@@ -77,6 +77,8 @@ function transaction(db,changes) {
             continue;
           }
           if (!allowSimilar && seen.check(clean,!!existing)) invalid("similar");
+          // Batch collection may keep similar wording, but never a link saved in another tab.
+          if (uniqueLink && seen.hasSource(clean)) invalid("similar");
           // A purged ID may return via restore. Never let an old tab's version match it again.
           const saved = {...clean,revision:makeId()};
           if (!restore) saved.updated = Date.now();

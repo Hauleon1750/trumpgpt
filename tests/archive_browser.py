@@ -233,7 +233,8 @@ def upgrade(browser,url,server,served,release):
     # Boot a released site at the same Pages subpath, then switch the local server to this branch.
     base,old_cache = {
         '1.2': ('896d7e6060b528a3b736d3381decec96301f4efb','v1.2-archives-1'),
-        '1.3': ('c0504490435fafa663a29d0344c01a330189d65f','v1.3.0')
+        '1.3': ('c0504490435fafa663a29d0344c01a330189d65f','v1.3.0'),
+        '1.4': ('c2409f98c00d6e19972c18c42c8bda3adfe333ea','v1.4.0')
     }[release]
     old = served.parent/release
     files = subprocess.check_output(['git','ls-tree','-r','--name-only',base,'docs'],cwd=ROOT,text=True)
@@ -260,6 +261,19 @@ def upgrade(browser,url,server,served,release):
         expect(page.locator('#results article')).to_have_attribute('data-id','2018-carrots-recount')
         page.locator('.bookmark').click()
         assert '2018-carrots-recount' in page.evaluate("localStorage.getItem('trumpgpt.archives.saved')")
+    if release == '1.4':
+        # Use the actual old code and its private envelope, including every attachment byte.
+        snapshot = page.evaluate("""async () => {
+            const {openLibrary,save} = await import('./manager-db.mjs');
+            const {backup,checkedImage} = await import('./manager-files.mjs');
+            const {localRow} = await import('./manager-data.mjs');
+            const db = await openLibrary();
+            const image = await checkedImage(await (await fetch('./assets/icon-180.png')).blob());
+            const row = localRow({source:'https://example.org/legacy',note:'old note',state:'needs',image});
+            const saved=await save(db,[{row}]);
+            db.close();
+            return [saved[0].revision,await backup(saved)];
+        }""")
     previous_storage = page.evaluate('Object.entries(localStorage).sort()')
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('!!navigator.serviceWorker.controller')
@@ -283,7 +297,7 @@ def upgrade(browser,url,server,served,release):
     }""")
     page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
     keys = page.evaluate('caches.keys()')
-    assert any(k.endswith(':v1.4.0') for k in keys), keys
+    assert any(k.endswith(':v1.5.0') for k in keys), keys
     assert not any(old_cache in k for k in keys), keys
     assert 'unrelated-local-cache' in keys
     disconnect(server,context)
@@ -306,11 +320,25 @@ def upgrade(browser,url,server,served,release):
         expect(page.locator('#results .speaker').first).to_have_text(author)
     page.locator('.manage').click()
     expect(page.locator('#new')).to_be_enabled()
-    expect(page.locator('#published')).to_contain_text('60')
+    expect(page.locator('#published')).to_contain_text(str(len(CATALOG)))
     expect(page.locator('.masthead [data-lang="zh"]')).to_have_attribute('aria-pressed','true')
     assert page.evaluate('Object.entries(localStorage).sort()') == previous_storage
+    if release == '1.4':
+        expect(page.locator('.record')).to_have_count(1)
+        after=page.evaluate("""async previous => {
+          const {openLibrary,list} = await import('./manager-db.mjs');
+          const {backup,parseFile} = await import('./manager-files.mjs');
+          const db = await openLibrary();
+          const rows=await list(db);
+          db.close();
+          return [rows[0].revision,await backup(rows),await backup((await parseFile(previous)).rows)];
+        }""",snapshot[1])
+        assert after==[snapshot[0],snapshot[1],snapshot[1]], 'Candidate revision or backup bytes changed'
+        page.locator('[data-view=collect]').click()
+        expect(page.locator('#collect')).to_be_visible()
     context.close()
-    print('PASS installed',release,'→ 1.4, offline manager & search, Chinese preference, bookmark and cache isolation.')
+    print('PASS installed',release,'→ 1.5, offline manager & search, Chinese preference, bookmark and cache isolation.',
+          'V1.4 candidate, progress, revision, note, screenshot and backup match.' if release=='1.4' else '')
 
 
 if __name__ == '__main__':
@@ -323,7 +351,7 @@ if __name__ == '__main__':
         else:
             browser = playwright.chromium.launch(executable_path=shutil.which('chromium'))
         print('Engine',browser.browser_type.name,browser.version)
-        for check,args in [(exercise,()),(upgrade,(served,'1.2')),(upgrade,(served,'1.3'))]:
+        for check,args in [(exercise,()),(upgrade,(served,'1.2')),(upgrade,(served,'1.3')),(upgrade,(served,'1.4'))]:
             with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
                 threading.Thread(target=server.serve_forever,daemon=True).start()
                 try:
