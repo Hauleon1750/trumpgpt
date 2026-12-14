@@ -1,0 +1,44 @@
+{
+  "topics":[
+    ["Is the open source software on your phone any good?", "tech"],
+    ["Will a price quote for repainting the ballroom fit in one envelope?", "decor"],
+    ["Can I expense a sandwich on my lunch break?", "food"],
+    ["Our motorcade hasn't moved in forty minutes.", "transit"],
+    ["How many microphones does a journalist really need?", "tech"],
+    ["Passport, flowers or a handshake at a state visit?", "diplomacy"],
+    ["今晚几点熄灯上床？","daily"],
+    ["国库要是入不敷出呢？","budget"],
+    ["让生成式工具替你起草发言稿怎么样？","ai"],
+    ["通往火星的路也会早高峰吗？","transit"],
+    ["What would a dragon dream about?", "general"],
+    ["你那叠公文什么时候能批完？","work"]
+  ],
+  "threads":[
+    [["小长假你上哪儿玩？","holiday"],["说仔细点呗","holiday","why"],["可你当真这么想？","holiday","doubt"],["不聊假期了，华盛顿的路好走吗？","transit"]],
+    [["Is your team going to the playoffs?","sport"],["Would you care to elaborate?","sport","why"],["Pulling my leg?","sport","doubt"],["Moving on to the national debt.","budget"]]
+  ],
+  "evidence":[
+    ["What did the vice president say about a vacuum?","Mike Pence","vacuum"],
+    ["Vice President Pence on Apollo","Mike Pence","apollo"],
+    ["副总统谈阿波罗","Mike Pence","apollo"],
+    ["总统说的火星","Donald J. Trump","mars"],
+    ["Did the President mention golf?","Donald J. Trump","golf"],
+    ["Which White House fact sheet mentions paper straws?","The White House","straw"],
+    ["白宫机构文件提及的塑料吸管","The White House","plastic"],
+    ["火鸡不认输，要求重新计票的原话","Donald J. Trump","recount"],
+    ["Words from Trump about the red planet","Donald J. Trump","mars"],
+    ["Trump关于人工智能安全的原话","Donald J. Trump","safety"]
+  ],
+  "misses":[
+    "What did the vice president say about Mars?",
+    "Did the President mention Apollo?",
+    "总统谈纸吸管",
+    "总统说的真空",
+    "彭斯副总统提到过高尔夫吗？",
+    "What did the president say about paper straws?",
+    "白宫官网上彭斯谈火星的原话",
+    "Any Pentagon statements on rocket fuel?",
+    "What did the president say about Martian ice cream?",
+    "特朗普亲口说过彭斯的真空笑话吗？"
+  ]
+}
