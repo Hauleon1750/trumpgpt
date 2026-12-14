@@ -1,4 +1,5 @@
-"""Boot the actual v1.5.0 at /trumpgpt/, upgrade, roll back and return offline."""
+"""Upgrade both the release and the pre-recovery preview at a local Pages path."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -7,18 +8,20 @@ import time
 from archive_browser import ROOT, disconnect
 from collection_browser import directory, PACK, VIDEO
 from manager_browser import run, init, expect, opened, confirm, NOTE, PNG
+from conversation_browser import ready, send, opted, read
 
 BASE = '65cbe5f9ce1b13ce94761aba22a4088f9053d8c1'
-VERSION = 'v1.6-conversation-1'
+PREVIEW = '9b0b1b2c7d2a9a7d445c84f93a15448b37e840d9'
+VERSION = 'v1.6-conversation-2'
 
 
-def stage(dest, stamp, old=False):
-    if old:
-        names = subprocess.check_output(['git','ls-tree','-r','--name-only',BASE,'docs'],cwd=ROOT,text=True)
+def stage(dest, stamp, ref=None):
+    if ref:
+        names = subprocess.check_output(['git','ls-tree','-r','--name-only',ref,'docs'],cwd=ROOT,text=True)
         for name in names.splitlines():
             path = dest / Path(name).relative_to('docs')
             path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_bytes(subprocess.check_output(['git','show',BASE+':'+name],cwd=ROOT))
+            path.write_bytes(subprocess.check_output(['git','show',ref+':'+name],cwd=ROOT))
     else:
         shutil.copytree(ROOT/'docs',dest)
     # The test server serves Last-Modified to URL caches. Reflect the order of deployments.
@@ -67,7 +70,7 @@ def cycle(browser,url,server):
     assert link.is_symlink()
     stamp=int(time.time())-10
     for i in range(4):
-        stage(root/str(i),stamp+2*i,old=i%2==0)
+        stage(root/str(i),stamp+2*i,BASE if i%2==0 else None)
     link.unlink()
     link.symlink_to(root/'0',target_is_directory=True)
     ctx,p,errors=init(browser,url,'archives.html')
@@ -145,5 +148,40 @@ def cycle(browser,url,server):
     print('PASS old comedy during rollback, new chat restored offline and chat-only clear.')
 
 
+def preview(browser,url,server):
+    root=Path(server.RequestHandlerClass.keywords['directory'])
+    link=root/'trumpgpt'
+    assert link.is_symlink()
+    stamp=int(time.time())-6
+    stage(root/'pre-recovery',stamp,PREVIEW)
+    stage(root/'current',stamp+2)
+    link.unlink()
+    link.symlink_to(root/'pre-recovery',target_is_directory=True)
+    ctx,p,errors=init(browser,url,'')
+    ready(p)
+    p.locator('[data-strategy=mix]').click()
+    send(p,'Trump on Mars')
+    send(p,'为什么？')
+    send(p,'预算')
+    opted(p,True)
+    before=read(p)
+    assert 'qa/space/mars/reply' in before
+    p.evaluate('navigator.serviceWorker.ready')
+    p.evaluate("caches.open('other-test-cache')")
+    assert any(k.endswith(':v1.6-conversation-1') for k in p.evaluate('caches.keys()'))
+    activate(p,link,root/'current',VERSION)
+    disconnect(server,ctx)
+    assert p.reload().from_service_worker
+    ready(p)
+    expect(p.locator('article[data-id="2025-mars"]')).to_have_count(2)
+    assert read(p)==before
+    send(p,'可以展开说说吗？')
+    turn=json.loads(read(p))['book']['rooms']['qa'][0]['turns'][-1]
+    assert (turn['topic'],turn['intent'],turn['root'])==('budget','why',3)
+    assert not errors,errors
+    ctx.close()
+    print('PASS pre-recovery service worker replaced, saved references and callback retained, new rules available offline.')
+
+
 if __name__=='__main__':
-    run(cycle)
+    run(cycle,preview)
