@@ -304,6 +304,38 @@ def defensive(browser,url,server):
     print("PASS directory quota failure, simultaneous clipboard image and text, unsafe link and private backup rejection.")
 
 
+def full_batch(browser,url,server):
+    ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
+    p.set_viewport_size({'width':375,'height':812})
+    # The same numeric IDs on different platforms identify different posts.
+    links=[base.rsplit('/',1)[0]+'/'+str(100000+i) for i in range(15) for base in (X,TRUTH)]
+    loc=p.locator
+    def preview():
+        opened(p)
+        loc('#batch-tab').tap()
+        loc('#clippings').fill('\n'.join(links))
+        loc('#preview-clips').tap()
+        expect(loc('#clip-list label')).to_have_count(30)
+    preview()
+    expect(loc('#clip-list input:checked')).to_have_count(30)
+    expect(loc('#save-clips')).to_contain_text('30')
+    loc('#save-clips').tap()
+    expect(loc('#clip-status')).to_contain_text('Saved 30')
+    p.reload()
+    preview()
+    expect(loc('#clip-list input:disabled')).to_have_count(30)
+    expect(loc('#save-clips')).to_be_disabled()
+    rows=read_db(p)
+    assert len(rows)==30 and {r['source'] for r in rows}==set(links)
+    assert len({r['id'] for r in rows})==30
+    for r in rows:
+        assert r['state']=='pending' and not any(r[k] for k in ('publisher','speaker','date','english','translation'))
+        assert r['platform']==('X' if r['source'].startswith('https://x.com/') else 'Truth Social')
+    assert not errors,errors
+    ctx.close()
+    print("PASS 30 mixed-platform links saved, persisted and blocked on re-import, with no inferred attribution.")
+
+
 def geometry(browser,url,server):
     ctx,p,errors=init(browser,url,'manager.html#collect',FIXTURE)
     opened(p)
@@ -353,4 +385,4 @@ def geometry(browser,url,server):
 
 
 if __name__=='__main__':
-    run(discovers,clippings,offline_collection,race,defensive,geometry)
+    run(discovers,clippings,offline_collection,race,defensive,full_batch,geometry)

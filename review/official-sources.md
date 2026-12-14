@@ -33,20 +33,20 @@
 
 本次查证限于原话身份、日期、英文措辞、语境和中文译文。引文里的自述、夸张、预测及评价不代表本站认定事实。根据 OFR 的出版说明和 GPO 的政府作品使用提示，仅摘录履行公务期间的讲话，保留原始标点和逐字用语。没有使用第三方照片、来稿、竞选宣传或未经授权的社交帖子。两处直接引语属于发言人自己演示的说法，语境中注明。每段 7–31 个英文词。
 
-下表时间为 2026 年活动日期。编号可直达 GPO 原件。段号从日期下第一段开始，含记者问句、小标题和其他人的发言。原文内嵌的换行不另计，使用政府 HTML 文本版的非空段落。未收录的 [DCPD-202600663](https://www.govinfo.gov/content/pkg/DCPD-202600663/html/DCPD-202600663.htm) 注明核验音频不可用。
+下表列出 2026 年的活动日和 GovInfo 上架日。2026-12-14 复核时，11 份原件的文首日期均与官方 MODS 元数据的 `dateIssued` 和台账活动日一致。`dateIngested` 与 RSS 的 `pubDate`（UTC）一致，表示 GovInfo 收录时间，不用于标注发言日，也不推断首次公开时间。点击上架日查看元数据。编号可直达 GPO 原件。段号从日期下第一段开始，含记者问句、小标题和其他人的发言。原文内嵌的换行不另计，使用政府 HTML 文本版的非空段落。未收录的 [DCPD-202600663](https://www.govinfo.gov/content/pkg/DCPD-202600663/html/DCPD-202600663.htm) 注明核验音频不可用。
 
-| 活动日期 | DCPD 编号 | 段号 | 选材与核对 |
-| --- | --- | --- | --- |
-| 09-27 | [646](https://www.govinfo.gov/content/pkg/DCPD-202600646/html/DCPD-202600646.htm) | 3 | 芝加哥机场谈总统杯，记者打招呼后的总统发言 |
-| 09-29 | [651](https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm) | 1、9、47、49 | 梅隆礼堂介绍 America.gov，包括产品、设计团队、人工智能双关及现场媒体 |
-| 09-29 | [654](https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm) | 230、253 | 白宫西翼问答，分别为阿莫代伊发言前和扎克伯格发言后的总统回应 |
-| 10-07 | [683](https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm) | 60、107 | 椭圆形办公室谈薪水与送纪念币，舍去克鲁兹谈汉堡的原话 |
-| 10-08 | [689](https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm) | 13、20 | 美国和平研究所颁奖，对听众和获奖者开玩笑，不推测未听清的回答 |
-| 10-09 | [690](https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm) | 184 | 白宫东厅比较规划中的拱门和凯旋门，排除活动末尾他人模仿总统的段落 |
-| 10-15 | [711](https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm) | 1、30、159 | 玫瑰园午餐会的入场音乐、自我评价和虚拟的纪念币二选一 |
-| 10-19 | [725](https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm) | 18、19、71 | 玫瑰园活动的草地、坐垫和婴儿，逐段区分第一夫人与总统 |
-| 10-19 | [727](https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm) | 220 | 白宫南草坪记者询问球费，回答先评价了球场 |
-| 10-20 | [730](https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm) | 297、387 | 椭圆形办公室问答，区分同席人士的反应、记者的比喻和总统的回应 |
-| 10-21 | [733](https://www.govinfo.gov/content/pkg/DCPD-202600733/html/DCPD-202600733.htm) | 13 | 白宫东厅圆桌会议开场，介绍肖恩·凯恩克罗斯时的姓氏读音 |
+| 活动日 / 文献日期 | GovInfo 上架日 | DCPD 编号 | 段号 | 选材与核对 |
+| --- | --- | --- | --- | --- |
+| 09-27 | [10-28](https://www.govinfo.gov/metadata/pkg/DCPD-202600646/mods.xml) | [646](https://www.govinfo.gov/content/pkg/DCPD-202600646/html/DCPD-202600646.htm) | 3 | 芝加哥机场谈总统杯，记者打招呼后的总统发言 |
+| 09-29 | [10-29](https://www.govinfo.gov/metadata/pkg/DCPD-202600651/mods.xml) | [651](https://www.govinfo.gov/content/pkg/DCPD-202600651/html/DCPD-202600651.htm) | 1、9、47、49 | 梅隆礼堂介绍 America.gov，包括产品、设计团队、人工智能双关及现场媒体 |
+| 09-29 | [10-29](https://www.govinfo.gov/metadata/pkg/DCPD-202600654/mods.xml) | [654](https://www.govinfo.gov/content/pkg/DCPD-202600654/html/DCPD-202600654.htm) | 230、253 | 白宫西翼问答，分别为阿莫代伊发言前和扎克伯格发言后的总统回应 |
+| 10-07 | [11-09](https://www.govinfo.gov/metadata/pkg/DCPD-202600683/mods.xml) | [683](https://www.govinfo.gov/content/pkg/DCPD-202600683/html/DCPD-202600683.htm) | 60、107 | 椭圆形办公室谈薪水与送纪念币，舍去克鲁兹谈汉堡的原话 |
+| 10-08 | [11-10](https://www.govinfo.gov/metadata/pkg/DCPD-202600689/mods.xml) | [689](https://www.govinfo.gov/content/pkg/DCPD-202600689/html/DCPD-202600689.htm) | 13、20 | 美国和平研究所颁奖，对听众和获奖者开玩笑，不推测未听清的回答 |
+| 10-09 | [11-13](https://www.govinfo.gov/metadata/pkg/DCPD-202600690/mods.xml) | [690](https://www.govinfo.gov/content/pkg/DCPD-202600690/html/DCPD-202600690.htm) | 184 | 白宫东厅比较规划中的拱门和凯旋门，排除活动末尾他人模仿总统的段落 |
+| 10-15 | [11-25](https://www.govinfo.gov/metadata/pkg/DCPD-202600711/mods.xml) | [711](https://www.govinfo.gov/content/pkg/DCPD-202600711/html/DCPD-202600711.htm) | 1、30、159 | 玫瑰园午餐会的入场音乐、自我评价和虚拟的纪念币二选一 |
+| 10-19 | [12-03](https://www.govinfo.gov/metadata/pkg/DCPD-202600725/mods.xml) | [725](https://www.govinfo.gov/content/pkg/DCPD-202600725/html/DCPD-202600725.htm) | 18、19、71 | 玫瑰园活动的草地、坐垫和婴儿，逐段区分第一夫人与总统 |
+| 10-19 | [12-04](https://www.govinfo.gov/metadata/pkg/DCPD-202600727/mods.xml) | [727](https://www.govinfo.gov/content/pkg/DCPD-202600727/html/DCPD-202600727.htm) | 220 | 白宫南草坪记者询问球费，回答先评价了球场 |
+| 10-20 | [12-09](https://www.govinfo.gov/metadata/pkg/DCPD-202600730/mods.xml) | [730](https://www.govinfo.gov/content/pkg/DCPD-202600730/html/DCPD-202600730.htm) | 297、387 | 椭圆形办公室问答，区分同席人士的反应、记者的比喻和总统的回应 |
+| 10-21 | [12-10](https://www.govinfo.gov/metadata/pkg/DCPD-202600733/mods.xml) | [733](https://www.govinfo.gov/content/pkg/DCPD-202600733/html/DCPD-202600733.htm) | 13 | 白宫东厅圆桌会议开场，介绍肖恩·凯恩克罗斯时的姓氏读音 |
 
-[来源台账](sources.json)单列发言人、汇编出版机构、发布平台、活动日期、归属依据、权利说明、原件文本摘要，以及各 ID 对应的发言轮次起始段、节选段和中英内容摘要。只有上述逐条审阅的 ID 使用独立的 `approve` 步骤加入分支的拟发布版本。任何目录项都不能自行写入台账。
+[来源台账](sources.json)单列发言人、汇编出版机构、发布平台、活动日期、归属依据、权利说明、原件文本摘要，以及各 ID 对应的发言轮次起始段、节选段和中英内容摘要。只有上述逐条审阅的 ID 使用独立的 `approve` 步骤加入 V1.5 馆藏。任何目录项都不能自行写入台账。
