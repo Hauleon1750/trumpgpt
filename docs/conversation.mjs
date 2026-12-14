@@ -61,8 +61,7 @@ function plan(question,strategy,turns) {
   };
 }
 
-export function reference(turn,turns,records) {
-  if (!records) return {...turn,quote:"",view:"unavailable"};
+function eligible(turn,turns,records) {
   const root=turns.find(t=>t.id===turn.root);
   const subject=turn.intent!=="new" && turn.root===turn.id ? "" : root?.question || (turn.intent==="new" ? turn.question : "");
   const automatic=turn.strategy==="mix" && !!turn.joke;
@@ -70,6 +69,37 @@ export function reference(turn,turns,records) {
   let results=chatSearch(records,subject,{automatic});
   const clean=subjectText(subject);
   if (!results.length && clean!==subject) results=chatSearch(records,clean,{automatic});
+  return results;
+}
+
+// A stored ID is a reference, never authority to attach that quotation.
+// Validate each original question once per search policy without picking a new answer.
+export function invalidCitations(turns,records) {
+  const checked=new Map();
+  const invalid=[];
+  for (const turn of turns) {
+    if (!turn.quote) continue;
+    const request=plan(turn.question,turn.strategy,[]);
+    if (turn.intent!==request.intent || (request.quoteOnly && turn.joke)) {
+      invalid.push(turn);
+      continue;
+    }
+    // The user deleted the original turn. Retain the independently attributed
+    // excerpt on a neutral reaction, but never reuse it as a new subject.
+    if (!turn.root) {
+      if (turn.intent==="new" || !records.some(r=>r.id===turn.quote)) invalid.push(turn);
+      continue;
+    }
+    const key=turn.root+"/"+(turn.strategy==="mix" && !!turn.joke);
+    if (!checked.has(key)) checked.set(key,eligible(turn,turns,records));
+    if (!checked.get(key).some(r=>r.id===turn.quote)) invalid.push(turn);
+  }
+  return invalid;
+}
+
+export function reference(turn,turns,records) {
+  if (!records) return {...turn,quote:"",view:"unavailable"};
+  const results=eligible(turn,turns,records);
   if (!results.length) return {...turn,quote:"",view:"miss"};
   const earlier=turns.filter(t=>t.id<turn.id && t.quote);
   const prior=earlier.filter(t=>t.root===turn.root);

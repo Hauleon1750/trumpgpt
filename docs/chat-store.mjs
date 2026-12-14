@@ -1,5 +1,5 @@
-// One local, opt-in snapshot per installation. No drafts, pasted HTML,
-// responses, archive documents, management records or private attachments.
+// One local, opt-in snapshot per installation. User text is always plain text.
+// No drafts, responses, archive documents, management records or attachments.
 import {modes} from "./comedy.mjs";
 import {jokes,pools} from "./repertoire.mjs";
 import {suggestions} from "./chat-text.mjs";
@@ -117,7 +117,8 @@ export function openHistory(onClose=()=>{}) {
     let expired=false;
     const fail=()=>{expired=true; clearTimeout(timer); reject(new Error("storage"));};
     const timer=setTimeout(fail,4500);
-    const request=indexedDB.open(chatName,1);
+    let request;
+    try { request=indexedDB.open(chatName,1); } catch { return fail(); }
     request.onblocked=request.onerror=fail;
     request.onupgradeneeded=()=>request.result.createObjectStore(table);
     request.onsuccess=()=>{
@@ -144,7 +145,11 @@ function transact(db,write,expected,next) {
     read.onsuccess=()=>{
       value=read.result;
       if (!write) return;
-      if (value!==expected) {
+      // IndexedDB clones objects on read. An explicit recovery can remove a
+      // non-string damaged value, never a newer snapshot or an absent value.
+      const malformed=v=>v!==undefined && typeof v!=="string";
+      const clearingDamage=next===undefined && malformed(value) && malformed(expected);
+      if (value!==expected && !clearingDamage) {
         reason=new Error("conflict");
         tx.abort();
         return;

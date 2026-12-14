@@ -99,6 +99,7 @@ export function view(lang,byId) {
     const parts=citationParts(doc,lang);
     const card=node("article","related-quote");
     card.dataset.id=doc.id;
+    if (t.intent==="source") card.append(pair("p","scope-note",relatedNotice));
     card.append(node("strong","citation-type",parts.heading),node("p","byline",parts.byline));
     if (lang!=="zh") {
       const en=out(card,node("blockquote","",doc.english));
@@ -116,7 +117,7 @@ export function view(lang,byId) {
     link.href=doc.source;
     link.append(icon("arrow"));
     card.append(link,action("copyQuote","copy","copy-quote",()=>events.copyQuote(doc),true));
-    if (t.joke || t.intent==="source") card.append(pair("p","scope-note",relatedNotice));
+    if (t.joke) card.append(pair("p","scope-note",relatedNotice));
     return card;
   }
   function turn(scene,t,events) {

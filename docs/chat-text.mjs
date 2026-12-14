@@ -6,10 +6,10 @@ import {jokes} from "./repertoire.mjs";
 export const separated="Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately.";
 const archiveNotice=["Unofficial AI Satire · Presidential Archives. Only attributed excerpts are quotations.",
   "非官方 AI 讽刺作品 · 总统言论档案馆。仅署名节选为真实引言。"];
-export const relatedNotice=["Same topic. This excerpt does not verify the fictional reply.",
-  "仅供对照。这段原话不能证明虚构回答属实。"];
-export const guidance=["Search the 82 verified excerpts by topic or speaker. No invented answers.",
-  "按主题或发言人查找 82 条已核实引言。没有依据就不作答。"];
+export const relatedNotice=["For context only. Fictional replies are never quotations.",
+  "仅供对照。喜剧回答是虚构的，不能当作原话。"];
+export const guidance=["Search 82 verified excerpts by topic. Add a speaker to narrow the results.",
+  "按主题查找 82 条已核实引言，可加上发言人缩小范围。"];
 export const fallback=["I missed the subject. Here’s one from the general file.",
   "我没听出主题，先从杂谈栏里挑一则。"];
 export const reasons={
@@ -77,7 +77,12 @@ export function conversationText({scene,strategy,turns,language,byId,single=fals
     lines.push((turns.length ? turns[0].joke : hasJokes) ? speaker+"\n"+text : text);
   }
   for (const t of turns) {
-    if (!single) lines.push(localized("Question")+"\n"+questionText(scene,t,language));
+    if (!single) {
+      // Keep pasted headings and additional lines inside the question in plain text.
+      const body=questionText(scene,t,language).replace(/[\u202a-\u202e\u2066-\u2069]/gu,"")
+        .replace(/\r\n?|[\n\u0085\u2028\u2029]/gu,"\n│ ");
+      lines.push(localized("Question")+"\n│ "+body);
+    }
     if (t.joke) lines.push(speaker+"\n"+pick(comicPair(t)));
     if (t.view==="shown") {
       const row=byId.get(t.quote);

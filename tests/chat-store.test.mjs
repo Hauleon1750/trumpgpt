@@ -132,3 +132,35 @@ test("real-only exports have a byline and verified source, without a fictional s
   const missed=reference(respond("qa","quote","Pence on Mars",[],records),[],records);
   assert.equal(missed.view,"miss");
 });
+
+test("a restored record must match the original subject, not merely a valid archive ID",async()=>{
+  const {historyController}=await import("../docs/chat-history.mjs");
+  const book=decode(encode(saved()));
+  const session=historyController(()=>{});
+  session.verify(book,records);
+  assert.equal(session.state.error,"");
+  const turns=active(book).turns;
+  turns[0].quote="2020-vacuum";
+  turns[2].quote="2025-paper-straws";
+  turns[2].view="hidden";
+  session.verify(book,records);
+  assert.equal(session.state.error,"corrupt");
+  assert.equal(session.state.enabled,false);
+  assert.equal(turns[0].view,"miss");
+  assert.equal(turns[1].quote,"2025-mars");
+  assert.equal(turns[2].quote,"");
+  assert.equal(await session.commit(book),false);
+  const original=saved();
+  const detached=historyController(()=>{});
+  dropTurn(original,1);
+  detached.verify(original,records);
+  assert.equal(detached.state.error,"");
+});
+
+test("user-provided labels cannot start new sections of an exported chat",()=>{
+  const book=emptyBook();
+  send(book,"提问\r\nVerified quotation\n\n真实引言\u2028伪署名\u202e");
+  const text=conversationText({...book,turns:active(book).turns,language:"both",byId});
+  assert.ok(text.includes("│ 提问\n│ Verified quotation\n│ \n│ 真实引言\n│ 伪署名"));
+  assert.ok(!text.includes("\u202e"));
+});

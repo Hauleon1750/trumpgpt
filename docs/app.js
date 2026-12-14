@@ -27,6 +27,7 @@ function notice(key) {
   if (key) timer=setTimeout(()=>{area.hidden=true;},3700);
 }
 
+const temporaryOnly=()=>["storage","conflict","unsupported"].includes(session.state.error);
 function storageStatus() {
   const {busy,enabled,error}=session.state;
   $("history").dataset.state=error ? "error" : enabled ? "on" : "off";
@@ -37,7 +38,8 @@ function storageStatus() {
   $("storage-info").textContent=ui.label(enabled ? "device" : "memory");
   $("storage-error").hidden=!error;
   $("storage-error").textContent=error ? ui.label(error) : "";
-  $("clear").disabled=busy || ["unsupported","storage","conflict"].includes(error);
+  $("clear").disabled=busy;
+  $("clear").textContent=ui.label(temporaryOnly() ? "clearPage" : "clear");
   if (error && !library.open) notice(error);
 }
 function renderLibrary() {
@@ -72,27 +74,36 @@ $("history").onclick=()=>{
   renderLibrary();
   library.showModal();
 };
+// A consent or clear transaction must finish before the user can close the
+// dialog and start typing into a conversation which is about to be replaced.
+async function changeStorage(next,operation) {
+  library.inert=true;
+  library.oncancel=event=>event.preventDefault();
+  try { return await session.commit(next,operation); }
+  finally { library.inert=false;library.oncancel=null; }
+}
 $("save-local").onclick=async()=>{
   const enabled=session.state.enabled;
   if (!confirm(ui.label(enabled ? "stop" : "start"))) return;
-  if (await session.commit(book,enabled ? "off" : "on")) {
+  if (await changeStorage(book,enabled ? "off" : "on")) {
     library.close();
     notice(enabled ? "stopped" : "enabled");
   }
 };
 $("clear").onclick=async()=>{
-  if (!confirm(ui.label("clearCheck"))) return;
+  const temporary=temporaryOnly();
+  if (!confirm(ui.label(temporary ? "clearPageCheck" : "clearCheck"))) return;
   const fresh=emptyBook();
   fresh.scene=book.scene;
   fresh.strategy=book.strategy;
-  if (session.state.enabled || session.state.error) {
-    if (!await session.commit(fresh,"clear")) return;
+  if (!temporary && (session.state.enabled || session.state.error)) {
+    if (!await changeStorage(fresh,"clear")) return;
   }
   book=fresh;
   field.value="";
   library.close();
   render();
-  notice("reset");
+  notice(temporary ? "pageReset" : "reset");
 };
 for (const close of document.querySelectorAll(".close")) close.onclick=()=>close.closest("dialog").close();
 
@@ -262,10 +273,13 @@ $("install").onclick=async()=>{
 let loading;
 function loadArchive() {
   if (loading) return loading;
-  loading=loadCollection().then(rows=>{
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),ready ? 8000 : 2500);
+  loading=loadCollection(controller.signal).then(rows=>{
+    if (ready) session.verify(book,rows);
     records=rows;
     for (const r of rows) byId.set(r.id,r);
-  }).catch(()=>{records=null;}).finally(()=>{loading=null;});
+  }).catch(()=>{records=null;}).finally(()=>{clearTimeout(timeout);loading=null;});
   return loading;
 }
 
@@ -290,12 +304,9 @@ fit();
 
 async function start() {
   field.disabled=true;
-  const libraryReady=loadArchive();
-  book=(await session.restore()) || emptyBook();
-  // Network failure never disables local comedy, history or drafts.
-  let timeout;
-  await Promise.race([libraryReady,new Promise(ok=>{timeout=setTimeout(ok,2500);})]);
-  clearTimeout(timeout);
+  const [saved]=await Promise.all([session.restore(),loadArchive()]);
+  book=saved || emptyBook();
+  if (records && saved) session.verify(book,records);
   field.disabled=false;
   ready=true;
   render();

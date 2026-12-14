@@ -1,4 +1,5 @@
 import {decode,openHistory,readHistory,writeHistory,eraseHistory} from "./chat-store.mjs";
+import {invalidCitations} from "./conversation.mjs";
 
 // One writer per page, with atomic comparison across tabs in chat-store.
 // Normal writes may be coalesced. Consent, erase and recovery are explicit.
@@ -22,6 +23,14 @@ export function historyController(onChange) {
       state.error=["corrupt","unsupported"].includes(e.message) ? e.message : "storage";
       return null;
     }
+  }
+  function verify(book,records) {
+    const invalid=Object.values(book.rooms).flat().flatMap(room=>invalidCitations(room.turns,records));
+    if (!invalid.length) return;
+    // Retain readable messages, hide mismatches and leave the disk copy untouched.
+    for (const turn of invalid) { turn.quote=""; turn.view="miss"; }
+    state.enabled=false;
+    failure("corrupt");
   }
   async function commit(book,operation="save") {
     const ordinary=operation==="save";
@@ -56,5 +65,5 @@ export function historyController(onChange) {
       onChange();
     }
   }
-  return {restore,state,commit};
+  return {restore,state,commit,verify};
 }
