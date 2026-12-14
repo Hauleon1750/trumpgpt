@@ -22,6 +22,7 @@ function sourceFollow(text) {
 // unknown subjects. Never search the joke text or substitute a topical keyword.
 export function subjectText(text) {
   return text.normalize("NFKC")
+    .replace(/\bwhite house (?:documents?|files?)\b/gi,"White House institutional")
     .replace(/^(?:你对|您对|好吧|那好|那么|请问|请说说|说说|谈谈|请聊聊|聊聊|那就|换个话题|well\b|ok(?:ay)?\b|how about\b|so\b)[,，。! ]*/iu,"")
     .replace(/\b(?:were|was|actually|really|original (?:quote|words|text)|exact (?:quote|words)|verbatim|verified quotes?|citations?|sources?|fact check)\b/gi," ")
     .replace(/(?:原话|原文|原句|出处|查证|核实|引语|引用|来源|真的?说过|本人|真实引言|真实言论|真实讲话|一[条句]引言|来一[条句]|帮我|给出|帮忙|一[条句]|摘录|怎么样|怎么看待|怎么看|能说说)/gu," ")

@@ -1,255 +1,305 @@
-import {citationParts,copyText} from "./citation.mjs";
-import {loadCollection,search} from "./archive-data.mjs";
-import {modes, createResponder, transcript} from "./comedy.mjs";
-import {variants, displayText, preferredLanguage} from "./locale.mjs";
+import {copyText} from "./citation.mjs";
+import {loadCollection} from "./archive-data.mjs";
+import {modes} from "./comedy.mjs";
+import {displayText,preferredLanguage} from "./locale.mjs";
+import {respond,reference,reroll} from "./conversation.mjs";
+import {active,beginRoom,chooseRoom,dropRoom,dropTurn,emptyBook,limitReason,limits} from "./chat-store.mjs";
+import {historyController} from "./chat-history.mjs";
+import {conversationText,questionText,quoteText} from "./chat-text.mjs";
+import {$,node,view} from "./chat-view.mjs";
 
-const $ = id => document.getElementById(id);
-const answer = createResponder();
-const histories = Object.fromEntries(Object.entries(modes).map(([key, mode]) => [key, [{user:false, text:mode.greeting}]]));
-const drafts = {};
-const preferenceKey = "trumpgpt.displayLanguage";
-let language = "both";
-try { language = preferredLanguage(localStorage.getItem(preferenceKey)); } catch {}
-let current = "qa";
-let statusText = "";
-let installPrompt;
-const labels = Array.from(document.querySelectorAll("[data-i18n]"), node => [node, node.textContent]);
+const preference="trumpgpt.displayLanguage";
+const thread=$("thread"), field=$("question"), library=$("library");
+const byId=new Map(), drafts=new WeakMap();
+let language="both", book=emptyBook(), records=null;
+try { language=preferredLanguage(localStorage.getItem(preference)); } catch {}
+let ui=view(language,byId), composing=false, installPrompt, timer, ready=false;
+const session=historyController(storageStatus);
+const room=()=>active(book);
+const turns=()=>room().turns;
+const changed=()=>session.commit(book);
 
-function icon(name) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  const use = document.createElementNS(svg.namespaceURI, "use");
-  use.setAttribute("href", "#" + name);
-  svg.setAttribute("aria-hidden", "true");
-  svg.append(use);
-  return svg;
+function notice(key) {
+  clearTimeout(timer);
+  const area=$("notice");
+  area.textContent=key ? ui.label(key) : "";
+  area.hidden=!key;
+  if (key) timer=setTimeout(()=>{area.hidden=true;},3700);
 }
 
-function element(tag, className, text) {
-  const node = document.createElement(tag);
-  node.className = className;
-  if (text !== undefined) node.textContent = text;
-  return node;
+function storageStatus() {
+  const {busy,enabled,error}=session.state;
+  $("history").dataset.state=error ? "error" : enabled ? "on" : "off";
+  const toggle=$("save-local");
+  toggle.disabled=busy || !!error && !(error==="failed" && enabled);
+  toggle.setAttribute("aria-checked",String(enabled));
+  toggle.textContent=ui.label(busy ? "saving" : error ? "paused" : enabled ? "on" : "off");
+  $("storage-info").textContent=ui.label(enabled ? "device" : "memory");
+  $("storage-error").hidden=!error;
+  $("storage-error").textContent=error ? ui.label(error) : "";
+  $("clear").disabled=busy || ["unsupported","storage","conflict"].includes(error);
+  if (error && !library.open) notice(error);
 }
-
-function renderText(node, text, authored = true) {
-  const parts = variants(text, language, authored).map(({lang, text}) => {
-    const part = element("span", "variant", text);
-    part.lang = lang;
-    return part;
-  });
-  node.replaceChildren(...parts);
-}
-
-function setStatus(text) {
-  statusText = text;
-  renderText($("notice"), text);
-}
-
-// Opt in per fictional turn. Keep each result separate and tied to the original question.
-let catalogue;
-function relatedPanel(message) {
-  const panel = element("aside","related-panel");
-  const button = element("button","related-toggle");
-  button.type = "button";
-  function refresh() {
-    const row = message.related;
-    panel.replaceChildren(button);
-    button.setAttribute("aria-expanded",String(!!row));
-    renderText(button,row ? "Hide real quote" : "Find a related quote");
-    if (!row) {
-      if (message.reason) {
-        const hint = element("p","related-hint");
-        hint.setAttribute("role","status");
-        renderText(hint,message.reason);
-        panel.append(hint);
-      }
-      return;
-    }
-    const note = element("section","related-quote");
-    const parts = citationParts(row,language);
-    const source = element("a","",parts.source + " ↗");
-    source.href = row.source;
-    source.target = "_blank";
-    source.rel = "noopener noreferrer";
-    note.append(element("strong","",parts.heading),element("blockquote","",parts.excerpt),
-      element("strong","",parts.byline),element("p","",parts.context),source);
-    panel.append(note);
-  }
-  button.onclick = async () => {
-    if (message.related) {
-      delete message.related;
-      refresh();
-      return;
-    }
-    button.disabled = true;
-    try {
-      catalogue ??= loadCollection();
-      const [row] = search(await catalogue,message.question);
-      if (row) {
-        message.related = row;
-        delete message.reason;
-      } else message.reason = "No verified match in the archive.";
-    } catch {
-      catalogue = null;
-      message.reason = "Archive unavailable.";
-    } finally {
-      button.disabled = false;
-    }
-    if (panel.isConnected) {
-      refresh();
-      panel.scrollIntoView({block:"nearest"});
-    } else renderThread();
-  };
-  refresh();
-  return panel;
-}
-
-function showMessage(message) {
-  const {user, text, preset} = message;
-  const row = element("div", user ? "msg user" : "msg");
-  const avatar = element("span", "avatar");
-  avatar.setAttribute("aria-hidden", "true");
-  avatar.append(user ? (language === "zh" ? "问" : "Q") : icon("mic"));
-  const content = element("div", "content");
-  const who = element("span", "who", "TRUMPGPT");
-  if (user) renderText(who, "YOU");
-  const body = element("p", "answer");
-  renderText(body, text, !user || preset === true);
-  content.append(who, body);
-  if (message.question) content.append(relatedPanel(message));
-  row.append(avatar, content);
-  $("thread").append(row);
-}
-
-function renderThread() {
-  $("thread").replaceChildren();
-  histories[current].forEach(showMessage);
-}
-
-function renderPrompts() {
-  $("prompts").replaceChildren();
-  for (const prompt of modes[current].prompts) {
-    const button = element("button", "");
-    renderText(button, prompt);
-    button.onclick = () => submit(prompt, true);
-    $("prompts").append(button);
+function renderLibrary() {
+  storageStatus();
+  $("history-mode").textContent=displayText(modes[book.scene].name,language);
+  const list=$("rooms");
+  list.replaceChildren();
+  for (const item of book.rooms[book.scene]) {
+    const line=node("div","room");
+    const open=node("button","open-room");
+    if (item===room()) open.setAttribute("aria-current","true");
+    const title=item.turns.length ? questionText(book.scene,item.turns[0],language) : ui.label("untitled");
+    open.append(node("span","",title),node("small","",String(item.turns.length)));
+    open.onclick=()=>{
+      if (item!==room()) switchRoom(()=>chooseRoom(book,item.id));
+      library.close();
+    };
+    line.append(open,ui.action("deleteChat","bin","delete-chat",()=>{
+      if (!confirm(ui.label("deleteCheck"))) return;
+      const current=item===room();
+      drafts.delete(item);
+      dropRoom(book,item.id);
+      if (current) { field.value=drafts.get(room()) || ""; render(); }
+      renderLibrary();
+      changed();
+    }));
+    list.append(line);
   }
 }
+$("history").onclick=()=>{
+  if (!ready) return;
+  renderLibrary();
+  library.showModal();
+};
+$("save-local").onclick=async()=>{
+  const enabled=session.state.enabled;
+  if (!confirm(ui.label(enabled ? "stop" : "start"))) return;
+  if (await session.commit(book,enabled ? "off" : "on")) {
+    library.close();
+    notice(enabled ? "stopped" : "enabled");
+  }
+};
+$("clear").onclick=async()=>{
+  if (!confirm(ui.label("clearCheck"))) return;
+  const fresh=emptyBook();
+  fresh.scene=book.scene;
+  fresh.strategy=book.strategy;
+  if (session.state.enabled || session.state.error) {
+    if (!await session.commit(fresh,"clear")) return;
+  }
+  book=fresh;
+  field.value="";
+  library.close();
+  render();
+  notice("reset");
+};
+for (const close of document.querySelectorAll(".close")) close.onclick=()=>close.closest("dialog").close();
 
-function selectMode(key) {
-  drafts[current] = $("question").value;
-  current = key;
-  $("question").value = drafts[key] || "";
-  for (const button of $("modes").querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.mode === key));
-  renderPrompts();
-  renderThread();
-  $("thread").scrollTop = $("thread").scrollHeight;
-  setStatus("");
+function switchRoom(select) {
+  drafts.set(room(),field.value);
+  select();
+  field.value=drafts.get(room()) || "";
+  render();
+  changed();
 }
-
-function submit(question, preset = false) {
-  const text = question.trim();
-  if (!text) {
-    setStatus("Enter a question first.");
-    $("question").focus();
+function newChat() {
+  if (!ready) return;
+  if (!turns().length && !field.value) {library.close();field.focus();return;}
+  if (book.rooms[book.scene].length>=limits.rooms) {
+    if (library.open) {
+      $("storage-error").textContent=ui.label("tooMany");
+      $("storage-error").hidden=false;
+    } else notice("tooMany");
     return;
   }
-  setStatus("");
-  for (const message of [{user:true, text, preset}, {user:false, text:answer(current, text), question:text}]) {
-    histories[current].push(message);
-    showMessage(message);
+  library.close();
+  switchRoom(()=>beginRoom(book));
+}
+$("new-chat").onclick=$("new-room").onclick=newChat;
+
+const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<5;
+function position() {
+  const top=thread.getBoundingClientRect().top;
+  const row=Array.from(thread.children).find(el=>el.getBoundingClientRect().bottom>top);
+  return {end:atEnd(),id:row?.dataset.turn,offset:row ? row.getBoundingClientRect().top-top : 0};
+}
+const elementFor=id=>thread.querySelector('[data-turn="'+id+'"]');
+function scrollState() {
+  $("latest").hidden=!turns().length || thread.scrollHeight-thread.scrollTop-thread.clientHeight<thread.clientHeight*.75;
+}
+function restoreScroll(pos) {
+  const anchor=pos?.id ? elementFor(pos.id) : thread.firstElementChild;
+  if (!pos) thread.scrollTop=turns().length ? thread.scrollHeight : 0;
+  else if (pos.end) thread.scrollTop=thread.scrollHeight;
+  else if (anchor) thread.scrollTop+=anchor.getBoundingClientRect().top-thread.getBoundingClientRect().top-pos.offset;
+  scrollState();
+}
+thread.onscroll=scrollState;
+$("latest").onclick=()=>restoreScroll();
+function follow(row) {
+  // A tall bilingual answer opens at the start instead of skipping straight to the source.
+  const box=thread.getBoundingClientRect();
+  const focus=row.querySelector(".user")?.offsetHeight>box.height/2 ? row.querySelector(".response") : row;
+  const rect=focus.getBoundingClientRect();
+  if (rect.height>box.height-12 || rect.top<box.top) thread.scrollTop+=rect.top-box.top;
+  else if (rect.bottom>box.bottom) thread.scrollTop+=rect.bottom-box.bottom+5;
+  scrollState();
+}
+function resizeField() {
+  field.style.height="auto";
+  field.style.height=Math.min(field.scrollHeight,Math.max(44,Math.min(108,innerHeight/6)))+"px";
+}
+function render(pos) {
+  notice("");
+  ui=view(language,byId);
+  ui.chrome(book);
+  storageStatus();
+  document.body.classList.toggle("started",!!turns().length);
+  thread.replaceChildren(ui.opening(book.scene,book.strategy,turns(),send),
+    ...turns().map(t=>ui.turn(book.scene,t,events)));
+  resizeField();
+  restoreScroll(pos);
+}
+
+async function copy(text) {
+  if (await copyText(text,ui.label("manual"))) notice("copied");
+}
+function transcript(single) {
+  return conversationText({scene:book.scene,strategy:book.strategy,turns:single ? [single] : turns(),language,byId,single:!!single});
+}
+$("copyBtn").onclick=()=>copy(transcript());
+
+function replace(turn,next,focus) {
+  const index=turns().indexOf(turn);
+  if (index<0) return;
+  turns()[index]=next;
+  const block=ui.turn(book.scene,next,events);
+  elementFor(turn.id).replaceWith(block);
+  const btn=block.querySelector(focus);
+  if (btn) btn.focus({preventScroll:true});
+  follow(block.querySelector(".related-quote") && focus===".related-toggle" ? block.querySelector(".related-quote") : block);
+  changed();
+}
+
+const events={
+  copy:t=>copy(transcript(t)),
+  copyQuote:doc=>copy(quoteText(doc,language)),
+  remove:t=>{
+    if (!confirm(ui.label("removeCheck"))) return;
+    const pos=position();
+    dropTurn(book,t.id);
+    render(turns().length ? pos : null);
+    changed();
+  },
+  reroll:t=>replace(t,reroll(t,turns()),".reroll"),
+  async toggle(t) {
+    if (t.view==="shown" && byId.has(t.quote)) return replace(t,{...t,view:"hidden"},".related-toggle");
+    if (t.view==="hidden" && byId.has(t.quote)) return replace(t,{...t,view:"shown"},".related-toggle");
+    if (!records) await loadArchive();
+    if (turns().includes(t)) replace(t,reference(t,turns(),records),".related-toggle");
   }
-  $("thread").scrollTop = $("thread").scrollHeight;
-}
-
-for (const [key, mode] of Object.entries(modes)) {
-  const button = element("button", "mode");
-  button.dataset.mode = key;
-  button.setAttribute("aria-pressed", String(key === current));
-  const badge = element("span", "mode-icon");
-  badge.append(icon(mode.icon));
-  const names = element("span", "mode-text");
-  for (const [style, text] of [["name", mode.name], ["desc", mode.description]]) {
-    const label = element("span", style);
-    labels.push([label, text]);
-    names.append(label);
-  }
-  button.append(badge, names);
-  button.onclick = () => selectMode(key);
-  $("modes").append(button);
-}
-
-const archiveMode = element("a", "mode archive-mode");
-archiveMode.href = "./archives.html#ask";
-const archiveBadge = element("span", "mode-icon", "¶");
-archiveBadge.setAttribute("aria-hidden", "true");
-const archiveName = element("span", "name");
-labels.push([archiveName, "Verified quotations"]);
-archiveMode.append(archiveBadge, archiveName);
-$("modes").append(archiveMode);
-
-function renderLanguage() {
-  const thread = $("thread");
-  const atEnd = thread.scrollHeight - thread.scrollTop - thread.clientHeight <= 2;
-  // Keep the same turn in view when the translated paragraphs change height.
-  const anchor = Array.from(thread.children).findIndex(row =>
-    row.getBoundingClientRect().bottom > thread.getBoundingClientRect().top);
-  document.documentElement.lang = language === "zh" ? "zh-Hans" : "en";
-  document.documentElement.dataset.language = language;
-  for (const button of $("languages").querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
-  }
-  for (const [node, text] of labels) renderText(node, text);
-  $("question").placeholder = displayText("Ask the fictional president…", language, "\n");
-  $("question").rows = language === "both" ? 2 : 1;
-  thread.setAttribute("aria-label", displayText("Fictional conversation", language));
-  renderPrompts();
-  renderThread();
-  if (atEnd) thread.scrollTop = thread.scrollHeight;
-  else if (anchor >= 0) thread.scrollTop += thread.children[anchor].getBoundingClientRect().top - thread.getBoundingClientRect().top;
-  setStatus(statusText);
-}
-for (const button of $("languages").querySelectorAll("button")) {
-  button.onclick = () => {
-    if (language === button.dataset.lang) return;
-    language = button.dataset.lang;
-    try { localStorage.setItem(preferenceKey, language); } catch {}
-    renderLanguage();
-  };
-}
-renderLanguage();
-
-$("composer").onsubmit = event => {
-  event.preventDefault();
-  submit($("question").value);
-  $("question").value = "";
 };
-$("question").onkeydown = event => {
-  if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+
+function send(input,preset=false) {
+  if (!ready || composing) return;
+  const text=input.trim();
+  if (!text) {notice("empty");field.focus();return;}
+  if (text.length>limits.question) {notice("tooLong");return;}
+  const full=limitReason(book);
+  if (full) return notice(full);
+  notice("");
+  const t=respond(book.scene,book.strategy,text,turns(),records,{preset});
+  turns().push(t);
+  if (!preset) {field.value="";drafts.delete(room());resizeField();}
+  document.body.classList.add("started");
+  if (turns().length===1) thread.firstElementChild.replaceWith(ui.opening(book.scene,book.strategy,turns(),send));
+  const row=ui.turn(book.scene,t,events);
+  thread.append(row);
+  thread.scrollTop=thread.scrollHeight;
+  follow(row);
+  changed();
+}
+
+$("composer").onsubmit=event=>{ event.preventDefault();send(field.value); };
+field.oncompositionstart=()=>{composing=true;};
+field.oncompositionend=()=>{composing=false;};
+field.oninput=resizeField;
+field.onkeydown=event=>{
+  if (event.key==="Enter" && !event.shiftKey && !event.isComposing && !composing && event.keyCode!==229) {
     event.preventDefault();
-    $("composer").requestSubmit();
+    if (!event.repeat) send(field.value);
   }
 };
-
-$("copyBtn").onclick = async () => {
-  const text = transcript(current, histories[current], language);
-  if (!await copyText(text,displayText("Copy this conversation.",language))) return;
-  $("copyBtn").focus();
-  setStatus("Conversation copied. Ready to paste into X.");
+$("modes").onclick=event=>{
+  const scene=event.target.closest("[data-mode]")?.dataset.mode;
+  if (ready && scene && scene!==book.scene) switchRoom(()=>{book.scene=scene;});
 };
-
-window.addEventListener("beforeinstallprompt", event => {
-  event.preventDefault();
-  installPrompt = event;
-});
-$("install").onclick = async () => {
+$("strategies").onclick=event=>{
+  const strategy=event.target.closest("[data-strategy]")?.dataset.strategy;
+  if (!ready || !strategy || strategy===book.strategy) return;
+  const pos=position();
+  book.strategy=strategy;
+  render(turns().length ? pos : null);
+  changed();
+};
+$("languages").onclick=event=>{
+  const lang=event.target.closest("[data-lang]")?.dataset.lang;
+  if (!ready || !lang || language===lang) return;
+  const pos=position();
+  language=lang;
+  try { localStorage.setItem(preference,language); } catch {}
+  render(turns().length ? pos : null);
+};
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;});
+$("install").onclick=async()=>{
   if (!installPrompt) return $("help").showModal();
   await installPrompt.prompt();
   await installPrompt.userChoice;
-  installPrompt = null;
+  installPrompt=null;
 };
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {
-    setStatus("Offline setup unavailable. You can still chat here.");
-  });
+
+let loading;
+function loadArchive() {
+  if (loading) return loading;
+  loading=loadCollection().then(rows=>{
+    records=rows;
+    for (const r of rows) byId.set(r.id,r);
+  }).catch(()=>{records=null;}).finally(()=>{loading=null;});
+  return loading;
 }
+
+// Follow the visible viewport when iOS raises the software keyboard.
+const viewport=window.visualViewport;
+function fit() {
+  if (viewport && viewport.scale!==1) return;
+  const end=ready && atEnd();
+  document.documentElement.style.setProperty("--height",(viewport?.height || innerHeight)+"px");
+  document.documentElement.style.setProperty("--top",(viewport?.offsetTop || 0)+"px");
+  document.body.classList.toggle("short",(viewport?.height || innerHeight)<490);
+  if (ready) {
+    resizeField();
+    if (end) restoreScroll();
+    else scrollState();
+  }
+}
+window.addEventListener("resize",fit);
+viewport?.addEventListener("resize",fit);
+viewport?.addEventListener("scroll",fit);
+fit();
+
+async function start() {
+  field.disabled=true;
+  const libraryReady=loadArchive();
+  book=(await session.restore()) || emptyBook();
+  // Network failure never disables local comedy, history or drafts.
+  let timeout;
+  await Promise.race([libraryReady,new Promise(ok=>{timeout=setTimeout(ok,2500);})]);
+  clearTimeout(timeout);
+  field.disabled=false;
+  ready=true;
+  render();
+  if (!records && !session.state.error) notice("archiveError");
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(()=>notice("setup"));
+}
+start();

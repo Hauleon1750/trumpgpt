@@ -32,6 +32,7 @@ test("bounded chats: active selection, new room, independent scenes, turn and th
   assert.equal(active(book).turns.length,0);
   send(book,"How is the weather?");
   book.scene="crisis";
+  book.strategy="comedy";
   send(book,modes.crisis.prompts[0],true);
   assert.equal(countTurns(book),5);
   book.scene="qa";

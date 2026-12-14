@@ -2,6 +2,7 @@
 // responses, archive documents, management records or private attachments.
 import {modes} from "./comedy.mjs";
 import {jokes,pools} from "./repertoire.mjs";
+import {suggestions} from "./chat-text.mjs";
 import {strategies} from "./conversation.mjs";
 
 export const limits=Object.freeze({rooms:8,perRoom:60,total:240,question:1000,chars:1600000});
@@ -62,8 +63,8 @@ function validateRoom(scene,room) {
     check(validId(id) && id>last);
     last=id;
     check(typeof question==="string" && question.trim()===question && question.length && question.length<=limits.question);
-    check(typeof preset==="boolean" && (!preset || modes[scene].prompts.includes(question)));
     check(strategies.includes(strategy) && views.includes(view));
+    check(typeof preset==="boolean" && (!preset || suggestions(scene,strategy).some(([en])=>en===question)));
     check(typeof topic==="string" && pools.has(scene+"/"+topic) && ["new","why","doubt","more","source"].includes(intent));
     check(root===id || (intent!=="new" && (root===0 || (roots.has(root) && roots.get(root)===topic))));
     if (root===id) roots.set(root,topic);

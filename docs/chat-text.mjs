@@ -39,6 +39,18 @@ const replies={
   }
 };
 
+const samples={
+  quote:[["Trump on Mars","特朗普谈火星"],["Pence on Apollo","彭斯谈阿波罗"],["White House documents on straws","白宫文件谈吸管"]],
+  mix:[["Turkey pardons","赦免火鸡"],["AI safety","人工智能安全"],["Trump on golf","特朗普谈高尔夫"]]
+};
+export function suggestions(scene,strategy) {
+  return samples[strategy] || modes[scene].prompts.map(en=>[en,displayText(en,"zh")]);
+}
+export function questionText(scene,turn,language) {
+  const pair=turn.preset && suggestions(scene,turn.strategy).find(([en])=>en===turn.question);
+  return pair ? wording(language,...pair,"\n") : turn.question;
+}
+
 export function comicPair(turn) {
   const row=jokes.get(turn.joke);
   if (!row) return null;
@@ -65,7 +77,7 @@ export function conversationText({scene,strategy,turns,language,byId,single=fals
     lines.push((turns.length ? turns[0].joke : hasJokes) ? speaker+"\n"+text : text);
   }
   for (const t of turns) {
-    if (!single) lines.push(localized("Question")+"\n"+displayText(t.question,language,"\n",t.preset));
+    if (!single) lines.push(localized("Question")+"\n"+questionText(scene,t,language));
     if (t.joke) lines.push(speaker+"\n"+pick(comicPair(t)));
     if (t.view==="shown") {
       const row=byId.get(t.quote);
