@@ -82,3 +82,25 @@ test("follow-ups exhaust sources, abandon the old subject and expire without unb
   assert.equal(ask("why?").view,"miss");
   assert.equal(classify("你是".repeat(500)).topic,"general");
 });
+
+test("40 additional regression prompts retain the pre-implementation expectations",()=>{
+  const results=score("chat-holdout.json");
+  assert.equal(results.length,40);
+  assert.deepEqual(results.filter(r=>!r.pass),[]);
+});
+
+test("separate a comic challenge from an explicit source check",()=>{
+  const cue=respond("press","comedy","假新闻",[],records);
+  for (const q of ["难道不是吗？","Do you really think so?","你确定吗？","That makes no sense."]) {
+    const next=respond("press","comedy",q,[cue],records);
+    assert.ok(next.joke && next.intent==="doubt" && next.root===cue.id,q);
+  }
+  for (const q of ["你说的是真的吗？","Could you give me a real quote?","谁说的？","他到底怎么说的？","who said it?"]) {
+    const next=respond("press","comedy",q,[cue],records);
+    assert.ok(!next.joke && next.quote==="2026-artificial-news" && next.intent==="source",q);
+  }
+  for (const q of ["特朗普谈火星上的海豚","请给我彭斯谈假新闻的原话","Did Pence mention the paper straw?"]) {
+    const next=respond("press","mix",q,[cue],records);
+    assert.ok(!next.quote && next.view==="miss",q);
+  }
+});
