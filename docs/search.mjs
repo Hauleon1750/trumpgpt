@@ -160,3 +160,27 @@ export function conversation(records) {
     return {question,hit,more:matches.length > seen.size,exhausted:follow && !hit && !!matches.length};
   };
 }
+
+// Chat has no visible filters. A plain name, year or location cannot establish
+// relevance on its own. The archive browser keeps its original filter-only search.
+export function chatSearch(records,input,{automatic=false}={}) {
+  if (!records || !input || /https?:\/\/|www\.|[<>]/i.test(input)) return [];
+  const query=normalize(input);
+  if (!query) return [];
+  const matches=search(records,input);
+  if (!matches.length) return [];
+  const exact=matches.filter(r=>normalize(r.english)===query || normalize(r.translation)===query);
+  if (exact.length) return exact;
+  const {rest}=parse(query);
+  const {hits}=extract(rest,index(records));
+  const subject=rest.replace(commonEnglish,"").replace(commonChinese,"").trim();
+  if (!hits.length && (!subject || (automatic && subject.length<4))) return [];
+  if (!automatic) return matches;
+  // Do not treat broad context (e.g. a luncheon venue) as the subject of the quote.
+  const incidental=/^(?:lunch|work|press|media|reporters?|questions|news|工作|午餐|记者|提问|媒体|新闻)$/;
+  const words=subject.split(/\s+/).filter(Boolean);
+  if (hits.length===1 && words.length===1 && incidental.test(subject)) {
+    return matches.filter(r=>verbatim(r,subject));
+  }
+  return matches;
+}

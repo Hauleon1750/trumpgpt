@@ -1,0 +1,91 @@
+import {classify,draw,normalize,reactionTo} from "./dialogue.mjs";
+import {chatSearch} from "./search.mjs";
+import {jokes} from "./repertoire.mjs";
+
+export const strategies=["comedy","quote","mix"];
+export const memory=6;
+
+const request=/\b(?:quotes?|quotations?|citations?|verbatim|sources?|fact check|exact words|original (?:words|text)|actually (?:say|said)|really (?:say|said)|on the record)\b|(?:原话|原文|原句|原声|原聲|出处|查证|核实|真实(?:引言|言论|讲话|回答)|真的?说过|引言|引语|引用|来源|实录|说过什么|他(?:到底|当时|究竟)?怎么说的|谁说的|真实引用|确切措辞)/;
+const relative=/^(?:(?:那|请|给我|看看|查查|查|他的|这句|这句话|刚才的|能给)(?:我|他|的|看看|一句|一条|下|一下)? ?)?(?:原话|原文|原句|出处|来源|引言|真实(?:引言|言论)|谁说的|他真的?说过|他(?:到底|当时|究竟)?怎么说的|这是真的|真有这句话)(?:是啥|是什么|在哪里|在哪|怎么说|怎么讲|是怎么说的|哪来的)?[啊呢吗呀]?$/;
+const englishRelative=/^(?:(?:show|give|tell|find|quote|cite)(?: me)? )?(?:(?:the|a|an|his|your|its|that|this) )?(?:(?:actual|real|original|exact|verified|related) )?(?:sources?|quotes?|words|citation|original|quotation|verbatim|what he said|that|it)(?: for (?:that|this)| please)?$/;
+function wantsSource(text) {
+  return request.test(text) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
+}
+function sourceFollow(text) {
+  return relative.test(text) || englishRelative.test(text) ||
+    /^(?:那他|他|这话他|这句话他|他当时)?(?:真的?说过|原话是|说过)(?:这个|这话|这句话|什么)?(?:吗|呢)?$/.test(text) ||
+    /^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this)|what did he (?:actually |really )?say|is that a real quote|cite that|what(?:s| is| was| were) (?:the|your|his) (?:original |actual |exact )?(?:source|words|quote))$/.test(text);
+}
+
+// Strip request scaffolding only. Keep names, places, years, negation and
+// unknown subjects. Never search the joke text or substitute a topical keyword.
+export function subjectText(text) {
+  return text.normalize("NFKC")
+    .replace(/^(?:好吧|那好|那么|请问|请说说|说说|谈谈|请聊聊|聊聊|那就|换个话题|well\b|ok(?:ay)?\b|so\b)[,，。! ]*/iu,"")
+    .replace(/\b(?:actually|really|original (?:quote|words|text)|exact (?:quote|words)|verbatim|verified quotes?|citations?|sources?|fact check)\b/gi," ")
+    .replace(/(?:原话|原文|原句|出处|查证|核实|引语|引用|来源|真的?说过|本人|真实引言|真实言论|真实讲话|一[条句]引言|来一[条句]|帮我|给出|帮忙|一[条句]|摘录|怎么样|怎么看待|怎么看|能说说)/gu," ")
+    .replace(/谈到过|讲过|说起过/gu,"谈过").replace(/\s+/g," ").trim();
+}
+
+function plan(question,strategy,turns) {
+  const previous=turns.at(-1);
+  const text=normalize(question);
+  const explicit=wantsSource(text);
+  const base=classify(question,previous?.topic);
+  let intent=base.intent;
+  if (explicit) {
+    const more=reactionTo(text.replace(/\b(?:real |verified )?quotes?\b/g,"").replace(/(?:真实)?(?:引言|原话|原文)/gu,"").trim());
+    if (more==="more" || intent==="more") intent="more";
+    else if (sourceFollow(text)) intent="source";
+    else intent="new";
+  }
+  const anchor=intent!=="new" && previous && turns.slice(-memory).find(t=>t.id===previous.root);
+  const inherit=anchor && !previous.joke && previous.strategy===strategy;
+  const quoteOnly=strategy==="quote" || explicit || !!inherit;
+  return {
+    question, strategy, intent, topic:anchor ? anchor.topic : intent==="new" ? base.topic : "general",
+    root:anchor?.id || 0, quoteOnly
+  };
+}
+
+export function reference(turn,turns,records) {
+  if (!records) return {...turn,quote:"",view:"unavailable"};
+  const root=turns.find(t=>t.id===turn.root);
+  const subject=turn.intent!=="new" && turn.root===turn.id ? "" : root?.question || (turn.intent==="new" ? turn.question : "");
+  const automatic=turn.strategy==="mix" && !!turn.joke;
+  // Check an exact pasted excerpt before removing request wording.
+  let results=chatSearch(records,subject,{automatic});
+  const clean=subjectText(subject);
+  if (!results.length && clean!==subject) results=chatSearch(records,clean,{automatic});
+  if (!results.length) return {...turn,quote:"",view:"miss"};
+  const earlier=turns.filter(t=>t.id<turn.id && t.quote);
+  const prior=earlier.filter(t=>t.root===turn.root);
+  if (["why","doubt","source"].includes(turn.intent) && prior.length) {
+    const last=results.find(r=>r.id===prior.at(-1).quote);
+    if (last) return {...turn,quote:last.id,view:"shown"};
+  }
+  const used=turn.intent==="more" ? prior : earlier.slice(-memory);
+  const fresh=results.find(r=>!used.some(t=>t.quote===r.id));
+  if (!fresh && turn.intent==="more") return {...turn,quote:"",view:"end"};
+  return {...turn,quote:(fresh || results[0]).id,view:"shown"};
+}
+
+export function respond(scene,strategy,question,turns,records,{preset=false,random=Math.random}={}) {
+  const {quoteOnly,...turn}=plan(question,strategy,turns);
+  turn.id=(turns.at(-1)?.id || 0)+1;
+  turn.root=turn.root || turn.id;
+  turn.preset=preset;
+  const focus=turns.find(t=>t.id===turn.root)?.question || question;
+  turn.joke=quoteOnly ? "" : draw(scene,turn.topic,focus,turns.map(t=>t.joke).reverse(),random).id;
+  turn.quote="";
+  turn.view="idle";
+  return quoteOnly || strategy==="mix" ? reference(turn,turns,records) : turn;
+}
+
+export function reroll(turn,turns,random=Math.random) {
+  const line=jokes.get(turn.joke);
+  if (!line) return turn;
+  const earlier=turns.filter(t=>t.id!==turn.id).map(t=>t.joke).reverse();
+  const question=turns.find(t=>t.id===turn.root)?.question || turn.question;
+  return {...turn,joke:draw(line.scene,line.topic,question,[turn.joke,...earlier],random).id};
+}
