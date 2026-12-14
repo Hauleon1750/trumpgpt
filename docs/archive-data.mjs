@@ -73,8 +73,8 @@ export function collection(data) {
   });
 }
 
-export async function loadCollection() {
-  const response = await fetch("./data/quotes.json");
+export async function loadCollection(signal) {
+  const response = await fetch("./data/quotes.json",{signal});
   if (!response.ok) throw Error("Catalogue unavailable");
   return collection(await response.json());
 }

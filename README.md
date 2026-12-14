@@ -2,6 +2,18 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
+## V1.6.0 · 总统对话与讽刺喜剧互动
+
+2026-12-14 发布。[开始聊天](https://hauleon1750.github.io/trumpgpt/) · [档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [来源收集](https://hauleon1750.github.io/trumpgpt/manager.html#collect)
+
+聊天使用本地规则和双语素材，无需账号、模型、密钥或付费服务。首次联网完成缓存后可离线使用。
+
+1. 选择总统问答、记者会或白宫危机，再选「纯喜剧」「真实引言」或「混合互动」。三个场景各有独立对话。共 216 组双语喜剧素材，含 18 组专用接话。
+2. 试试「特朗普谈火星 → 你确定吗？→ 他真的说过吗？」。第三轮会查证原话。红色虚构回答和绿色署名引言分开显示。只检索 V1.5 已审核的 82 条，引言卡给出原始文献。
+3. 点右上角时钟查看记录，加号新建对话。默认仅在当前页面保留。主动开启「本机保存」才会把已发送的聊天存入本浏览器。记录未加密，关闭保存会请求确认并删除本机聊天副本。档案候选和收藏单独保存。
+
+[手机操作、预览及验收结果](review/conversation.md) · [开发检查点](review/V1.6-progress.md) · [版本记录](CHANGELOG.md)
+
 ## v1.5.0 · 官方言论收集与核验中心
 
 2026-12-14 · [打开收集中心](https://hauleon1750.github.io/trumpgpt/manager.html#collect) · [管理本机候选](https://hauleon1750.github.io/trumpgpt/manager.html) · [浏览档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [喜剧问答](https://hauleon1750.github.io/trumpgpt/)
@@ -49,7 +61,7 @@ V1.3 与 V1.4 的馆藏有 60 条经核对的节选，来自 27 份文献。浏�
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-直接打开 [V1.5 收集页](http://localhost:8000/manager.html#collect)。自动化检查使用 Node.js 22.8+、Python 3.10+、Python Playwright 和系统 Chromium。升级和演练从 Git 临时提取 V1.2、V1.3 和 V1.4 的静态文件，需要有 `896d7e6`、`c050449`、`c2409f9` 的本地历史和 `v1.4.0` 标签。浏览器测试默认使用 Chromium，安装 Playwright WebKit 后可为浏览器测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
+打开[本地聊天页](http://localhost:8000/)或[收集页](http://localhost:8000/manager.html#collect)。自动化检查使用 Node.js 22.8+、Python 3.10+、Python Playwright 和系统 Chromium。升级和演练从 Git 临时提取历史静态文件，需要有 `896d7e6`、`c050449`、`c2409f9`、`65cbe5f`、`9b0b1b2` 的本地历史和 `v1.4.0` 标签。浏览器测试默认使用 Chromium，安装 Playwright WebKit 后可为浏览器测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
@@ -59,6 +71,12 @@ python3 tests/manager_browser.py
 python3 tests/manager_journey.py
 python3 tests/collection_browser.py
 python3 tests/collection_journey.py
+node tests/chat-score.mjs
+python3 tests/chat_storage.py
+python3 tests/chat_safety.py
+python3 tests/conversation_browser.py
+python3 tests/chat_upgrade.py
+python3 tests/chat_journey.py
 ```
 
 管理和收集测试自带独立的本机服务器和全新浏览器环境。分别通过 `MANAGER_PREVIEWS` 和 `COLLECTION_PREVIEWS` 为对应的旅程脚本指定预览目录。收集旅程在临时副本中模拟录入与独立审核，不修改仓库资料。若日后编辑馆藏，按[核验步骤](review/README.md#govinfo-实录逐条定位)先检查原件。`python3 scripts/verify-sources.py` 不加 `--anchor` 时会联网核对登记的政府文献。该命令不连接社交平台。
@@ -69,7 +87,15 @@ python3 tests/collection_journey.py
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。从 V1.4 升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。核对 82 条、收藏、语言偏好、候选、截图和「收集」入口。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[真机清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。核对 82 条、收藏、语言偏好、候选、截图和「收集」入口。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[聊天真机清单](review/conversation.md#iphone-13-mini-真机验收)及[收集页清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+
+### 回退到 V1.5.0
+
+保留 [v1.5.0](https://github.com/Hauleon1750/trumpgpt/tree/v1.5.0) 对应的 `65cbe5f9ce1b13ce94761aba22a4088f9053d8c1`。**请勿清除站点数据、删除 IndexedDB 或卸载应用。** V1.5 不显示 V1.6 的本机聊天，数据保留在原有浏览器中。临时对话和未发送的内容不会跨刷新保留。
+
+1. 提醒用户保存临时内容并导出候选私有备份。确认版本标签，在从 V1.6.0 建立的干净修复分支上执行 `git restore --source=v1.5.0 --staged --worktree -- docs/`。
+2. 给 `docs/sw.js` 另设未用过的静态缓存号，例如 `v1.5.0-rollback-1`，将该文件加入同一提交。检查差异，在相同路径演练离线启动、三场景、候选和收藏，经审核发布回退提交。保留原标签和分支历史。
+3. 恢复时还原该回退提交，另用新缓存号。在原网址、同一浏览器或同一主屏幕安装中核对已保存的聊天、原始引言编号、候选截图、备注、收藏、偏好与收集状态。
 
 ### 回退到 V1.4.0
 

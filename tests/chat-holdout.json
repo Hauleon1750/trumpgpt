@@ -1,0 +1,44 @@
+{
+  "topics": [
+    ["Stuck bumper to bumper on my way in. Any ideas?", "transit"],
+    ["你们今天的午间工作餐有啥？","food"],
+    ["Birdie or bogey on the last hole?", "sport"],
+    ["椭圆办公室里铺什么颜色好？", "decor"],
+    ["Would a machine be better at writing my toast?", "ai"],
+    ["咱们这趟飞船能上月球吗", "space"],
+    ["What if the federal offices close for lack of funds?", "shutdown"],
+    ["又要表决了，那帮议员能达成一致吗？", "congress"],
+    ["My laptop won’t connect to the network.", "tech"],
+    ["你平时几点钟从床上爬起来？", "daily"],
+    ["Who gets the first question at the podium?", "press"],
+    ["节假日也会查邮件吗？", "work"],
+    ["Any advice for a red carpet premiere?", "culture"],
+    ["口译员没听懂来宾的笑话咋办", "diplomacy"],
+    ["Is it going to pour tomorrow?", "weather"],
+    ["你怎么对付不断上涨的开销？", "budget"],
+    ["I work with a time machine in my spare time.", "general"],
+    ["What kind of clouds do you keep your files in?", "tech"],
+    ["孩子问为什么天是蓝的", "general"],
+    ["Will you spend Thanksgiving at home?", "holiday"]
+  ],
+  "threads": [
+    [["Can we land on Mars?", "space","new"],["Are you quite sure about that?","space","doubt"],["Walk me through it.","space","why"],["Forget Mars, let’s go golfing.","sport","new"]],
+    [["政府关门了怎么办", "shutdown","new"],["认真的吗", "shutdown","doubt"],["我没听明白","shutdown","why"],["先不说停摆，谈谈记者会","press","new"]]
+  ],
+  "evidence": [
+    ["Did Mike Pence ever mention a vacuum?", "Mike Pence", "vacuum"],
+    ["白宫的情况说明里提过吸管吗？","The White House","straw"],
+    ["What were Trump's exact words on AI safety?", "Donald J. Trump","safety"],
+    ["请问，川普有没有谈到过高尔夫？","Donald J. Trump","golf"],
+    ["彭斯回忆阿波罗火箭的那段原话","Mike Pence","apollo"],
+    ["Please show the original quote about turkey pardons.","Donald J. Trump","turkey"]
+  ],
+  "misses": [
+    "What was Pence's exact quote about AI safety?",
+    "特朗普谈人工智能改变了火鸡命运吗？",
+    "白宫文件介绍 SpaceX 火箭",
+    "特朗普亲自说过白宫吸管声明吗？",
+    "What did the White House say about pardoning aliens?",
+    "特朗普在白宫谈火星了吗？"
+  ]
+}

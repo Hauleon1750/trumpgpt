@@ -297,7 +297,7 @@ def upgrade(browser,url,server,served,release):
     }""")
     page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
     keys = page.evaluate('caches.keys()')
-    assert any(k.endswith(':v1.5.0') for k in keys), keys
+    assert any(k.endswith(':v1.6.0') for k in keys), keys
     assert not any(old_cache in k for k in keys), keys
     assert 'unrelated-local-cache' in keys
     disconnect(server,context)
@@ -337,7 +337,7 @@ def upgrade(browser,url,server,served,release):
         page.locator('[data-view=collect]').click()
         expect(page.locator('#collect')).to_be_visible()
     context.close()
-    print('PASS installed',release,'→ 1.5, offline manager & search, Chinese preference, bookmark and cache isolation.',
+    print('PASS installed',release,'→ 1.6, offline manager & search, Chinese preference, bookmark and cache isolation.',
           'V1.4 candidate, progress, revision, note, screenshot and backup match.' if release=='1.4' else '')
 
 
