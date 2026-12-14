@@ -9,11 +9,15 @@ const request=/\b(?:quotes?|quotations?|citations?|verbatim|sources?|fact check|
 const relative=/^(?:(?:那|请|给我|看看|查查|查|他的|这句|这句话|刚才的|能给)(?:我|他|的|看看|一句|一条|下|一下)? ?)?(?:原话|原文|原句|出处|来源|引言|真实(?:引言|言论)|谁说的|他真的?说过|他(?:到底|当时|究竟)?怎么说的|这是真的|真有这句话)(?:是啥|是什么|在哪里|在哪|怎么说|怎么讲|是怎么说的|哪来的)?[啊呢吗呀]?$/;
 const englishRelative=/^(?:(?:show|give|tell|find|quote|cite)(?: me)? )?(?:(?:the|a|an|his|your|its|that|this) )?(?:(?:actual|real|original|exact|verified|related) )?(?:sources?|quotes?|words|citation|original|quotation|verbatim|what he said|that|it)(?: for (?:that|this)| please)?$/;
 const requestOnly=/^(?:(?:please|could you|can you|would you) )?(?:give|show|tell|find)(?: me)? (?:a |the |his |your )?(?:actual |original |verified |real |related )?(?:source|quote|citation|words|evidence)(?: for (?:that|this)| please)?$|^(?:你说的是真的|这话是真的|他真(?:的)?这么说过|他是这么说的|这句是真的吗|他真说过这话|能不能给个出处|有出处|求出处|有证据|这是原话|有原文|有原话)[吗呢呀]?$/;
+const proof=/^(?:any (?:proof|evidence)|can you (?:back (?:that|this) up|prove (?:that|it))|(?:where(?:s| is)|what(?:s| is| was)) (?:your |the |that )?(?:source|evidence|citation|proof)(?: (?:for|of) (?:this|that|it))?|did he (?:really |actually )?say it|(?:讲真 |所以 |那 )?(?:有|有没有|能给)(?:原文|原话|出处|证据|来源)[吗么呢]?)$/;
+const attribution=/\b(?:who (?:said|mentioned|wrote|spoke|talked)|(?:fact sheets?|documents?) (?:mention|mentions|say|says)|words (?:from|of)|(?:trump|pence|president|vice president) (?:said|actually said)|mentioned by|quote by)\b|(?:文件|机构文件|声明|情况说明|实录).{0,8}(?:提到|提及|谈|说|写|讲)|(?:总统|特朗普|川普|彭斯|白宫).{0,16}(?:说的|怎么说|提到|提及|谈到|谈过|讲过|讲话|说了|讲了|曾说|说过)/;
 function wantsSource(text) {
-  return requestOnly.test(text) || request.test(text) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
+  // Phrases like “open source” and “price quote” aren't requests for evidence.
+  const check=text.replace(/\b(?:open source|source code|(?:price|insurance|cost) quotes?|quotation marks?|source of (?:energy|income|power|funding))\b/g," ");
+  return proof.test(text) || attribution.test(text) || requestOnly.test(text) || request.test(check) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
 }
 function sourceFollow(text) {
-  return requestOnly.test(text) || relative.test(text) || englishRelative.test(text) ||
+  return proof.test(text) || requestOnly.test(text) || relative.test(text) || englishRelative.test(text) ||
     /^(?:那他|他|这话他|这句话他|他当时)?(?:真的?说过|原话是|说过)(?:这个|这话|这句话|什么)?(?:吗|呢)?$/.test(text) ||
     /^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that|what(?:s| is| was| were) (?:the|your|his) (?:original |actual |exact )?(?:source|words|quote))$/.test(text);
 }
@@ -22,6 +26,10 @@ function sourceFollow(text) {
 // unknown subjects. Never search the joke text or substitute a topical keyword.
 export function subjectText(text) {
   return text.normalize("NFKC")
+    .replace(/\bred planet\b/gi,"Mars")
+    .replace(/\bmentions\b/gi,"mention")
+    .replace(/\b(?:words from|words of|anything about)\b/gi," ")
+    .replace(/不认输/g,"不肯认输")
     .replace(/\bwhite house (?:documents?|files?)\b/gi,"White House institutional")
     .replace(/^(?:你对|您对|好吧|那好|那么|请问|请说说|说说|谈谈|请聊聊|聊聊|那就|换个话题|well\b|ok(?:ay)?\b|how about\b|so\b)[,，。! ]*/iu,"")
     .replace(/\b(?:were|was|actually|really|original (?:quote|words|text)|exact (?:quote|words)|verbatim|verified quotes?|citations?|sources?|fact check)\b/gi," ")

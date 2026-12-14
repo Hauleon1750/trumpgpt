@@ -32,7 +32,7 @@ export function score(file) {
 }
 
 if (process.argv[1]?.endsWith("chat-score.mjs")) {
-  for (const path of process.argv.length>2 ? process.argv.slice(2) : ["chat-cases.json","chat-holdout.json"]) {
+  for (const path of process.argv.length>2 ? process.argv.slice(2) : ["chat-cases.json","chat-holdout.json","chat-field.json"]) {
     const rows=score(path);
     const summary={};
     for (const key of ["topics","threads","evidence","misses"]) {

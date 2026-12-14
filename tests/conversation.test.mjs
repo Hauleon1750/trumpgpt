@@ -104,3 +104,37 @@ test("separate a comic challenge from an explicit source check",()=>{
     assert.ok(!next.quote && next.view==="miss",q);
   }
 });
+
+test("40 additional field probes: roles, unfamiliar phrasing, pivots and no evidence",()=>{
+  const rows=score("chat-field.json");
+  assert.equal(rows.length,40);
+  assert.deepEqual(rows.filter(r=>!r.pass),[]);
+});
+
+test("titles, institutions and explicit checks constrain sources even in a comic scene",()=>{
+  const ask=(q,history=[])=>respond("press","comedy",q,history,records);
+  for (const [q,id] of [
+    ["白宫文件提到过纸吸管吗？","2025-paper-straws"],
+    ["白宫官网有没有特朗普关于火星的讲话？","2025-mars"],
+    ["What did the vice president say about a vacuum?","2020-vacuum"],
+    ["Who mentioned a vacuum?","2020-vacuum"],
+    ["副总统关于阿波罗的原话","2020-apollo"],
+    ["总统说过纸吸管吗？",""],
+    ["Did President Pence mention Apollo?",""],
+    ["Did the Vice President mention Mars?",""],
+    ["What did the president say about paper straws?",""]
+  ]) {
+    const t=ask(q);
+    assert.ok(!t.joke && t.quote===id,q);
+    if (!id) assert.equal(t.view,"miss");
+  }
+  const mars=ask("Trump on Mars");
+  for (const q of ["Where's the source?","What's your source for that?", "Any proof?", "Did he actually say it?", "讲真，有原话吗？"]) {
+    const t=ask(q,[mars]);
+    assert.ok(!t.joke && t.quote==="2025-mars",q);
+  }
+  for (const q of ["Open source AI","a price quote for lunch","source code","quotation marks"]) {
+    assert.ok(ask(q).joke,q);
+  }
+  assert.equal(ask("白宫记者会谈预算").topic,"budget");
+});

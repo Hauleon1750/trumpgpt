@@ -72,10 +72,17 @@ const constraints = [
 ];
 const commonEnglish = /\b(?:a|an|and|about|any|archive|also|related|topic|during|are|at|by|can|could|did|do|does|ever|find|for|from|give|has|have|he|his|i|in|is|it|me|mention(?:ed)?|of|on|or|please|planet|talking|discuss(?:ed|ing)?|policy|policies|reference|presidents?|vice|quote[s]?|quotation[s]?|remarks|said|say|says|show|some|spoke|speech|talk(?:ed)?|tell|that|the|there|to|us|was|what|when|where|which|who|why|with|wrote|you)\b/g;
 const commonChinese = /美国|请问|哪些|有没有|对此|谈论|评价|言论|提起|说了什么|说了些|一段|一下|能否|如何评价|怎么看|如何看待|当时|怎么回事|谈到|提过|提及|相关|有关|评论|问题|这样|这次|内容|说过|提到|谈过|关于|怎么|什么|如何|真实|原话|引言|说法|总统|[还话们对是谁他说过了的吗呢谈在年和有查找请给我讲]/gu;
-function parse(query) {
+// Within these 82 records only Trump speaks as president and only Pence as
+// vice president. A title limits eligible speakers. It cannot change a byline.
+// Run after platform names such as 总统文献汇编 and before removing filler words.
+const chatTitles = [
+  ["speaker","Mike Pence",/\b(?:vice president|vp)\b|副总统/g],
+  ["speaker","Donald J. Trump",/\bpresident\b|总统/g]
+];
+function parse(query,byTitle=false) {
   const filters = {};
   let rest = query;
-  for (const [key,value,re] of constraints) {
+  for (const [key,value,re] of byTitle ? [...constraints,...chatTitles] : constraints) {
     rest = rest.replace(re,() => {
       filters[key] = filters[key] && filters[key] !== value ? "conflict" : value;
       return " ";
@@ -110,14 +117,14 @@ function verbatim(row,query) {
   return query.length >= 4 && (" " + normalize(row.english) + " ").includes(" " + query + " ");
 }
 
-export function search(records,input,filters = {}) {
+export function search(records,input,filters = {},byTitle=false) {
   const query = normalize(input);
   if (!query) return [];
   const selected = filterRecords(records,filters);
   // When the entire excerpt is pasted, a date or name inside it is part of the text.
   const pasted = selected.filter(r => normalize(r.english) === query || normalize(r.translation) === query);
   if (pasted.length) return pasted;
-  const parsed = parse(query);
+  const parsed = parse(query,byTitle);
   const pool = filterRecords(selected,parsed.filters);
   const {hits,remaining} = extract(parsed.rest,index(records));
   const residue = remaining.replace(commonEnglish,"").replace(commonChinese,"").trim();
@@ -167,11 +174,11 @@ export function chatSearch(records,input,{automatic=false}={}) {
   if (!records || !input || /https?:\/\/|www\.|[<>]/i.test(input)) return [];
   const query=normalize(input);
   if (!query) return [];
-  const matches=search(records,input);
+  const matches=search(records,input,{},true);
   if (!matches.length) return [];
   const exact=matches.filter(r=>normalize(r.english)===query || normalize(r.translation)===query);
   if (exact.length) return exact;
-  const {rest}=parse(query);
+  const {rest}=parse(query,true);
   const {hits}=extract(rest,index(records));
   const subject=rest.replace(commonEnglish,"").replace(commonChinese,"").trim();
   if (!hits.length && (!subject || (automatic && subject.length<4))) return [];
