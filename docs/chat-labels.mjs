@@ -41,7 +41,7 @@ export const labels={
   on:["On","已开启"],
   off:["Off","已关闭"],
   saving:["Saving…","正在保存…"],
-  start:["Save existing and future chats from all three scenes in this browser? Anyone with access to it can read them.","将三个场景中已有及后续的聊天保存在此浏览器？能使用此浏览器的人都可查看。"],
+  start:["Save existing and future chats from all three scenes in this browser? History is not encrypted. Anyone using this browser can read it.","将三个场景中已有及后续的聊天保存在此浏览器？记录未加密，使用此浏览器的人都可查看。"],
   stop:["Stop saving and delete the stored copy? Chats stay on this page until you leave. Turning saving back on saves them again.","停止保存并删除本机副本？当前页面仍保留这些对话，离开页面后不再恢复。重新开启会再次保存。"],
   enabled:["Chat history is on.","已开启本机保存。"],
   stopped:["Saving off. Stored copy removed.","已关闭保存，并移除本机副本。"],

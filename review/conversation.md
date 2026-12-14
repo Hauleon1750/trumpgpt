@@ -1,8 +1,8 @@
 # TrumpGPT V1.6 · 对话体验与验收
 
-[开发分支](https://github.com/Hauleon1750/trumpgpt/tree/feat/v1.6-conversation-experience) · [工程记录](V1.6-progress.md) · [本地运行](../README.md#本地运行与检查) · [兼容回退](../README.md#回退到-v150)
+[正式网站](https://hauleon1750.github.io/trumpgpt/) · [版本源码](https://github.com/Hauleon1750/trumpgpt/tree/v1.6.0) · [工程记录](V1.6-progress.md) · [本地运行](../README.md#本地运行与检查) · [兼容回退](../README.md#回退到-v150)
 
-**待导演验收，未发布。** 正式站仍为 V1.5.0。V1.6 在浏览器内按规则查找本地双语素材，不连接大语言模型、付费 API 或账户服务。收集中心和正式馆藏各自沿用 V1.5 的流程。
+V1.6.0 在浏览器内按规则查找本地双语素材，不连接大语言模型、付费 API 或账户服务。收集中心和正式馆藏各自沿用 V1.5 的流程。
 
 ## 手机预览
 
@@ -71,7 +71,7 @@ CHAT_PREVIEWS=/tmp/trumpgpt-preview ARCHIVE_BROWSER=webkit python3 tests/chat_jo
 
 ## iPhone 13 mini 真机验收
 
-正式站目前没有 V1.6。以下步骤应在获准提供的新版 HTTPS 测试地址或正式发布后进行。验证升级时须保持相同域名、路径和浏览器存储环境。
+请先保存未提交内容，备份候选，再联网打开[正式网站](https://hauleon1750.github.io/trumpgpt/)。等更新完成后关闭再重开。验证升级时须保持相同域名、路径和浏览器存储环境。
 
 - [ ] 在 Safari 和主屏幕 PWA 分别检查竖屏、横屏、安全区、文字放大和一手操作。确认输入框、发送及保存开关不会被遮挡。
 - [ ] 用简体拼音的候选栏和回车确认汉字，检查不会误发。测试换行、长文本、收放键盘、上下滚动和跳到末尾。
@@ -79,4 +79,4 @@ CHAT_PREVIEWS=/tmp/trumpgpt-preview ARCHIVE_BROWSER=webkit python3 tests/chat_jo
 - [ ] 分别测试默认不保存、主动保存、后台挂起与重开、删除确认、关闭保存以及两个标签页同时操作。不要假设 Safari 和主屏幕共享记录。
 - [ ] 事先备份候选，在同一环境联网完成升级，关闭再重开。开飞行模式冷启动，测试三场景、引文、历史、收藏以及候选截图、备注、来源标记。外部文献链接需要联网。
 
-**发布判断**　分支可进入导演验收。真机确认和正式发布授权仍待完成。未合并 main、创建正式版本标签或更新正式网站。
+以上真机步骤待人工验收。开发与发布阶段的浏览器测试使用合成数据。

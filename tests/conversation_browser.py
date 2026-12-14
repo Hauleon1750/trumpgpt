@@ -137,8 +137,13 @@ def offline(browser,url,server):
     assert read(p) is None
     l('#history').click()
     expect(l('#storage-info')).to_contain_text('草稿')
-    confirm(p,False)
+    warnings=[]
+    def cancel_save(dialog):
+        warnings.append(dialog.message)
+        dialog.dismiss()
+    p.once('dialog',cancel_save)
     l('#save-local').click()
+    assert len(warnings)==1 and '未加密' in warnings[0]
     assert read(p) is None
     l('#library .close').click()
     opted(p,True)
