@@ -36,6 +36,7 @@ const out=(el,body)=>{el.append(body);return body;};
 export function view(lang,byId) {
   const say=(pair,separator=" · ")=>wording(lang,...pair,separator);
   const label=key=>say(labels[key]);
+  const setLabel=(el,key)=>print(el,labels[key],lang);
   const pair=(tag,cls,words)=>print(node(tag,cls),words,lang);
   function action(key,image,cls,handler,visible=false) {
     const b=node("button",cls);
@@ -160,5 +161,5 @@ export function view(lang,byId) {
     }
     return block;
   }
-  return {say,label,action,chrome,opening,turn};
+  return {say,label,setLabel,action,chrome,opening,turn};
 }

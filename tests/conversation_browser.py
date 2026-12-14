@@ -253,6 +253,13 @@ def geometry(browser,url,server):
             l('#latest').tap()
         l('#history').click()
         layout(p)
+        # Each language must stay readable on its own line, including the switch state.
+        for text in ('.saving > span .en','.saving > span .zh','#save-local .en','#save-local .zh'):
+            one=l(text)
+            expect(one).to_have_count(1)
+            assert one.evaluate("""el=>{const r=document.createRange();r.selectNodeContents(el);
+                return r.getBoundingClientRect().height<parseFloat(getComputedStyle(el).lineHeight)*1.45;
+            }"""),(w,text)
         l('#library .close').click()
     print('PASS 320/375/390/430/768/820/1280, three languages, controls ≥44px, large user text, no injected markup.')
     p.set_viewport_size({'width':375,'height':360})

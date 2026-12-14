@@ -34,12 +34,12 @@ function storageStatus() {
   const toggle=$("save-local");
   toggle.disabled=busy || !!error && !(error==="failed" && enabled);
   toggle.setAttribute("aria-checked",String(enabled));
-  toggle.textContent=ui.label(busy ? "saving" : error ? "paused" : enabled ? "on" : "off");
-  $("storage-info").textContent=ui.label(enabled ? "device" : "memory");
+  ui.setLabel(toggle,busy ? "saving" : error ? "paused" : enabled ? "on" : "off");
+  ui.setLabel($("storage-info"),enabled ? "device" : "memory");
   $("storage-error").hidden=!error;
   $("storage-error").textContent=error ? ui.label(error) : "";
   $("clear").disabled=busy;
-  $("clear").textContent=ui.label(temporaryOnly() ? "clearPage" : "clear");
+  ui.setLabel($("clear"),temporaryOnly() ? "clearPage" : "clear");
   if (error && !library.open) notice(error);
 }
 function renderLibrary() {
