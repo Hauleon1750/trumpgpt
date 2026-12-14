@@ -337,7 +337,7 @@ def upgrade(browser,url,server,served,release):
         page.locator('[data-view=collect]').click()
         expect(page.locator('#collect')).to_be_visible()
     context.close()
-    print('PASS installed',release,'→ 1.5, offline manager & search, Chinese preference, bookmark and cache isolation.',
+    print('PASS installed',release,'→ 1.6, offline manager & search, Chinese preference, bookmark and cache isolation.',
           'V1.4 candidate, progress, revision, note, screenshot and backup match.' if release=='1.4' else '')
 
 
