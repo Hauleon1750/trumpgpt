@@ -26,8 +26,11 @@ test("each comic ID resolves to one bounded bilingual pair, with no duplicate pu
 
 test("all three scenes can respond to every topic, including the original 36 unchanged pairs",() => {
   const topics = new Set(rows.map(row => row.topic));
+  assert.equal(topics.size,19);
+  assert.equal(rows.length,198);
   let legacy = 0;
   for (const [scene,mode] of Object.entries(modes)) {
+    assert.equal(rows.filter(row => row.scene===scene).length,66);
     for (const topic of topics) {
       const pool = pools.get(scene+"/"+topic);
       assert.ok(pool.length>=3,scene+" "+topic);
