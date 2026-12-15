@@ -3262,6 +3262,816 @@
         "status": "verified",
         "checked": "2026-12-13"
       }
+    },
+    {
+      "id": "2026-credit",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600076/html/DCPD-202600076.htm",
+      "english": "Of course, it helped that you have a President that knows what he's doing.",
+      "translation": "当然，有个知道自己在干什么的总统，也帮了点忙。",
+      "date": "2026-02-02",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks on the United States Strategic Critical Minerals Reserve and an Exchange With Reporters",
+        "zh": "关于美国战略关键矿产储备的讲话及答记者问"
+      },
+      "context": {
+        "en": "After praising General Motors CEO Mary Barra and her factories, Trump gave himself a little of the credit.",
+        "zh": "特朗普先称赞通用汽车首席执行官玛丽·博拉和她的工厂，随即把一部分功劳也算到了自己头上。"
+      },
+      "topics": {
+        "en": [
+          "general motors",
+          "barra",
+          "factories",
+          "credit",
+          "manufacturing",
+          "at the white house"
+        ],
+        "zh": [
+          "通用汽车",
+          "博拉",
+          "工厂",
+          "功劳",
+          "制造业",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-mineral-fame",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600076/html/DCPD-202600076.htm",
+      "english": "Is that the rare earth hall of fame or minerals—[laughter]—hall of fame?",
+      "translation": "那是稀土名人堂，还是矿产——[笑声]——名人堂？",
+      "date": "2026-02-02",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on the United States Strategic Critical Minerals Reserve and an Exchange With Reporters",
+        "zh": "关于美国战略关键矿产储备的讲话及答记者问"
+      },
+      "context": {
+        "en": "Trump asked mining executive Robert Friedland which hall of fame he was in. The bracketed laughter is in the transcript.",
+        "zh": "特朗普问矿业企业家罗伯特·弗里德兰入选的是哪一座名人堂。方括号里的笑声来自实录。"
+      },
+      "topics": {
+        "en": [
+          "minerals",
+          "rare earth",
+          "mining",
+          "hall of fame",
+          "friedland",
+          "at the white house"
+        ],
+        "zh": [
+          "矿产",
+          "稀土",
+          "采矿",
+          "名人堂",
+          "弗里德兰",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-waiting-office",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600076/html/DCPD-202600076.htm",
+      "english": "I feel bad—badly for the new Fed Chairman because he may not have an office for 4 years.",
+      "translation": "我很同情——深表同情新任美联储主席，因为他可能四年都没有办公室。",
+      "date": "2026-02-02",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on the United States Strategic Critical Minerals Reserve and an Exchange With Reporters",
+        "zh": "关于美国战略关键矿产储备的讲话及答记者问"
+      },
+      "context": {
+        "en": "Answering a question about the Federal Reserve renovation, Trump speculated about its duration. This was not a project timetable.",
+        "zh": "回答有关美联储翻修工程的问题时，特朗普拿工期打趣。四年是他的猜测，并非工程时间表。"
+      },
+      "topics": {
+        "en": [
+          "fed",
+          "federal reserve",
+          "renovation",
+          "office",
+          "chairman",
+          "at the white house"
+        ],
+        "zh": [
+          "美联储",
+          "翻修",
+          "装修",
+          "办公室",
+          "主席",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-never-satisfied",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600392/html/DCPD-202600392.htm",
+      "english": "I know you'll never be satisfied, but that's okay.",
+      "translation": "我知道你们永远不会满意，不过没关系。",
+      "date": "2026-06-11",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks on Signing a Proclamation To Restore United States Commercial Fishing in the Pacific and an Exchange With Reporters",
+        "zh": "签署恢复美国在太平洋商业捕鱼活动公告时的讲话及答记者问"
+      },
+      "context": {
+        "en": "Trump opened a proclamation signing and press exchange with this aside before turning to the day's events.",
+        "zh": "在公告签署和答记者问活动开场，特朗普先插了这么一句，随后才谈到当天的事。"
+      },
+      "topics": {
+        "en": [
+          "satisfied",
+          "press",
+          "opening",
+          "aside",
+          "at the white house"
+        ],
+        "zh": [
+          "满意",
+          "记者",
+          "开场",
+          "插话",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-two-stars",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600392/html/DCPD-202600392.htm",
+      "english": "He's a—him and Tom Cruise are the two biggest people in entertainment.",
+      "translation": "他是个——他和汤姆·克鲁斯是娱乐圈里最大牌的两个人。",
+      "date": "2026-06-11",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Signing a Proclamation To Restore United States Commercial Fishing in the Pacific and an Exchange With Reporters",
+        "zh": "签署恢复美国在太平洋商业捕鱼活动公告时的讲话及答记者问"
+      },
+      "context": {
+        "en": "Trump was introducing fishing captain and television host Sig Hansen. The comparison was his joking compliment.",
+        "zh": "特朗普在介绍渔船船长兼电视节目主持人西格·汉森。把他和汤姆·克鲁斯相提并论，是一句玩笑式的夸奖。"
+      },
+      "topics": {
+        "en": [
+          "sig hansen",
+          "tom cruise",
+          "entertainment",
+          "television",
+          "fishing",
+          "at the white house"
+        ],
+        "zh": [
+          "西格汉森",
+          "汤姆克鲁斯",
+          "娱乐圈",
+          "电视",
+          "捕鱼",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-fisherpeople",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600392/html/DCPD-202600392.htm",
+      "english": "How about fisherpeople?",
+      "translation": "那叫“捕鱼的人们”怎么样？",
+      "date": "2026-06-11",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Signing a Proclamation To Restore United States Commercial Fishing in the Pacific and an Exchange With Reporters",
+        "zh": "签署恢复美国在太平洋商业捕鱼活动公告时的讲话及答记者问"
+      },
+      "context": {
+        "en": "Guests were discussing fishermen, fisherwomen and fisherperson. Trump tried another collective term, “fisherpeople.”",
+        "zh": "在场的人正讨论渔民称呼中用“男人”“女人”还是“个人”。特朗普又试了个用“人们”结尾的说法 fisherpeople。"
+      },
+      "topics": {
+        "en": [
+          "fisherpeople",
+          "fishermen",
+          "fisherwomen",
+          "fishing",
+          "language",
+          "at the white house"
+        ],
+        "zh": [
+          "渔民",
+          "捕鱼",
+          "称呼",
+          "用词",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2025-other-than-that",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202500576/html/DCPD-202500576.htm",
+      "english": "Not nearly as good, not nearly as efficient, and more costly. Other than that, it's wonderful.",
+      "translation": "效果差远了，效率也差远了，还更贵。除此之外，简直太棒了。",
+      "date": "2025-05-09",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks at a Bill Signing Ceremony and an Exchange With Reporters",
+        "zh": "在法案签署仪式上的讲话及答记者问"
+      },
+      "context": {
+        "en": "Trump was responding to Senator Jon Husted during a discussion of appliance regulations. The closing praise is sarcastic.",
+        "zh": "在讨论家电监管规定时，特朗普接过参议员乔恩·赫斯特德的话。末句是反讽。"
+      },
+      "topics": {
+        "en": [
+          "appliances",
+          "regulation",
+          "cost",
+          "efficiency",
+          "sarcasm",
+          "at the white house"
+        ],
+        "zh": [
+          "家电",
+          "监管",
+          "成本",
+          "效率",
+          "反讽",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2025-dry-sink",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202500576/html/DCPD-202500576.htm",
+      "english": "The water doesn't come out of the sink. The water comes out of nowhere.",
+      "translation": "水槽里不出水。哪儿都不出水。",
+      "date": "2025-05-09",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "environment",
+      "document": {
+        "en": "Remarks at a Bill Signing Ceremony and an Exchange With Reporters",
+        "zh": "在法案签署仪式上的讲话及答记者问"
+      },
+      "context": {
+        "en": "During a bill signing, Trump complained about low water flow from sinks and showerheads. His reference to a new home was hypothetical.",
+        "zh": "签署法案时，特朗普用买新房的假设情景，抱怨水槽和淋浴喷头的出水量。"
+      },
+      "topics": {
+        "en": [
+          "sink",
+          "sinks",
+          "showerheads",
+          "water",
+          "plumbing",
+          "at the white house"
+        ],
+        "zh": [
+          "水槽",
+          "水龙头",
+          "淋浴喷头",
+          "出水量",
+          "管道",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-comeback-in-golf",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600648/html/DCPD-202600648.htm",
+      "english": "It was one of the greatest comebacks in the history of golf. I could say history of sports, but certainly in the history of golf.",
+      "translation": "这是高尔夫史上最精彩的逆转之一。我也可以说是体育史上，反正高尔夫史上肯定算。",
+      "date": "2026-09-27",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Upon Arrival at Joint Base Andrews, Maryland",
+        "zh": "抵达马里兰州安德鲁斯联合基地时的讲话及答记者问"
+      },
+      "context": {
+        "en": "After watching the Presidents Cup, Trump considered widening his assessment of the US team's comeback to all sports.",
+        "zh": "看完总统杯高尔夫球赛后，特朗普谈美国队的逆转，一度想把评价范围扩大到所有体育项目。"
+      },
+      "topics": {
+        "en": [
+          "golf",
+          "comeback",
+          "presidents cup",
+          "sports"
+        ],
+        "zh": [
+          "高尔夫",
+          "逆转",
+          "总统杯",
+          "体育"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-long-days",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600648/html/DCPD-202600648.htm",
+      "english": "So these are long days, but I seem to be able to handle it, right?",
+      "translation": "所以这些日子每天都够长的，不过我好像还应付得来，对吧？",
+      "date": "2026-09-27",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Upon Arrival at Joint Base Andrews, Maryland",
+        "zh": "抵达马里兰州安德鲁斯联合基地时的讲话及答记者问"
+      },
+      "context": {
+        "en": "A reporter remarked on the late hour of his dinner. Trump said he was dining with the head of Anthropic at ten that night.",
+        "zh": "记者感叹晚餐时间很晚。特朗普说他当晚十点还要和 Anthropic 的负责人吃饭。"
+      },
+      "topics": {
+        "en": [
+          "schedule",
+          "dinner",
+          "late",
+          "anthropic",
+          "long days"
+        ],
+        "zh": [
+          "日程",
+          "晚餐",
+          "深夜",
+          "工作时间"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-changing-your-mind",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600650/html/DCPD-202600650.htm",
+      "english": "Are you sure? You're not changing your mind? Okay.",
+      "translation": "你确定吗？真不改主意了？好吧。",
+      "date": "2026-09-28",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "politics",
+      "document": {
+        "en": "Remarks Announcing the Siting of a Mesabi Metallics Steel Manufacturing Facility in Southeastern Iowa and an Exchange With Reporters",
+        "zh": "关于梅萨比金属公司在艾奥瓦州东南部选址建钢厂的讲话及答记者问"
+      },
+      "context": {
+        "en": "At a steel plant announcement, Senator Joni Ernst confirmed she was leaving. Trump checked once more.",
+        "zh": "在宣布钢厂选址的活动上，参议员乔尼·恩斯特确认自己将离任，特朗普又追问了一遍。"
+      },
+      "topics": {
+        "en": [
+          "ernst",
+          "senator",
+          "iowa",
+          "leaving",
+          "at the white house"
+        ],
+        "zh": [
+          "恩斯特",
+          "参议员",
+          "艾奥瓦州",
+          "离任",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-handsome-son",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600650/html/DCPD-202600650.htm",
+      "english": "So how did your handsome son do? Don't try and compete with him.",
+      "translation": "那你那位帅气的儿子表现得怎么样？别想着跟他比了。",
+      "date": "2026-09-28",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks Announcing the Siting of a Mesabi Metallics Steel Manufacturing Facility in Southeastern Iowa and an Exchange With Reporters",
+        "zh": "关于梅萨比金属公司在艾奥瓦州东南部选址建钢厂的讲话及答记者问"
+      },
+      "context": {
+        "en": "Rewant Ruia had just spoken. Trump turned to the father with a quip before Ravi Ruia took the floor.",
+        "zh": "雷万特·鲁伊亚刚刚致辞。轮到拉维·鲁伊亚发言前，特朗普拿儿子的表现跟父亲开了个玩笑。"
+      },
+      "topics": {
+        "en": [
+          "ruia",
+          "son",
+          "family",
+          "steel",
+          "at the white house"
+        ],
+        "zh": [
+          "鲁伊亚",
+          "儿子",
+          "父子",
+          "钢铁",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-ethanol-aside",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600650/html/DCPD-202600650.htm",
+      "english": "And I don't know. Let me ask you: So can they use a little ethanol to fuel them?",
+      "translation": "我也不知道。让我问一句：那能不能给它们加点乙醇当燃料？",
+      "date": "2026-09-28",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks Announcing the Siting of a Mesabi Metallics Steel Manufacturing Facility in Southeastern Iowa and an Exchange With Reporters",
+        "zh": "关于梅萨比金属公司在艾奥瓦州东南部选址建钢厂的讲话及答记者问"
+      },
+      "context": {
+        "en": "After Iowa's governor discussed a steel investment, Trump brought up ethanol. The governor said she had been waiting to discuss E15.",
+        "zh": "艾奥瓦州州长谈完钢铁投资后，特朗普提起了乙醇。州长接着说她一直在等机会谈 E15 汽油。"
+      },
+      "topics": {
+        "en": [
+          "ethanol",
+          "steel",
+          "iowa",
+          "fuel",
+          "at the white house"
+        ],
+        "zh": [
+          "乙醇",
+          "钢铁",
+          "艾奥瓦州",
+          "燃料",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-industrial-scale",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600653/html/DCPD-202600653.htm",
+      "english": "There are those that say it's bigger than the industrial revolution. Now, I don't know if that's so, but everyone seems to think it is, and it could be substantially bigger.",
+      "translation": "有人说它比工业革命还要大。我不知道是不是这样，但大家似乎都这么想，没准它还要大得多。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks Following a Working Lunch on Artificial Intelligence and an Exchange With Reporters",
+        "zh": "人工智能工作午餐后的讲话及答记者问"
+      },
+      "context": {
+        "en": "After a working lunch, Trump compared the potential impact of artificial intelligence with the Industrial Revolution. He qualified the comparison himself.",
+        "zh": "在工作午餐后，特朗普把人工智能的潜在影响与工业革命相比，并明确表示自己也不确定。"
+      },
+      "topics": {
+        "en": [
+          "industrial revolution",
+          "artificial intelligence",
+          "technology",
+          "comparison",
+          "at the white house"
+        ],
+        "zh": [
+          "工业革命",
+          "人工智能",
+          "技术",
+          "比较",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-not-artificial",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600653/html/DCPD-202600653.htm",
+      "english": "We're going to be signing a document today at about 5 o'clock renaming artificial intelligence—because it's not artificial.",
+      "translation": "今天五点左右，我们要签一份文件，给人工智能改名——因为它又不是“人造的”。",
+      "date": "2026-09-29",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks Following a Working Lunch on Artificial Intelligence and an Exchange With Reporters",
+        "zh": "人工智能工作午餐后的讲话及答记者问"
+      },
+      "context": {
+        "en": "Asked about rules for AI, Trump pivoted to the name “super intelligence.” He played on “artificial” and described a plan, not a completed action.",
+        "zh": "被问到人工智能的规则时，特朗普转而谈起“超级智能”这个名称。他借 artificial 一词作文章，说的是当时的打算。"
+      },
+      "topics": {
+        "en": [
+          "artificial intelligence",
+          "super intelligence",
+          "renaming",
+          "wordplay",
+          "at the white house"
+        ],
+        "zh": [
+          "人工智能",
+          "超级智能",
+          "改名",
+          "双关",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-two-dollars",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600657/html/DCPD-202600657.htm",
+      "english": "Two dollars, yes.",
+      "translation": "两美元，没错。",
+      "date": "2026-09-30",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks at a National Hispanic Heritage Month Celebration",
+        "zh": "在全国西班牙裔传统月庆祝活动上的讲话"
+      },
+      "context": {
+        "en": "Trump had described a guest's rise from less than a dollar to billions. Someone in the audience interjected “Two dollars.” This is Trump's reply, not a valuation.",
+        "zh": "特朗普说一位来宾从不足一美元起家，后来身家数十亿。听众插话说“两美元”，这句是特朗普的回应，不能当作身家估值。"
+      },
+      "topics": {
+        "en": [
+          "dollars",
+          "interjection",
+          "audience",
+          "wealth",
+          "at the white house"
+        ],
+        "zh": [
+          "美元",
+          "插话",
+          "听众",
+          "身家",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-ballroom-queue",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600657/html/DCPD-202600657.htm",
+      "english": "These people want to get out and see the — Gabriel, they want to get out and see the ballroom.",
+      "translation": "这些人想出去看看那——加布里埃尔，他们想出去看看宴会厅。",
+      "date": "2026-09-30",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks at a National Hispanic Heritage Month Celebration",
+        "zh": "在全国西班牙裔传统月庆祝活动上的讲话"
+      },
+      "context": {
+        "en": "At a Hispanic Heritage Month event, Trump asked restaurant owner Gabriel Vitela to come up briefly, teasing the audience about the ballroom.",
+        "zh": "在西班牙裔传统月活动上，特朗普请餐馆老板加布里埃尔·维特拉上台说几句，顺带打趣台下的人急着去看宴会厅。"
+      },
+      "topics": {
+        "en": [
+          "ballroom",
+          "guests",
+          "vitela",
+          "restaurant",
+          "at the white house"
+        ],
+        "zh": [
+          "宴会厅",
+          "来宾",
+          "维特拉",
+          "餐馆",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-tallest-governor",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600658/html/DCPD-202600658.htm",
+      "english": "And I want to thank as well Alaska Governor Mike Dunleavy, who's fantastic. World's tallest Governor, by the way.",
+      "translation": "我还要感谢阿拉斯加州州长迈克·邓利维，他棒极了。顺便说一句，全世界最高的州长。",
+      "date": "2026-09-30",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "politics",
+      "document": {
+        "en": "Remarks on Domestic Energy Production",
+        "zh": "关于美国国内能源生产的讲话"
+      },
+      "context": {
+        "en": "Trump was joking about Dunleavy's height while greeting the guests. The superlative is his, not a verified ranking.",
+        "zh": "特朗普在向来宾致意时拿邓利维的身高开玩笑。“全世界最高”是他的说法，并无排名核验。"
+      },
+      "topics": {
+        "en": [
+          "alaska",
+          "dunleavy",
+          "height",
+          "governor",
+          "at the white house"
+        ],
+        "zh": [
+          "阿拉斯加",
+          "邓利维",
+          "身高",
+          "州长",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-nice-to-be-young",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600658/html/DCPD-202600658.htm",
+      "english": "Come here, Dan. Young guy. Look at you. He's a nice, young guy. It's nice to be young, isn't it?",
+      "translation": "过来，丹。小伙子。瞧瞧你。多好的小伙子。年轻真好，是吧？",
+      "date": "2026-09-30",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on Domestic Energy Production",
+        "zh": "关于美国国内能源生产的讲话"
+      },
+      "context": {
+        "en": "At an energy event, Trump called Dan Sumner of Westinghouse over. Sumner replied that it was great.",
+        "zh": "在能源活动上，特朗普招呼西屋公司的丹·萨姆纳过来。萨姆纳随即回答说，年轻确实很棒。"
+      },
+      "topics": {
+        "en": [
+          "young",
+          "youth",
+          "sumner",
+          "westinghouse",
+          "at the white house"
+        ],
+        "zh": [
+          "年轻",
+          "青春",
+          "萨姆纳",
+          "西屋",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-real-estate-detour",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600658/html/DCPD-202600658.htm",
+      "english": "Everybody okay? Does anybody—would anybody like to say anything? Anyone? Do you want to talk about the real estate business for a second?",
+      "translation": "大家都还好吧？有谁——有谁想说点什么吗？有人吗？要不要聊两句房地产生意？",
+      "date": "2026-09-30",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on Domestic Energy Production",
+        "zh": "关于美国国内能源生产的讲话"
+      },
+      "context": {
+        "en": "After remarks about energy investment in Alaska, Trump invited more comments and briefly changed the subject.",
+        "zh": "听完关于阿拉斯加能源投资的发言后，特朗普问还有谁想说话，顺势换了个话题。"
+      },
+      "topics": {
+        "en": [
+          "real estate",
+          "energy",
+          "alaska",
+          "investment",
+          "at the white house"
+        ],
+        "zh": [
+          "房地产",
+          "能源",
+          "阿拉斯加",
+          "投资",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
     }
   ]
 }
