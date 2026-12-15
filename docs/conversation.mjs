@@ -17,7 +17,9 @@ const evidenceFollow=/^(?:(?:can|could|may) (?:i|we) (?:see|read|get|have) (?:hi
 function wantsSource(text) {
   // Phrases like “open source” and “price quote” aren't requests for evidence.
   const check=text.replace(/\b(?:open source|source code|(?:price|insurance|cost) quotes?|quotation marks?|source of (?:energy|income|power|funding))\b/g," ");
-  return evidenceFollow.test(text) || proof.test(text) || attribution.test(text) || requestOnly.test(text) || request.test(check) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
+  // A talking prop in a joke is not a request for a historical speaker.
+  const speech=text.replace(/\bwhat (?:did|does) (?:the|my|your) (?:mirror|alarm clock|printer|calendar) say\b/g," ");
+  return evidenceFollow.test(text) || proof.test(text) || attribution.test(text) || requestOnly.test(text) || request.test(check) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(speech) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
 }
 function sourceFollow(text) {
   return evidenceFollow.test(text) || proof.test(text) || requestOnly.test(text) || relative.test(text) || englishRelative.test(text) ||
@@ -132,7 +134,7 @@ export function respond(scene,strategy,question,turns,records,{preset=false,rand
   const focus=turns.find(t=>t.id===turn.root)?.question || question;
   turn.joke="";
   if (!quoteOnly) {
-    const history=recent(turns);
+    const history=recent(turns).slice(0,memory);
     const setup=turns.at(-1);
     const reply=setup?.root===turn.root && ["why","doubt"].includes(turn.intent) &&
       callbacks.get(setup.joke+"/reply");

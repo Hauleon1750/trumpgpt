@@ -8,8 +8,8 @@ const archiveNotice=["Unofficial AI Satire · Presidential Archives. Only attrib
   "非官方 AI 讽刺作品 · 总统言论档案馆。仅署名节选为真实引言。"];
 export const relatedNotice=["For context only. Fictional replies are never quotations.",
   "仅供对照。喜剧回答是虚构的，不能当作原话。"];
-export const guidance=["Search 82 verified excerpts by topic. Add a speaker to narrow the results.",
-  "按主题查找 82 条已核实引言，可加上发言人缩小范围。"];
+export const guidance=["Search verified excerpts by topic. Add a speaker to narrow the results.",
+  "按主题查找已核实引言，可加上发言人缩小范围。"];
 export const fallback=["I missed the subject. Here’s one from the general file.",
   "我没听出主题，先从杂谈栏里挑一则。"];
 export const reasons={

@@ -14,8 +14,7 @@ const lexicon = [
   ["ai", /\b(?:ai|a i|artificial intelligence|chat ?bots?|chat ?gpt|llm[s]?|language models?|machine learning|generative|deepfakes?|robots?|neural networks?)\b|人工智[能慧]|大模型|语言模型|机器人|机器学习|生成式|生成模型|智能助手|深度学习|深度伪造|算法/,
     /\b(?:algorithms?|prompts?|automation|digital assistant|machine .{0,25}(?:creat|writ|think|learn|compos)\w*)\b|自动化|智能写作/],
   ["decor", /\b(?:renovat\w*|remodel\w*|redecorat\w*|interior design|ballrooms?|gold leaf|wallpaper)\b|装[修潢]|翻修|翻新|改建|宴会厅|舞厅|镀金|金箔|墙纸|刷漆|椭圆形?办公室.{0,12}(?:布置|铺|色|换|材料|设计)/,
-    /\b(?:paint\w*|carpets?|rugs?|sofas?|curtains?|wall color|furniture|architecture|architects?|construction|buildings?)\b|窗帘|油漆|墙面|装饰|地毯|沙发|建筑|家具|重建|扩建/,
-    /\boval office\b|椭圆形?办公室/],
+    /\b(?:paint\w*|carpets?|rugs?|oval office|sofas?|couch(?:es)?|curtains?|wall color|furniture|architecture|architects?|construction|buildings?)\b|椭圆形?办公室|窗帘|油漆|墙面|装饰|地毯|沙发|建筑|家具|重建|扩建/],
   ["space", /\b(?:mars|red planet|astronauts?|rockets?|zero gravity|space ?(?:x|craft|ships?|station|travel|force)|nasa|moon|lunar|apollo|galax\w+|orbits?|weightless\w*)\b|太空|宇航|航天|火箭|飞船|登月|月球|月亮|火星|失重|阿波罗|星际|外星(?:人|生命|文明|球|飞船|生物|探测|世界|来客|$)|宇宙|星球|真空/,
     /\b(?:space|planets?|aliens?|gravity|satellites?)\b|卫星|引力|行星/],
   ["transit", /\b(?:traffic|commut\w+|potholes?|infrastructure|motorcades?|railways?|subways?|highways?|freeways?|gridlock|bumper to bumper|rush hour|roadworks?|railroads?)\b|堵车|塞车|通勤|交通|基础设施|基建|公路|地铁|高铁|火车|铁路|车队|车祸|[早晚]高峰|路况|路[好难]走|路上堵|修路|修桥|路面|航班/,
@@ -38,7 +37,7 @@ const lexicon = [
     /\b(?:mike (?:on|switched)|chargers?|batter(?:y|ies)|tech(?:nology)?|phones?|computers?|cameras?|apps?|electronics?|signal|server|software)\b|信号|技术|软件|电池|摄像机|相机|科技/],
   ["food", /\b(?:coffees?|espressos?|lattes?|straws?|fridges?|refrigerators?|pantr\w+|breakfast|sandwich(?:es)?|burgers?|pizzas?|doughnuts?|donuts?|milkshakes?|kitchens?)\b|午间|工作餐|午[饭餐]|[早晚][饭餐]|咖啡|拿铁|三明治|冰箱|吸管|甜甜圈|汉堡|厨房|饮食|吃什么|吃啥|披萨|饼干/,
     /\b(?:lunch\w*|soup|dinner|snacks?|food|menus?|eat(?:ing)?|meals?|desserts?|cakes?|drinks?|bread|tea|wine|chefs?|hungry|fries)\b|食物|菜[单谱]|吃[饭点]|喝[茶汤]|饿|餐[厅桌]|点心|饮料|甜[点品]|薯条|厨师|红酒|葡萄酒/],
-  ["daily", /\b(?:bathrobes?|alarm clock|slippers?|mornings?|pyjamas|pajamas|laundry|sleep\w*|bedroom|residence|wake up|daily (?:routine|life)|privacy)\b|日常|起床|上床|熄灯|睡[衣觉眠]|早起|官邸|洗衣|拖鞋|作息|卧室|隐私|生活/,
+  ["daily", /\b(?:bathrobes?|mirrors?|alarm clock|slippers?|mornings?|pyjamas|pajamas|laundry|sleep\w*|bedroom|residence|wake up|daily (?:routine|life)|privacy)\b|日常|镜子|起床|上床|熄灯|睡[衣觉眠]|早起|官邸|洗衣|拖鞋|作息|卧室|隐私|生活/,
     /\b(?:living|live|upstairs|home|chores?|naps?|bedtime|day like)\b|住[在进]|午休|家务|平时/,
     /\b(?:white house|west wing)\b|白宫|西翼/],
   ["press", /\b(?:press (?:room|corps|conference|briefing|secretary)|headlines?|off the record|pressers?|newsrooms?|news conference)\b|记者[会席]|新闻发布会|发布会|招待会|头条|发言人|泄密|爆料/,
@@ -52,6 +51,8 @@ const lexicon = [
 
 // Anchor short reactions. A question that names a new subject always gets a fresh pass.
 const reactions = [
+  ["why", /^(?:how so|care to (?:explain|elaborate)|why would you (?:say|do) that|how do you know that|怎么会这样|怎么讲|说来听听|能讲明白点|这又是为什么|这是什么道理)$/],
+  ["doubt", /^(?:no seriously|is that a joke|why (?:should|would) i believe (?:that|you)|you cant be serious|这也行|真的是这样|你说得倒轻巧|你(?:没|又在)开玩笑|你这就算回答了)$/],
   ["why", /^(?:why(?: is that| exactly| though| not)?|how come|what do you mean(?: by that)?|explain(?: that| it| further)?|elaborate|walk (?:us|me) through (?:this|that|it)|go into detail|why do you (?:think|say) (?:so|that)|what makes you (?:think|say) that|tell me why|i dont (?:get|understand) it|(?:我|你怎么|你|那|这|再|能)?(?:为啥|为什么|怎么会|何以见得|什么意思|怎么个意思|解释|说清楚|说仔细|讲具体|说详细|展开|细说|详细|没听明白|没搞懂|没听清|没听懂|没看懂|听不懂|不明白|看不懂|怎么说|具体)(?:一点|一下|说说|说|讲讲|解释|点|这个|的)?)$/],
   ["doubt", /^(?:(?:are you |is (?:this|it|that) |you |oh )?(?:really |quite |absolutely )?(?:sure|serious|kidding|joking|really|certain|seriously|true|for real|right|no way|isnt it|how can that be|that makes no sense|do you really think so|are you kidding me|(?:are you )?pulling my leg|prove it|i doubt it|i dont believe you)(?: about (?:that|it)| though)?|(?:真有|真的|你是|你在|你真|可?你当真|你|这|那|就|别|是)?(?:确定|相信|当真|真的|认真|可能|靠谱|就这|对|这么简单|开玩笑|逗我|逗了|不信|我不信|说笑|有把握|这么想|难道不是|难道合理|又怎么样|怎么可能|凭什么|不会吧)(?:的|了)?)$/],
   ["more", /^(?:(?:and |any |give me |tell me |show me |how about )?(?:more|one more|another(?: one)?|go on|keep going|what (?:else|next)|then|anything else|other thoughts|others|next|continue|similar (?:ones|examples)|another (?:example|joke|quote|answer))(?: like (?:that|this))?|(?:那|请|能不能|你)?(?:还?有没有|还有|再给我来|再给我|再来|再说|再讲|再举|换|然后|接着|别的|其他|更多|下一个|有类似|类似|说说|继续|后来|换个)(?:其他|别的|类似|相似|更多)?(?:的|一个|一[句条段个]|点|一些)?(?:话|例子|笑话|回答|故事|说法|没|原话|引言|说说|讲讲)?)$/]
@@ -59,7 +60,7 @@ const reactions = [
 
 export function reactionTo(text) {
   if (text.length>70) return;
-  const plain = text.replace(/^(?:but |so |can you |could you |would you (?:care to )?|mind if i ask |please |请问|可是|所以|那么|(?:你|您)?(?:可以|可否|能否|能不能)|请)/,"")
+  const plain = text.replace(/^(?:but |so |can you |could you |would you (?:care to )?|mind if i ask |please |等等 ?|请问|可是|所以|那么|(?:你|您)?(?:可以|可否|能否|能不能)|请)/,"")
     .replace(/(?: please|[啊呀吗呢嘛吧呗])$/,"");
   if (/^(?:(?:do you have |is there )?(?:a second|another|one more)(?: one)?(?: on (?:that|the) (?:same )?topic)?|(?:同一话题|这个话题|类似的)?还(?:能|找得到|能找到|有)(?:找[到出])?(?:另一|第二|别的|其他)(?:个|句|条|例子|说法|的吗)?)$/.test(plain)) return "more";
   return reactions.find(([,pattern])=>pattern.test(text) || pattern.test(plain))?.[0];
@@ -104,6 +105,18 @@ const focus = {
   traffic:/traffic|motorcade|堵车|车队/, bridge:/bridge|桥/, train:/train|火车|高铁/,
   paint:/paint|油漆|刷漆|椭圆形?办公室.{0,12}(?:布置|铺|色|换|材料|设计)/, oval:/oval|椭圆/, gift:/gift|礼物/, duck:/duck|鸭/, lost:/lost|找不到|丢/,
   bill:/bill|法案/, emergency:/emergency|crisis|紧急|危机/, speech:/speech|write|写|讲稿/,
+  mirror:/mirror|镜子/, handshake:/handshake|shake hands|握手/, committee:/committee|委员会/,
+  prompter:/prompter|提词器/, robot:/robot|机器人/, assistant:/assistant|助手/, summary:/summar|摘要|总结/,
+  portrait:/portrait|fingers?|画像|肖像|手指/, captcha:/captcha|验证码|我不是机器人/,
+  loop:/loop|each other|互相|循环/, debt:/debt|deficit|国债|赤字|债务/,
+  cut:/\b(?:trim|cuts?|cutting)\b|削减|紧缩/, translate:/interpret|translat|翻译|口译/,
+  gravity:/gravity|weightless|引力|失重/, coach:/coach|教练/, baseball:/baseball|棒球/,
+  podium:/podium|lectern|讲台/, curtains:/curtains?|窗帘/, nap:/nap|午休|午睡/,
+  leak:/leak|泄密|爆料/, headline:/headline|头条/, record:/off the record|不(?:作|做)?记录|不公开/,
+  last:/last question|最后一(?:个)?问/, question:/questions?|问题/, hearing:/hearing|听证/,
+  votes:/votes?|voting|投票|表决/, filibuster:/filibuster|拉布|冗长辩论/,
+  sofa:/sofa|couch|沙发/, ballroom:/ballroom|宴会厅|舞厅/, gold:/gold|金箔|镀金/,
+  toast:/\btoasts?\b|敬酒|举杯|干杯/, ceiling:/ceiling|上限/, newyear:/new year|新年|元旦/,
   alarm:/alarm|morning|起床/, tax:/tax|税/, midnight:/midnight|午夜/
 };
 
