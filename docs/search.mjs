@@ -1,3 +1,5 @@
+import {conceptual} from "./concepts.mjs";
+
 // The vocabulary is local. Each term points to a set of reviewed record IDs.
 // Use whole English words and longest matching Han phrases, not arbitrary fragments.
 const groups = [
@@ -37,7 +39,9 @@ function index(records) {
   if (indexCache.has(records)) return indexCache.get(records);
   const byTerm = new Map();
   for (const row of records) {
-    for (const topic of [...row.topics.en,...row.topics.zh]) {
+    const tags=[...row.topics.en,...row.topics.zh];
+    if (tags.includes("paper straw")) tags.push("paper");
+    for (const topic of tags) {
       const term = canonical(normalize(topic));
       if (!byTerm.has(term)) byTerm.set(term,new Set());
       byTerm.get(term).add(row.id);
@@ -71,8 +75,8 @@ const constraints = [
   ["platform","Trump White House Archives (NARA)",/\bnara\b|国家档案馆/g]
 ];
 const commonEnglish = /\b(?:a|an|and|about|any|archive|also|related|topic|during|are|at|by|can|could|did|do|does|ever|find|for|from|give|has|have|he|his|i|in|is|it|me|mention(?:ed)?|of|on|or|please|planet|talking|discuss(?:ed|ing)?|policy|policies|reference|presidents?|vice|quote[s]?|quotation[s]?|remarks|said|say|says|show|some|spoke|speech|talk(?:ed)?|tell|that|the|there|to|us|was|what|when|where|which|who|why|with|wrote|you)\b/g;
-const commonChinese = /美国|请问|哪些|有没有|对此|谈论|评价|言论|提起|说了什么|说了些|一段|一下|能否|如何评价|怎么看|如何看待|当时|怎么回事|谈到|提过|提及|相关|有关|评论|问题|这样|这次|内容|说过|提到|谈过|关于|怎么|什么|如何|真实|原话|引言|说法|总统|[还话们对是谁他说过了的吗呢谈在年和有查找请给我讲]/gu;
-// Within these 82 records only Trump speaks as president and only Pence as
+const commonChinese = /美国|请问|哪些|有没有|对此|谈论|评价|言论|提起|说了什么|说了些|一段|一下|能否|如何评价|怎么看|如何看待|当时|怎么回事|谈到|提过|提及|相关|有关|评论|问题|这样|这次|内容|说过|提到|谈过|关于|怎么|什么|如何|真实|原话|引言|说法|总统|[还话们对是谁他说过了的吗呢谈在年和与有查找请给我讲]/gu;
+// Within this reviewed collection only Trump speaks as president and only Pence as
 // vice president. A title limits eligible speakers. It cannot change a byline.
 // Run after platform names such as 总统文献汇编 and before removing filler words.
 const chatTitles = [
@@ -147,6 +151,7 @@ export function search(records,input,filters = {},byTitle=false) {
       (row.topics.en.includes(parsed.rest) || row.topics.zh.includes(parsed.rest) ? 1 : 0);
     ranked.push({row,score});
   }
+  if (!ranked.length) return conceptual(records,pool,parsed.rest,normalize);
   return ranked.sort((a,b) => b.score-a.score).map(hit => hit.row);
 }
 

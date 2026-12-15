@@ -61,6 +61,7 @@ export function reactionTo(text) {
   if (text.length>70) return;
   const plain = text.replace(/^(?:but |so |can you |could you |would you (?:care to )?|mind if i ask |please |请问|可是|所以|那么|(?:你|您)?(?:可以|可否|能否|能不能)|请)/,"")
     .replace(/(?: please|[啊呀吗呢嘛吧呗])$/,"");
+  if (/^(?:(?:do you have |is there )?(?:a second|another|one more)(?: one)?(?: on (?:that|the) (?:same )?topic)?|(?:同一话题|这个话题|类似的)?还(?:能|找得到|能找到|有)(?:找[到出])?(?:另一|第二|别的|其他)(?:个|句|条|例子|说法|的吗)?)$/.test(plain)) return "more";
   return reactions.find(([,pattern])=>pattern.test(text) || pattern.test(plain))?.[0];
 }
 

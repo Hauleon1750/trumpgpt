@@ -11,13 +11,16 @@ const englishRelative=/^(?:(?:show|give|tell|find|quote|cite)(?: me)? )?(?:(?:th
 const requestOnly=/^(?:(?:please|could you|can you|would you) )?(?:give|show|tell|find)(?: me)? (?:a |the |his |your )?(?:actual |original |verified |real |related )?(?:source|quote|citation|words|evidence)(?: for (?:that|this)| please)?$|^(?:你说的是真的|这话是真的|他真(?:的)?这么说过|他是这么说的|这句是真的吗|他真说过这话|能不能给个出处|有出处|求出处|有证据|这是原话|有原文|有原话)[吗呢呀]?$/;
 const proof=/^(?:any (?:proof|evidence)|can you (?:back (?:that|this) up|prove (?:that|it))|(?:where(?:s| is)|what(?:s| is| was)) (?:your |the |that )?(?:source|evidence|citation|proof)(?: (?:for|of) (?:this|that|it))?|did he (?:really |actually )?say it|(?:讲真 |所以 |那 )?(?:有|有没有|能给)(?:原文|原话|出处|证据|来源)[吗么呢]?)$/;
 const attribution=/\b(?:who (?:said|mentioned|wrote|spoke|talked)|(?:fact sheets?|documents?) (?:mention|mentions|say|says)|words (?:from|of)|(?:trump|pence|president|vice president) (?:said|actually said)|mentioned by|quote by)\b|(?:文件|机构文件|声明|情况说明|实录).{0,8}(?:提到|提及|谈|说|写|讲)|(?:总统|特朗普|川普|彭斯|白宫).{0,16}(?:说的|怎么说|提到|提及|谈到|谈过|讲过|讲话|说了|讲了|曾说|说过)/;
+// Anaphoric requests are anchored to the prior turn only when the entire
+// prompt is a request for evidence. A new speaker or subject starts afresh.
+const evidenceFollow=/^(?:(?:can|could|may) (?:i|we) (?:see|read|get|have) (?:his|her|the|their) (?:exact|original|actual) (?:words|wording|text)|where (?:is|was|did) (?:this|that|it) (?:come )?from|(?:这|那)(?:句|话|句话)?是?谁说的|(?:这|那)是谁的(?:原句|原话|话)|(?:能|可以|请|能否)?(?:把)?(?:原文|原话|出处|来源)(?:也)?(?:给我|给我看看|发我|给我看下|贴出来|说一下)|(?:这句|这话|这句话)出自哪里)[呢吗呀么]?$/;
 function wantsSource(text) {
   // Phrases like “open source” and “price quote” aren't requests for evidence.
   const check=text.replace(/\b(?:open source|source code|(?:price|insurance|cost) quotes?|quotation marks?|source of (?:energy|income|power|funding))\b/g," ");
-  return proof.test(text) || attribution.test(text) || requestOnly.test(text) || request.test(check) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
+  return evidenceFollow.test(text) || proof.test(text) || attribution.test(text) || requestOnly.test(text) || request.test(check) || /\b(?:what (?:did|does|has) .{1,32} (?:say|said)|what .{1,30} said about|did .{1,32} (?:say|mention|speak|talk))\b|说过|本人说|(?:彭斯|特朗普|川普|白宫)(?:有没有|真的?)?(?:谈过|提过|提到过)/.test(text) || /^(?:谁说的|这是真的|真有这句话)[啊呢吗呀]?$|^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that)$/.test(text);
 }
 function sourceFollow(text) {
-  return proof.test(text) || requestOnly.test(text) || relative.test(text) || englishRelative.test(text) ||
+  return evidenceFollow.test(text) || proof.test(text) || requestOnly.test(text) || relative.test(text) || englishRelative.test(text) ||
     /^(?:那他|他|这话他|这句话他|他当时)?(?:真的?说过|原话是|说过)(?:这个|这话|这句话|什么)?(?:吗|呢)?$/.test(text) ||
     /^(?:did he (?:really |actually )?say (?:that|this)|who said (?:that|this|it)|what did he (?:actually |really )?say|is that a real quote|cite that|what(?:s| is| was| were) (?:the|your|his) (?:original |actual |exact )?(?:source|words|quote))$/.test(text);
 }
@@ -31,7 +34,7 @@ export function subjectText(text) {
     .replace(/\b(?:words from|words of|anything about)\b/gi," ")
     .replace(/不认输/g,"不肯认输")
     .replace(/\bwhite house (?:documents?|files?)\b/gi,"White House institutional")
-    .replace(/^(?:你对|您对|好吧|那好|那么|请问|请说说|说说|谈谈|请聊聊|聊聊|那就|换个话题|well\b|ok(?:ay)?\b|how about\b|so\b)[,，。! ]*/iu,"")
+    .replace(/^(?:你对|您对|好吧|那好|那么|请问|请说说|说说|谈谈|请聊聊|聊聊|那就|换个(?:话题|问题)|switch(?:ing)? to\b|well\b|ok(?:ay)?\b|how about\b|so\b)[,，。! ]*/iu,"")
     .replace(/\b(?:were|was|actually|really|original (?:quote|words|text)|exact (?:quote|words)|verbatim|verified quotes?|citations?|sources?|fact check)\b/gi," ")
     .replace(/(?:原话|原文|原句|出处|查证|核实|引语|引用|来源|真的?说过|本人|真实引言|真实言论|真实讲话|一[条句]引言|来一[条句]|帮我|给出|帮忙|一[条句]|摘录|怎么样|怎么看待|怎么看|能说说)/gu," ")
     .replace(/(?:那|这)(?:一)?段|回忆(?:起)?|(?:文件|声明|情况说明)[里内]/gu,word=>word.endsWith("里") || word.endsWith("内") ? word.slice(0,-1) : " ")
