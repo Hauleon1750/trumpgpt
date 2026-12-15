@@ -21,6 +21,7 @@
   <div class="archive-controls">
     <nav aria-label="Archives / 档案馆">
       <a href="#browse" id="browse-tab" data-zh="馆藏">Browse</a>
+      <a href="#highlights" id="highlights-tab" data-zh="精选">Picks</a>
       <a href="#ask" id="ask-tab" data-zh="引言问答">Ask</a>
       <a href="#saved" id="saved-tab" data-zh="收藏">Saved</a>
       <a href="#dispatch" id="dispatch-tab" data-zh="官方动态">X feed</a>
@@ -32,6 +33,23 @@
   <p id="catalog-status" role="status"></p>
   <div class="columns">
    <div class="collection">
+    <section id="highlights" aria-labelledby="pick-title" hidden>
+      <h2 id="pick-title" data-zh="总统名场面">Presidential Highlights</h2>
+      <div class="deck-fields">
+        <label><span class="sr" data-zh="浏览范围">Selection</span><select id="pick-scope"></select></label>
+        <label><span class="sr" data-zh="年份">Year</span><select id="pick-year"></select></label>
+        <label><span class="sr" data-zh="主题">Topic</span><select id="pick-section"></select></label>
+      </div>
+      <div class="deck-nav">
+        <button id="pick-prev" type="button">←</button>
+        <output id="pick-position" aria-live="polite"></output>
+        <button id="pick-next" type="button">→</button>
+        <button id="pick-random" type="button" data-zh="随机一条">Shuffle</button>
+      </div>
+      <div id="pick-card"></div>
+      <div id="pick-related"></div>
+    </section>
+    <div id="catalogue">
     <div class="catalog-tools">
       <h2 id="ask-heading" data-zh="真实引言问答" hidden>Ask the archive</h2>
       <div id="searchbar">
@@ -63,6 +81,7 @@
         <div class="query-row"><textarea id="query" rows="2" maxlength="1000" required></textarea><button id="find" data-zh="查询">Look up</button></div></form>
       <div id="suggestions"></div>
     </section>
+    </div>
    </div>
    <aside>
     <section class="index">

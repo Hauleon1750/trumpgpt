@@ -2,6 +2,7 @@ import {preferredLanguage} from "./locale.mjs";
 import {loadCollection, search, sections, speakers, kinds, platforms} from "./archive-data.mjs";
 import {conversation,filterRecords} from "./search.mjs";
 import {citation,wording,copyText} from "./citation.mjs";
+import {deck,pickNext,related} from "./highlights.mjs";
 
 const $ = id => document.getElementById(id);
 const labels = Array.from(document.querySelectorAll("[data-zh]"), el => [el,el.textContent,el.dataset.zh]);
@@ -18,6 +19,8 @@ const turns = [];
 const filters = {year:"",section:"",speaker:"",platform:"",kind:""};
 const isAsk = () => location.hash === "#ask";
 const savedOnly = () => location.hash === "#saved";
+const featured = () => location.hash === "#highlights";
+const selection = {scope:"picks",year:"",section:"",id:""};
 const say = (en,zh) => wording(language,en,zh," / ");
 
 function node(tag, className, text) {
@@ -70,7 +73,17 @@ function bookmark(id) {
   return btn;
 }
 
-function card(r) {
+function copyButton(r,lang,cls,en,zh) {
+  const button = action(cls,en,zh,async () => {
+    const label = wording(lang,"TrumpGPT · Unofficial AI Satire · Archive","TrumpGPT · 非官方 AI 讽刺项目 · 档案馆"," / ");
+    if (await copyText(label + "\n\n" + citation(r,lang),say("Copy excerpt","复制引文"))) {
+      localize(button,"Copied","已复制");
+      setTimeout(() => localize(button,en,zh),1700);
+    }
+  });
+  return button;
+}
+function card(r,full=false) {
   const article = node("article","archive-card");
   article.dataset.id = r.id;
   const top = node("div","card-top");
@@ -98,17 +111,91 @@ function card(r) {
   link.href = r.source;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  const copy = action("copy","Copy","复制",async () => {
-    const text = say("TrumpGPT · Unofficial AI Satire · Archive","TrumpGPT · 非官方 AI 讽刺项目 · 档案馆");
-    if (await copyText(text + "\n\n" + citation(r,language),say("Copy excerpt","复制引文"))) {
-      localize(copy,"Copied","已复制");
-      setTimeout(() => localize(copy,"Copy","复制"),1800);
-    }
-  });
   const bottom = node("div","card-links");
-  bottom.append(link,copy);
+  bottom.append(link);
+  if (!full) bottom.append(copyButton(r,language,"copy","Copy","复制"));
   article.append(byline,localize(node("p","context"),r.context.en,r.context.zh),bottom);
+  if (full) {
+    const tools=node("div","excerpt-actions");
+    tools.append(copyButton(r,"en","copy-en","Copy EN","复制原文"),
+      copyButton(r,"zh","copy-zh","Copy ZH","复制译文"),
+      copyButton(r,"both","copy-both","Both + source","双语及出处"));
+    article.append(tools);
+  }
   return article;
+}
+
+function renderHighlights() {
+  const pool=deck(records,selection);
+  const item=pool.find(r=>r.id===selection.id) || pool[0];
+  selection.id=item?.id || "";
+  $("pick-position").textContent=String(pool.indexOf(item)+1).padStart(2,"0")+" / "+String(pool.length).padStart(2,"0");
+  $("pick-prev").setAttribute("aria-label",say("Previous excerpt","上一条"));
+  $("pick-next").setAttribute("aria-label",say("Next excerpt","下一条"));
+  for (const button of document.querySelectorAll(".deck-nav button")) button.disabled=pool.length<2;
+  const group=$("pick-related");
+  group.replaceChildren();
+  const spot=$("pick-card");
+  spot.replaceChildren();
+  if (!item) {
+    if (status==="ready") spot.append(empty(),action("reset-picks","Clear selection","清除筛选",()=>{
+      Object.assign(selection,{scope:"all",year:"",section:"",id:""});
+      renderDeckFilters();
+      renderHighlights();
+    }));
+    return;
+  }
+  spot.append(card(item,true));
+  const others=related(records,item);
+  if (others.length) group.append(localize(node("h3"),"Related reading","延伸阅读"));
+  for (const other of others) {
+    const details=node("details");
+    const title=node("summary");
+    const label=other.source===item.source ? ["Same document","同一文献"] : sections[other.section];
+    title.append(node("time","",other.date),node("span","",say(...label)),
+      node("b","",say(other.speaker,speakers[other.speaker])));
+    details.append(title);
+    details.ontoggle=()=>{
+      if (details.open && !details.querySelector("article")) details.append(card(other,true));
+    };
+    group.append(details);
+  }
+}
+function renderDeckFilters() {
+  const years=[...new Set(records.map(r=>r.date.slice(0,4)))].sort().reverse();
+  const fields={
+    scope:[["picks","Picks","精选"],["all","All","全部"]],
+    year:[["","Year","年份"],...years.map(y=>[y,y])],
+    section:[["","Topic","主题"],...Object.entries(sections).map(([key,pair])=>[key,...pair])]
+  };
+  for (const [field,options] of Object.entries(fields)) {
+    const input=$("pick-"+field);
+    input.replaceChildren(...options.map(([key,en,zh])=>new Option(zh ? wording(language,en,zh," ") : en,key)));
+    input.value=selection[field];
+    // Native menus retain their full, zoom-safe font. The visible caption can
+    // wrap instead of clipping bilingual option names on a 320 px screen.
+    const caption=input.parentElement.querySelector(".deck-label") || node("span","deck-label");
+    caption.setAttribute("aria-hidden","true");
+    input.before(caption);
+    const showValue=()=>{
+      const [,en,zh]=options[input.selectedIndex];
+      if (zh) localize(caption,en,zh);
+      else caption.textContent=en;
+    };
+    showValue();
+    input.onchange=()=>{
+      selection[field]=input.value;
+      selection.id="";
+      showValue();
+      renderHighlights();
+    };
+  }
+}
+for(const [name,direction] of [["prev",-1],["next",1],["random",0]]) {
+  $("pick-"+name).onclick=()=>{
+    selection.id=pickNext(deck(records,selection),selection.id,direction)?.id;
+    renderHighlights();
+  };
 }
 
 function available() {
@@ -141,6 +228,14 @@ function suggestions(inAsk) {
 }
 
 function renderResults() {
+  if (featured()) {
+    $("results").replaceChildren();
+    renderDeckFilters();
+    renderHighlights();
+    return;
+  }
+  $("pick-card").replaceChildren();
+  $("pick-related").replaceChildren();
   const hits = available();
   const pick = hits.find(row => row.id === randomId);
   const filtered = $("search").value.trim() || Object.values(filters).some(Boolean);
@@ -150,7 +245,7 @@ function renderResults() {
   $("count").textContent = status === "ready" ? String(hits.length).padStart(2,"0") : "";
   $("random").disabled = !hits.length;
   localize($("random"),pick ? "Show list" : "Shuffle",pick ? "返回列表" : "随机一条");
-  $("results").replaceChildren(...(pick ? [pick] : hits.slice(0,limit)).map(card));
+  $("results").replaceChildren(...(pick ? [pick] : hits.slice(0,limit)).map(r=>card(r)));
   $("more").hidden = !!pick || hits.length <= limit;
   if (!hits.length && status === "ready") {
     if (savedOnly() && !filtered) $("results").append(localize(node("p","empty"),"Tap a bookmark to save an excerpt on this device.","点按引文右上角的书签，即可收藏到本机。"));
@@ -302,7 +397,9 @@ function render() {
 }
 
 function showPanel() {
-  const active = isAsk() ? "ask" : savedOnly() ? "saved" : location.hash === "#dispatch" ? "dispatch" : "browse";
+  const active = featured() ? "highlights" : isAsk() ? "ask" : savedOnly() ? "saved" : location.hash === "#dispatch" ? "dispatch" : "browse";
+  $("catalogue").hidden=featured();
+  $("highlights").hidden=!featured();
   $("ask-heading").hidden = $("ask").hidden = !isAsk();
   $("searchbar").hidden = $("browse").hidden = isAsk();
   $("dispatch").hidden = isAsk();
