@@ -152,7 +152,10 @@ export function search(records,input,filters = {},byTitle=false) {
     ranked.push({row,score});
   }
   if (!ranked.length) return conceptual(records,pool,parsed.rest,normalize);
-  return ranked.sort((a,b) => b.score-a.score).map(hit => hit.row);
+  // Keep the earlier answer on a tie even in the newest-first view.
+  // Pure filtering retains the order selected in the archive.
+  return ranked.sort((a,b) => b.score-a.score ||
+    (filterOnly ? 0 : a.row.verification.checked.localeCompare(b.row.verification.checked))).map(hit => hit.row);
 }
 
 const again = /^(?:(?:请问|请|那)?(?:还?有没?有|还有|再来|换|再给我|更多|其他|别的|类似|再找)(?:其他|别的|类似|相似|相关|更多|言论|一[句条个]|的|话|说法|引言|原话|例子|吗|呢|么|一些)*|(?:any |show |give me |anything )?(?:more|another|another one|others|anything else|similar quotes)(?: like (?:that|this)| please)?)$/;

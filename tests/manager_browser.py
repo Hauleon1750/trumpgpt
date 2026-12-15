@@ -29,9 +29,9 @@ def init(browser,url,path='manager.html',script=''):
     return ctx,page,errors
 
 
-def opened(page):
+def opened(page, count=len(CATALOG)):
     expect(page.locator('#new')).to_be_enabled()
-    expect(page.locator('#published')).to_contain_text(str(len(CATALOG)))
+    expect(page.locator('#published')).to_contain_text(str(count))
 
 
 def read_db(page):

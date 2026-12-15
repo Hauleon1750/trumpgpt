@@ -50,11 +50,15 @@ test("all complete original excerpts and translations resolve back to the same I
 test("filters intersect speaker, section, type, year, platform and exclude conflicting questions",() => {
   const filters = {speaker:"Mike Pence",section:"space",kind:"speech",year:"2020",platform:"Trump White House Archives (NARA)"};
   const selected = filterRecords(records,filters);
-  assert.equal(selected.length,3);
+  assert.equal(filterRecords(records.slice(0,82),filters).length,3);
+  const expected=new Set(["2020-vacuum","2020-apollo","2020-hello-space",
+    "2020-flight-birthday","2020-entire-branch","2020-commercial-rocket"]);
+  assert.deepEqual(new Set(selected.map(r=>r.id)),expected);
   assert.ok(selected.every(r => r.speaker === "Mike Pence"));
   assert.deepEqual(search(records,"Trump space",filters),[]);
   assert.deepEqual(search(records,"Apollo",{...filters,platform:"WhiteHouse.gov"}),[]);
-  assert.equal(search(records,"2020 讲话实录 彭斯").length,3);
+  assert.equal(search(records.slice(0,82),"2020 讲话实录 彭斯").length,3);
+  assert.deepEqual(new Set(search(records,"2020 讲话实录 彭斯").map(r=>r.id)),expected);
 });
 test("follow-ups exhaust only matching records and reset after a miss",() => {
   const ask = conversation(records);

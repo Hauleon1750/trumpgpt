@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
-from archive_browser import ROOT, disconnect
+from archive_browser import ROOT, disconnect, CATALOG
 from collection_browser import directory, PACK, VIDEO
 from manager_browser import run, init, expect, opened, confirm, NOTE, PNG
 from conversation_browser import ready, send, opted, read
@@ -85,7 +85,7 @@ def cycle(browser,url,server):
     p.evaluate("caches.open('other-test-cache')")
     assert any(k.endswith(':v1.5.0') for k in p.evaluate('caches.keys()'))
     p.goto(url+'manager.html#collect')
-    opened(p)
+    opened(p,82)
     directory(p,PACK)
     loc('.mark').click()
     expect(loc('.mark')).to_have_attribute('aria-pressed','true')
@@ -110,7 +110,7 @@ def cycle(browser,url,server):
         # Re-selecting an identical fragment in Chromium does not navigate.
         response=p.reload() if step==1 else p.goto(url+'manager.html#collect')
         assert response.from_service_worker
-        opened(p)
+        opened(p,82 if step==2 else len(CATALOG))
         expect(loc('.mark')).to_have_attribute('aria-pressed','true')
         assert snapshot(p)==before, (step,'candidate, photo, backup or local preferences changed')
         assert p.goto(url).from_service_worker

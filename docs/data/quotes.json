@@ -4072,6 +4072,878 @@
         "status": "verified",
         "checked": "2026-12-15"
       }
+    },
+    {
+      "id": "2026-bigger-engine",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600664/html/DCPD-202600664.htm",
+      "english": "I said: \"I don't care. I couldn't care less.\" They put in a bigger engine, right?",
+      "translation": "我说：“我不在乎。一点儿都不在乎。”他们装个更大的发动机，不就行了？",
+      "date": "2026-10-01",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks on the National Economy in Denton, Texas",
+        "zh": "在得克萨斯州登顿市就国民经济发表的讲话"
+      },
+      "context": {
+        "en": "At the Peterbilt plant, Trump recalled his response to a comment about the aerodynamics of a truck design he liked.",
+        "zh": "在彼得比尔特工厂，特朗普谈起自己喜欢的卡车造型，回忆别人质疑它的空气动力学表现时，他是怎么回答的。"
+      },
+      "topics": {
+        "en": [
+          "truck",
+          "engine",
+          "shape",
+          "aerodynamics",
+          "peterbilt"
+        ],
+        "zh": [
+          "卡车",
+          "发动机",
+          "造型",
+          "空气动力学",
+          "彼得比尔特"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-truck-demand",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600664/html/DCPD-202600664.htm",
+      "english": "They sell them faster than they can make them, if you can believe it.",
+      "translation": "你信不信，他们卖车的速度比造车还快。",
+      "date": "2026-10-01",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks on the National Economy in Denton, Texas",
+        "zh": "在得克萨斯州登顿市就国民经济发表的讲话"
+      },
+      "context": {
+        "en": "Trump was praising demand for Peterbilt trucks at a Texas plant. This is his description of the pace of sales.",
+        "zh": "特朗普在得克萨斯州的一家工厂称赞彼得比尔特卡车销路好。这是他对销售速度的形容。"
+      },
+      "topics": {
+        "en": [
+          "trucks",
+          "sales",
+          "factory",
+          "demand",
+          "texas"
+        ],
+        "zh": [
+          "卡车",
+          "销量",
+          "工厂",
+          "需求",
+          "得克萨斯"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-beast-travel",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600665/html/DCPD-202600665.htm",
+      "english": "I said, \"How fast does the Beast travel?\"",
+      "translation": "我说：“‘野兽’能跑多快？”",
+      "date": "2026-10-01",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks in Durant, Oklahoma",
+        "zh": "在俄克拉何马州杜兰特市的讲话"
+      },
+      "context": {
+        "en": "In Durant, Trump recounted being told that bad weather meant a long drive. “The Beast” is the nickname of the presidential limousine.",
+        "zh": "特朗普在杜兰特回忆，有人告诉他天气恶劣，可能得坐很久的车。“野兽”是总统座车的昵称。"
+      },
+      "topics": {
+        "en": [
+          "limousine",
+          "beast",
+          "drive",
+          "weather",
+          "oklahoma"
+        ],
+        "zh": [
+          "总统座车",
+          "野兽",
+          "车程",
+          "天气",
+          "俄克拉何马"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-fifth-favorite",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600665/html/DCPD-202600665.htm",
+      "english": "So now I make \"tariff\" the fifth-favorite word, and now I have no problem.",
+      "translation": "所以我现在说，“关税”是我第五喜欢的词，这下没问题了。",
+      "date": "2026-10-01",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Remarks in Durant, Oklahoma",
+        "zh": "在俄克拉何马州杜兰特市的讲话"
+      },
+      "context": {
+        "en": "Trump said calling “tariff” his favorite word drew questions about God, his wife, family and religion. He then revised the ranking.",
+        "zh": "特朗普说，他把“关税”称为最喜欢的词，就有人追问那上帝、妻子、家庭和宗教呢。于是他给这个词重新排了名。"
+      },
+      "topics": {
+        "en": [
+          "tariff",
+          "tariffs",
+          "ranking",
+          "favorite word"
+        ],
+        "zh": [
+          "关税",
+          "排名",
+          "最喜欢的词"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-steel-lifter",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600717/html/DCPD-202600717.htm",
+      "english": "It lifts the biggest steel, and that's as big as it gets. That's something, huh?",
+      "translation": "它吊得起最大的钢材，再大也大不过这个了。了不得吧？",
+      "date": "2026-10-16",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Prior to Departure for Dalton, Georgia",
+        "zh": "启程前往佐治亚州道尔顿市前的讲话及答记者问"
+      },
+      "context": {
+        "en": "On the South Lawn, Trump pointed to a crane lifting beams for a column-free span. He was describing the equipment to reporters.",
+        "zh": "在白宫南草坪，特朗普指着为无柱大跨度结构吊装钢梁的起重机，向记者形容这台设备。"
+      },
+      "topics": {
+        "en": [
+          "crane",
+          "steel",
+          "beams",
+          "construction",
+          "south lawn",
+          "at the white house"
+        ],
+        "zh": [
+          "起重机",
+          "钢梁",
+          "钢材",
+          "施工",
+          "南草坪",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-in-that-car",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600717/html/DCPD-202600717.htm",
+      "english": "I don't know from a standpoint whether or not you're going to see me in that car, but it's pretty impressive.",
+      "translation": "至于你们会不会看到我坐进那辆车，我也说不准，不过它确实挺让人印象深刻的。",
+      "date": "2026-10-16",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Prior to Departure for Dalton, Georgia",
+        "zh": "启程前往佐治亚州道尔顿市前的讲话及答记者问"
+      },
+      "context": {
+        "en": "A reporter asked about the Tesla Roadster demonstration. Trump praised what he saw without committing to a ride.",
+        "zh": "记者问起特斯拉 Roadster 的演示。特朗普表示赞赏，但没有说自己一定会坐上去。"
+      },
+      "topics": {
+        "en": [
+          "tesla",
+          "roadster",
+          "car",
+          "demonstration",
+          "at the white house"
+        ],
+        "zh": [
+          "特斯拉",
+          "跑车",
+          "汽车",
+          "演示",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-ballroom-budget",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600717/html/DCPD-202600717.htm",
+      "english": "No, I haven't said, because when they run out, I'll be there. Okay? But we're, right now, right on budget.",
+      "translation": "没有，我还没说，因为等他们的钱用完了，我就会出面。好吗？不过眼下，我们正好在预算之内。",
+      "date": "2026-10-16",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "presidency",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Prior to Departure for Dalton, Georgia",
+        "zh": "启程前往佐治亚州道尔顿市前的讲话及答记者问"
+      },
+      "context": {
+        "en": "Asked how much of his own money he planned to put into the ballroom, Trump gave no figure. This is his account of the budget at the time.",
+        "zh": "记者追问他本人打算为宴会厅出多少钱，特朗普没有报出数字。对预算进度的描述来自他当时的回答。"
+      },
+      "topics": {
+        "en": [
+          "ballroom",
+          "budget",
+          "funding",
+          "donors",
+          "at the white house"
+        ],
+        "zh": [
+          "宴会厅",
+          "预算",
+          "出资",
+          "捐款人",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-quick-questions",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600735/html/DCPD-202600735.htm",
+      "english": "And do you have any quick questions? Go ahead.",
+      "translation": "还有什么简短的问题吗？请问吧。",
+      "date": "2026-10-21",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks in an Exchange With Reporters Prior to Departure for Pendleton, South Carolina",
+        "zh": "启程前往南卡罗来纳州彭德尔顿前答记者问"
+      },
+      "context": {
+        "en": "Trump invited questions before leaving the White House. The transcript immediately notes that several reporters began speaking at once.",
+        "zh": "特朗普离开白宫前请记者提问。紧接着，实录注明好几位记者同时开了口。"
+      },
+      "topics": {
+        "en": [
+          "questions",
+          "reporters",
+          "quick",
+          "south lawn",
+          "at the white house"
+        ],
+        "zh": [
+          "提问",
+          "记者",
+          "简短",
+          "南草坪",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-boxing-odds",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600737/html/DCPD-202600737.htm",
+      "english": "Do you think I could take him in a fight? I don't know.",
+      "translation": "你们觉得我跟他打一场，能打得过他吗？我可不知道。",
+      "date": "2026-10-21",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Upon Arrival at Joint Base Andrews, Maryland",
+        "zh": "抵达马里兰州安德鲁斯联合基地时的讲话及答记者问"
+      },
+      "context": {
+        "en": "On the tarmac at Joint Base Andrews, Trump had just introduced former boxing champion Evander Holyfield. This was a hypothetical question.",
+        "zh": "在安德鲁斯联合基地的停机坪上，特朗普刚刚介绍完前拳王埃文德·霍利菲尔德，随口提了这个假设性问题。"
+      },
+      "topics": {
+        "en": [
+          "boxing",
+          "holyfield",
+          "champion",
+          "sport"
+        ],
+        "zh": [
+          "拳击",
+          "霍利菲尔德",
+          "拳王",
+          "体育"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-light-in-my-face",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600737/html/DCPD-202600737.htm",
+      "english": "Why don't you take that light out of my face?",
+      "translation": "能不能别让那盏灯直照着我的脸？",
+      "date": "2026-10-21",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks and an Exchange With Reporters Upon Arrival at Joint Base Andrews, Maryland",
+        "zh": "抵达马里兰州安德鲁斯联合基地时的讲话及答记者问"
+      },
+      "context": {
+        "en": "Trump interrupted his answer on the tarmac to comment on a light. A reporter apologized in the next line of the transcript.",
+        "zh": "特朗普在停机坪上答到一半，转而说起照在脸上的灯。实录下一行是一名记者的道歉。"
+      },
+      "topics": {
+        "en": [
+          "light",
+          "lighting",
+          "reporters",
+          "interruption"
+        ],
+        "zh": [
+          "灯光",
+          "照明",
+          "记者",
+          "打断"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2026-where-from",
+      "source": "https://www.govinfo.gov/content/pkg/DCPD-202600738/html/DCPD-202600738.htm",
+      "english": "Where do you get that idea?",
+      "translation": "你这想法是从哪儿来的？",
+      "date": "2026-10-22",
+      "speaker": "Donald J. Trump",
+      "publisher": "Office of the Federal Register (NARA)",
+      "platform": "GovInfo (GPO)",
+      "kind": "speech",
+      "section": "media",
+      "document": {
+        "en": "Remarks in an Exchange With Reporters Prior to Departure for Sioux City, Iowa",
+        "zh": "启程前往艾奥瓦州苏城前答记者问"
+      },
+      "context": {
+        "en": "A reporter proposed a condition for a possible 2028 endorsement. Trump challenged the premise and later said it was a long way off.",
+        "zh": "记者为一次可能的 2028 年大选背书设想了条件。特朗普反问依据何在，随后说时间还早。这句话本身没有作出背书。"
+      },
+      "topics": {
+        "en": [
+          "question",
+          "premise",
+          "interview",
+          "endorsement",
+          "at the white house"
+        ],
+        "zh": [
+          "反问",
+          "前提",
+          "采访",
+          "背书",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2017-tough-cookie",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony/",
+      "english": "He refused. He was a tough cookie.",
+      "translation": "他拒绝了。他这个人可够硬的。",
+      "date": "2017-11-21",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "tradition",
+      "document": {
+        "en": "2017 Thanksgiving turkey pardon",
+        "zh": "2017 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "At the turkey pardon, Trump was telling his version of Harry Truman's response to a turkey presentation. “He” refers to Truman.",
+        "zh": "在火鸡赦免仪式上，特朗普按自己的讲法描述哈里·杜鲁门当年收到火鸡后的反应。“他”指杜鲁门。"
+      },
+      "topics": {
+        "en": [
+          "turkey",
+          "truman",
+          "cookie",
+          "pardon",
+          "thanksgiving",
+          "at the white house"
+        ],
+        "zh": [
+          "火鸡",
+          "杜鲁门",
+          "硬汉",
+          "赦免",
+          "感恩节",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2018-sorry-carrots",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-2/",
+      "english": "Carrots, I’m sorry to tell you, the result did not change.",
+      "translation": "“胡萝卜”，很遗憾地告诉你，结果没有变。",
+      "date": "2018-11-20",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "tradition",
+      "document": {
+        "en": "2018 Thanksgiving turkey pardon",
+        "zh": "2018 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Trump addressed the turkey named Carrots after describing its mock challenge to the White House website vote between two birds.",
+        "zh": "特朗普先打趣说，名叫“胡萝卜”的火鸡不服白宫网站上两只火鸡的票选结果，接着对它宣布这句话。"
+      },
+      "topics": {
+        "en": [
+          "carrots",
+          "turkey",
+          "result",
+          "thanksgiving",
+          "at the white house"
+        ],
+        "zh": [
+          "胡萝卜",
+          "火鸡",
+          "结果",
+          "感恩节",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2018-ninth-circuit",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-2/",
+      "english": "Unfortunately, I can’t guarantee that your pardons won’t be enjoined by the Ninth Circuit.",
+      "translation": "可惜，我不能保证第九巡回上诉法院不会下令叫停对你们的赦免。",
+      "date": "2018-11-20",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "tradition",
+      "document": {
+        "en": "2018 Thanksgiving turkey pardon",
+        "zh": "2018 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Trump joked about the pardons of the turkeys Peas and Carrots. He was not reporting a court decision.",
+        "zh": "特朗普拿“豌豆”和“胡萝卜”两只火鸡的赦免开玩笑，并未宣布任何法院裁定。"
+      },
+      "topics": {
+        "en": [
+          "ninth circuit",
+          "court",
+          "pardons",
+          "turkey",
+          "at the white house"
+        ],
+        "zh": [
+          "第九巡回上诉法院",
+          "法院",
+          "赦免",
+          "火鸡",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2019-escaped-bird",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-3/",
+      "english": "Uh oh, that looks like a dangerous bird.",
+      "translation": "哎哟，这只鸟看起来可不好惹。",
+      "date": "2019-11-26",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "tradition",
+      "document": {
+        "en": "2019 Thanksgiving turkey pardon",
+        "zh": "2019 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "As he turned to Butter for the ceremonial pardon, Trump reacted to the turkey's movement. His next words were that it had escaped.",
+        "zh": "特朗普转向名叫“黄油”的火鸡，准备按惯例赦免它时，对它的动静作了这番反应。紧接着他说它跑掉了。"
+      },
+      "topics": {
+        "en": [
+          "butter",
+          "turkey",
+          "escape",
+          "thanksgiving",
+          "at the white house"
+        ],
+        "zh": [
+          "黄油",
+          "火鸡",
+          "逃跑",
+          "感恩节",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2020-thanks-corn",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-national-thanksgiving-turkey-pardoning-ceremony-112420/",
+      "english": "Thank you, Corn. What a bird.",
+      "translation": "谢谢你，“玉米”。好一只鸟！",
+      "date": "2020-11-24",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "tradition",
+      "document": {
+        "en": "2020 Thanksgiving turkey pardon",
+        "zh": "2020 年感恩节火鸡赦免仪式"
+      },
+      "context": {
+        "en": "Trump had just granted a pardon to Corn, one of the two Thanksgiving turkeys from Iowa. He was addressing the bird.",
+        "zh": "特朗普刚宣布赦免来自艾奥瓦州的两只感恩节火鸡之一“玉米”。他说话的对象是那只火鸡。"
+      },
+      "topics": {
+        "en": [
+          "corn",
+          "turkey",
+          "pardon",
+          "thanks",
+          "at the white house"
+        ],
+        "zh": [
+          "玉米",
+          "火鸡",
+          "赦免",
+          "道谢",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2020-hot-coach",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-presentation-presidential-medal-freedom-lou-holtz/",
+      "english": "He was a hot coach. Nothing like being hot, right?",
+      "translation": "他当时可是个炙手可热的教练。炙手可热的感觉最好了，对吧？",
+      "date": "2020-12-03",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Medal of Freedom for Lou Holtz",
+        "zh": "向卢·霍尔茨颁授总统自由勋章"
+      },
+      "context": {
+        "en": "Presenting Lou Holtz with the Medal of Freedom, Trump recalled how many schools wanted him as their football coach.",
+        "zh": "特朗普向卢·霍尔茨颁授总统自由勋章时，回忆当年许多学校都争着请他去当橄榄球教练。"
+      },
+      "topics": {
+        "en": [
+          "holtz",
+          "coach",
+          "football",
+          "schools",
+          "hot",
+          "at the white house"
+        ],
+        "zh": [
+          "霍尔茨",
+          "教练",
+          "橄榄球",
+          "学校",
+          "抢手",
+          "在白宫"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2020-flight-birthday",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-space-forces-1st-birthday-celebration/",
+      "english": "You know, yesterday marked the birthday of flight.",
+      "translation": "你们知道吗，昨天是飞行的生日。",
+      "date": "2020-12-18",
+      "speaker": "Mike Pence",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "space",
+      "document": {
+        "en": "First anniversary of the Space Force",
+        "zh": "太空军成立一周年纪念活动"
+      },
+      "context": {
+        "en": "Vice President Pence was speaking on December 18. He went on to recall the Wright brothers’ 1903 flight near Kitty Hawk.",
+        "zh": "副总统彭斯于 12 月 18 日发表讲话，接着追忆莱特兄弟 1903 年在基蒂霍克附近的飞行。"
+      },
+      "topics": {
+        "en": [
+          "aviation",
+          "flight",
+          "birthday",
+          "wright brothers"
+        ],
+        "zh": [
+          "航空",
+          "飞行",
+          "生日",
+          "莱特兄弟"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2020-entire-branch",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-space-forces-1st-birthday-celebration/",
+      "english": "In April, those two men were literally the entire United States Space Force.",
+      "translation": "四月份那会儿，那两个人还真就是整个美国太空军。",
+      "date": "2020-12-18",
+      "speaker": "Mike Pence",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "space",
+      "document": {
+        "en": "First anniversary of the Space Force",
+        "zh": "太空军成立一周年纪念活动"
+      },
+      "context": {
+        "en": "At the service's first anniversary, Pence had just named Jay Raymond and Roger Towberman. He contrasted that April with the much larger group in December.",
+        "zh": "在太空军成立一周年的庆典上，彭斯刚刚提到杰伊·雷蒙德和罗杰·陶伯曼。他用四月的情形对照十二月已经壮大的队伍。"
+      },
+      "topics": {
+        "en": [
+          "anniversary",
+          "space force",
+          "april",
+          "raymond",
+          "towberman"
+        ],
+        "zh": [
+          "周年",
+          "太空军",
+          "四月",
+          "雷蒙德",
+          "陶伯曼"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2020-commercial-rocket",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-vice-president-pence-kennedy-space-center-cape-canaveral-fl/",
+      "english": "But for the first time in our history, our astronauts have taken to the skies on a commercial rocket built by America’s private sector.",
+      "translation": "但在我们的历史上，宇航员乘坐美国私营企业制造的商业火箭飞上天空，这还是头一次。",
+      "date": "2020-05-30",
+      "speaker": "Mike Pence",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "space",
+      "document": {
+        "en": "Pence at Kennedy Space Center",
+        "zh": "彭斯在肯尼迪航天中心的讲话"
+      },
+      "context": {
+        "en": "At Kennedy Space Center after a crewed launch, Vice President Pence credited private industry and then thanked the SpaceX team.",
+        "zh": "在一次载人发射后，副总统彭斯在肯尼迪航天中心谈到私营企业的贡献，随后向 SpaceX 团队致谢。"
+      },
+      "topics": {
+        "en": [
+          "commercial rocket",
+          "rocket",
+          "spacex",
+          "astronauts",
+          "launch"
+        ],
+        "zh": [
+          "商业火箭",
+          "火箭",
+          "宇航员",
+          "载人发射"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2018-fred-smith",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-dinner-business-leaders/",
+      "english": "Fred Smith, I know very well — but I also read about you, Fred.",
+      "translation": "弗雷德·史密斯，我熟得很——不过弗雷德，我也读到过关于你的报道。",
+      "date": "2018-08-08",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "economy",
+      "document": {
+        "en": "Dinner with business leaders",
+        "zh": "与商界领袖共进晚餐前的讲话"
+      },
+      "context": {
+        "en": "At a business dinner in Bedminster, Trump said he knew some guests and knew others from magazine covers. Fred Smith, he suggested, fit both categories.",
+        "zh": "在贝德明斯特的商界晚宴上，特朗普先说有些来宾他认识，另一些他只在杂志封面上见过。说到弗雷德·史密斯，他把两类都用上了。"
+      },
+      "topics": {
+        "en": [
+          "fred smith",
+          "magazines",
+          "business",
+          "dinner"
+        ],
+        "zh": [
+          "弗雷德史密斯",
+          "杂志",
+          "商界",
+          "晚宴"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
+    },
+    {
+      "id": "2018-powerful-woman",
+      "source": "https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-dinner-business-leaders/",
+      "english": "And maybe I’m going to ask a very powerful woman — she’s always at the top of the “Most Powerful Women in the World” — and, no, Melania, I’m not talking about you.",
+      "translation": "我也许该请一位很有影响力的女性说几句——她总在“全球最具影响力女性”榜上名列前茅——不，梅拉尼娅，我说的不是你。",
+      "date": "2018-08-08",
+      "speaker": "Donald J. Trump",
+      "publisher": "The White House",
+      "platform": "Trump White House Archives (NARA)",
+      "kind": "speech",
+      "section": "life",
+      "document": {
+        "en": "Dinner with business leaders",
+        "zh": "与商界领袖共进晚餐前的讲话"
+      },
+      "context": {
+        "en": "Trump turned to the first lady in the middle of introducing the executive he praised for running Pepsi. He then invited guests to speak.",
+        "zh": "特朗普正要介绍一位他称赞其把百事经营得很好的企业高管，中途对第一夫人插了这句话。随后他邀请来宾发言。"
+      },
+      "topics": {
+        "en": [
+          "melania",
+          "pepsi",
+          "business",
+          "women"
+        ],
+        "zh": [
+          "梅拉尼娅",
+          "百事",
+          "商界",
+          "女性"
+        ]
+      },
+      "verification": {
+        "status": "verified",
+        "checked": "2026-12-15"
+      }
     }
   ]
 }
