@@ -1,4 +1,4 @@
-"""Upgrade both the release and the pre-recovery preview at a local Pages path."""
+"""Exercise released versions and the earlier preview at a local Pages path."""
 import json
 import os
 from pathlib import Path
@@ -11,8 +11,10 @@ from manager_browser import run, init, expect, opened, confirm, NOTE, PNG
 from conversation_browser import ready, send, opted, read
 
 BASE = '65cbe5f9ce1b13ce94761aba22a4088f9053d8c1'
+RELEASE = '7df238c814b76ed8023086a05d6fe4f82f3dba5a'
 PREVIEW = '9b0b1b2c7d2a9a7d445c84f93a15448b37e840d9'
 VERSION = 'v1.7-presidential-5'
+CURRENT_COUNT = 52
 
 
 def stage(dest, stamp, ref=None):
@@ -50,7 +52,7 @@ def activate(page, link, deploy, expected):
     assert len(keys)==2 and 'other-test-cache' in keys,keys
     key=next(k for k in keys if k.endswith(':'+expected))
     count=page.evaluate('async name=>(await (await caches.open(name)).keys()).length',key)
-    assert count==(35 if expected=='v1.5.0' else 52),count
+    assert count=={'v1.5.0':35,'v1.6.0':44,VERSION:CURRENT_COUNT}[expected],count
 
 
 def snapshot(page):
@@ -64,13 +66,14 @@ def snapshot(page):
     }""")
 
 
-def cycle(browser,url,server):
-    root=Path(server.RequestHandlerClass.keywords['directory'])
-    link=root/'trumpgpt'
+def seeded(browser,url,server,ref,version):
+    parent=Path(server.RequestHandlerClass.keywords['directory'])
+    link=parent/'trumpgpt'
+    root=parent/version
     assert link.is_symlink()
     stamp=int(time.time())-10
     for i in range(4):
-        stage(root/str(i),stamp+2*i,BASE if i%2==0 else None)
+        stage(root/str(i),stamp+2*i,ref if i%2==0 else None)
     link.unlink()
     link.symlink_to(root/'0',target_is_directory=True)
     ctx,p,errors=init(browser,url,'archives.html')
@@ -83,7 +86,7 @@ def cycle(browser,url,server):
     p.evaluate('navigator.serviceWorker.ready')
     p.wait_for_function('!!navigator.serviceWorker.controller')
     p.evaluate("caches.open('other-test-cache')")
-    assert any(k.endswith(':v1.5.0') for k in p.evaluate('caches.keys()'))
+    assert any(k.endswith(':'+version) for k in p.evaluate('caches.keys()'))
     p.goto(url+'manager.html#collect')
     opened(p,82)
     directory(p,PACK)
@@ -103,6 +106,11 @@ def cycle(browser,url,server):
     before=snapshot(p)
     assert before[3]==len(PNG) and VIDEO in str(before[0]) and NOTE in str(before[2])
     assert '2026-artificial-news' in str(before[0]) and 'zh' in str(before[0])
+    return root,link,ctx,p,errors,before
+
+def cycle(browser,url,server):
+    root,link,ctx,p,errors,before=seeded(browser,url,server,BASE,'v1.5.0')
+    loc=p.locator
     for step,version in enumerate([VERSION,'v1.5.0',VERSION],1):
         activate(p,link,root/str(step),version)
         if step==3:
@@ -148,6 +156,76 @@ def cycle(browser,url,server):
     print('PASS old comedy during rollback, new chat restored offline and chat-only clear.')
 
 
+def released(browser,url,server):
+    root,link,ctx,p,errors,before=seeded(browser,url,server,RELEASE,'v1.6.0')
+    loc=p.locator
+    p.goto(url)
+    ready(p)
+    loc('[data-strategy=mix]').tap()
+    send(p,'特朗普谈火星')
+    send(p,'为什么？')
+    opted(p,True)
+    original=read(p)
+    assert original.count('2025-mars')==2
+    extra=next(row for row in CATALOG if row['id']=='2026-fifth-favorite')
+    for step,version in enumerate([VERSION,'v1.6.0',VERSION],1):
+        deploy=root/str(step)
+        activate(p,link,deploy,version)
+        if step==3:
+            disconnect(server,ctx)
+        else:
+            # Leave the update check available but remove every page from the
+            # temporary origin. Even an online fallback would now return 404.
+            empty=root/("isolated-"+str(step))
+            empty.mkdir()
+            (empty/"sw.js").symlink_to(deploy/"sw.js")
+            link.unlink()
+            link.symlink_to(empty,target_is_directory=True)
+        assert p.reload().from_service_worker
+        ready(p)
+        expect(loc('[data-lang=zh]')).to_have_attribute('aria-pressed','true')
+        expect(loc('article[data-id="2025-mars"]')).to_have_count(2)
+        assert read(p)==(original if step==1 else extended)
+        # The older client cannot validate a later ID. Never silently substitute
+        # another excerpt or overwrite it when the user sends another question.
+        card=loc('article[data-id="2026-fifth-favorite"]')
+        if step==2:
+            expect(loc('#history')).to_have_attribute('data-state','error')
+            expect(loc('.turn').last.locator('article')).to_have_count(0)
+            send(p,'彭斯谈月球')
+            assert read(p)==extended
+        else:
+            expect(loc('#history')).to_have_attribute('data-state','on')
+            if step==1:
+                loc('[data-strategy=quote]').tap()
+                send(p,extra['english'])
+                expect(card).to_have_count(1)
+                extended=read(p)
+                assert extra['id'] in extended
+            expect(card.locator('.source-link')).to_have_attribute('href',extra['source'])
+            expect(card).to_contain_text(extra['translation'])
+        assert p.goto(url+'manager.html#collect').from_service_worker
+        opened(p,82 if step==2 else len(CATALOG))
+        expect(loc('.mark')).to_have_attribute('aria-pressed','true')
+        assert snapshot(p)==before
+        # A repeated navigation can reuse a document in WebKit without a
+        # second fetch event. Check the exact deployment even on that path.
+        home=p.goto(url)
+        assert home.status==200
+        ready(p)
+        stamp=p.evaluate("""async () => {
+          const cached=await caches.match(location.href);
+          if (navigator.serviceWorker.controller?.state!=="activated" || !cached?.ok) return null;
+          return cached.headers.get("last-modified");
+        }""")
+        assert stamp and stamp==home.headers.get("last-modified"),(step,stamp,home.headers)
+        expect(loc('.edition-link')).to_have_count(0 if step==2 else 1)
+        print('PASS',version,'existing V1.6 chat and full desk snapshot intact, new ID protected.')
+    assert read(p)==extended
+    assert not errors,errors
+    ctx.close()
+
+
 def preview(browser,url,server):
     root=Path(server.RequestHandlerClass.keywords['directory'])
     link=root/'trumpgpt'
@@ -184,4 +262,4 @@ def preview(browser,url,server):
 
 
 if __name__=='__main__':
-    run(cycle,preview)
+    run(cycle,preview,released)
