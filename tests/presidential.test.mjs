@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
-import {cases,all,original,score,summary} from "./presidential-score.mjs";
+import {cases,acceptance,all,original,score,summary} from "./presidential-score.mjs";
 import {respond,invalidCitations} from "../docs/conversation.mjs";
 import {search} from "../docs/search.mjs";
 const read=path=>readFileSync(new URL(path,import.meta.url));
@@ -23,6 +23,21 @@ test("new retrieval probes and their 82 original documents remain frozen",()=>{
     }
     assert.ok(results.filter(r=>r.kind==="paraphrase" && r.actual===r.expected).length>=29);
     assert.equal(summary(results).kinds.follow,"12/12");
+  }
+});
+
+test("post-development questions retain correct attributions, allowing safe abstention",()=>{
+  assert.equal(createHash("sha256").update(read("edition-acceptance.json")).digest("hex"),
+    "6f8c65666527500f2ccbcf0911fe111c485d79c593ff4c36eadf9784a1e368f3");
+  const last=([,,prompt])=>[prompt].flat().at(-1).normalize("NFKC").toLowerCase();
+  assert.equal(new Set([...cases,...acceptance].map(last)).size,128);
+  const results=score(all,acceptance);
+  const hits=results.filter(r=>r.expected===r.actual);
+  assert.ok(hits.length>=25);
+  assert.deepEqual(summary(results).wrong,[]);
+  for (const r of results.filter(r=>r.kind==="follow")) {
+    assert.ok(r.first);
+    assert.equal(r.actual,r.expected);
   }
 });
 

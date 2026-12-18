@@ -6,16 +6,17 @@ import {collection} from "../docs/archive-data.mjs";
 import {respond} from "../docs/conversation.mjs";
 const json=file=>JSON.parse(readFileSync(new URL(file,import.meta.url)));
 export const cases=json("./presidential-cases.json");
+export const acceptance=json("./edition-acceptance.json");
 export const all=collection(json("../docs/data/quotes.json"));
 export const original=json("../review/retrieval/original.json").map(id=>all.find(r=>r.id===id));
 
-export function score(records=original) {
-  return cases.map(([language,kind,input,expected],i)=>{
+export function score(records=original,questions=cases) {
+  return questions.map(([language,kind,input,expected],i)=>{
     if (expected && !records.some(r=>r.id===expected)) throw Error(expected);
     const history=[];
     for(const q of [input].flat()) history.push(respond("qa","quote",q,history,records));
     const answer=history.at(-1);
-    return {n:i+1,language,kind,split:i%3===2?"check":"dev",expected,actual:answer.quote,
+    return {n:i+1,language,kind,split:questions===cases ? (i%3===2?"check":"dev") : "acceptance",expected,actual:answer.quote,
       view:answer.view,...(history.length>1?{first:history[0].quote}:{})};
   });
 }
@@ -30,7 +31,8 @@ export function summary(rows){
     languages:by("language"),kinds:by("kind"),splits:by("split")};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
-  const rows=score(process.argv.includes("--all")?all:original);
+  const rows=process.argv.includes("--acceptance") ? score(all,acceptance) :
+    score(process.argv.includes("--all")?all:original);
   if(process.argv.includes("--json")) console.log(JSON.stringify(rows,null,2));
   else console.log(summary(rows));
 }
