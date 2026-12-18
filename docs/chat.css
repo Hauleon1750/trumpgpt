@@ -352,7 +352,7 @@ dialog::backdrop {background:#20191666}
 .read-picks {display:flex;justify-content:flex-start;gap:7px;margin-top:14px;border-top:1px solid var(--line);padding:8px 0 2px}
 .read-picks .en+.zh {margin:0}
 .read-picks svg {margin-left:auto}
-.sample {text-wrap:pretty}
+.sample .en,.sample .zh {width:100%}
 .sample .zh {line-break:strict}
 @media(max-width:800px) and (min-height:661px) {
   body:not(.started) .mast .edition-link {display:flex;position:absolute;right:0;top:1px;width:34%;
@@ -366,6 +366,7 @@ dialog::backdrop {background:#20191666}
   .read-picks {font-size:13px}
   .read-picks .en+.zh {font-size:12px}
   .sample .en {text-wrap:balance}
+  .sample .zh {text-wrap:balance}
 }
 @media(max-width:365px) {
   .read-picks {font-size:12px}

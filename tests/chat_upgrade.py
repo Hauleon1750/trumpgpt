@@ -12,7 +12,7 @@ from conversation_browser import ready, send, opted, read
 
 BASE = '65cbe5f9ce1b13ce94761aba22a4088f9053d8c1'
 PREVIEW = '9b0b1b2c7d2a9a7d445c84f93a15448b37e840d9'
-VERSION = 'v1.7-presidential-4'
+VERSION = 'v1.7-presidential-5'
 
 
 def stage(dest, stamp, ref=None):
@@ -50,7 +50,7 @@ def activate(page, link, deploy, expected):
     assert len(keys)==2 and 'other-test-cache' in keys,keys
     key=next(k for k in keys if k.endswith(':'+expected))
     count=page.evaluate('async name=>(await (await caches.open(name)).keys()).length',key)
-    assert count==(35 if expected=='v1.5.0' else 51),count
+    assert count==(35 if expected=='v1.5.0' else 52),count
 
 
 def snapshot(page):

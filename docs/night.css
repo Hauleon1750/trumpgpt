@@ -1,0 +1,52 @@
+/* System setting only. Private photos and the printable cards keep their colours. */
+@media (prefers-color-scheme:dark) {
+  :root,.archive,.about {
+    color-scheme:dark;
+    --paper:#191b1a;--page:#222422;--ink:#f2eee2;--line:#55564f;
+    --muted:#c1beaf;--dim:var(--muted);--red:#ff9787;--green:#98d6be;
+    --tint:#203831;--wash:#302f2a;--blush:#452c28;
+  }
+  :focus-visible,.picker:focus-within,.deck-fields label:focus-within {outline-color:#9ccaf6}
+  ::selection {background:#774338;color:white}
+  dialog::backdrop {background:#000a}
+  :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
+  .archive :is(input,textarea,select),input,textarea,select,#composer {
+    background:var(--page);color:var(--ink);border-color:#908b7f
+  }
+  .archive .choices button[aria-pressed=true],.about .choices button[aria-pressed=true],
+  #languages button[aria-pressed=true]::before {background:var(--blush);border-color:var(--red)}
+
+  /* Conversation */
+  .mast img {filter:invert(1) hue-rotate(180deg) brightness(.92)}
+  .strategy-bar,.user {background:var(--wash)}
+  #thread {scrollbar-color:#686760 transparent}
+  .user {border-color:#a79985}
+  .who,.answer-header {color:var(--red)}
+  .commands,.modal-body p,.sample .en+.zh,.query .who {color:var(--dim)}
+  .avatar,.send,#notice,#new-room,#save-local[aria-checked=true] {color:var(--paper)}
+  #history[data-state]::after {box-shadow:0 0 0 2px var(--paper)}
+  .send:is(:hover,:active) {background:#ffc1af}
+  #composer:focus-within {outline-color:var(--red)}
+  #composer textarea {background:transparent}
+  .answer .en+.zh {border-color:#9a6d60}
+  .related-quote {background:var(--tint);color:var(--ink)}
+  .source-link,.context {border-color:#487264}
+  .context,.scope-note {color:#c4dace}
+  #clear {border-color:#a2665e}
+  @media (min-width:801px) {
+    .mode[aria-pressed=true] {background:var(--blush)}
+    [aria-pressed=true] .emblem {color:var(--paper)}
+  }
+  @media (hover:hover) {
+    .links :is(a,button):hover,.commands button:hover,.sample:hover,.delete-turn:hover,.delete-chat:hover,
+    .open-room:hover,.mode:hover,.utilities button:hover,#strategies button:hover {background:var(--wash)}
+  }
+
+  /* Archive, About and local desk */
+  .archive nav a[aria-current=page],.archive #find,.archive #load-feed,
+  .primary,.languages [aria-pressed=true],#navigation #new,#flash {color:var(--paper)}
+  .archive footer {color:var(--muted)}
+  .archive .translation {border-color:var(--green)}
+  .source-directory {border-color:#537468}
+  .warning,#editor-message {background:var(--blush);color:#ffc7b9}
+}

@@ -2,8 +2,8 @@
 import os
 from pathlib import Path
 from archive_browser import disconnect,MINI
-from manager_browser import init,run,expect,layout
-from conversation_browser import ready
+from manager_browser import init,run,expect,layout,opened
+from conversation_browser import ready,send
 
 SIZES=[(320,568),(375,812),(390,844),(430,932),(768,1024),(1024,812)]
 
@@ -78,5 +78,60 @@ def brand(browser,url,server):
     ctx.close()
     print("PASS offline About, icon, language transfer, cross-links and return to chat.")
 
+def check_ink(page,*selectors):
+    # Sample opaque text on solid backgrounds, excluding graphics and control overlays.
+    ratios=page.evaluate("""selectors=>{
+      const rgb=value=>value.match(/[0-9.]+/g).map(Number);
+      const light=color=>color.slice(0,3).map(c=>c/255)
+        .map(c=>c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+        .reduce((sum,c,i)=>sum+c*[.2126,.7152,.0722][i],.05);
+      return selectors.map(s=>{
+        let node=document.querySelector(s);
+        if(!node?.getClientRects().length) return [s,0];
+        const fg=light(rgb(getComputedStyle(node).color));
+        for(;node;node=node.parentElement){
+          const bg=rgb(getComputedStyle(node).backgroundColor);
+          if(bg.length===3||bg[3]===1) return [s,Math.max(fg/light(bg),light(bg)/fg)];
+        }
+        return [s,0];
+      });
+    }""",list(selectors))
+    assert all(r>=4.5 for s,r in ratios),ratios
+
+def night(browser,url,server):
+    ctx,p,errors=init(browser,url,"")
+    ready(p)
+    p.emulate_media(color_scheme="dark")
+    p.wait_for_function("getComputedStyle(document.documentElement).colorScheme==='dark'")
+    for w,h in SIZES[:4]:
+        p.set_viewport_size(dict(width=w,height=h))
+        settle(p)
+        layout(p)
+        check_ink(p,".mast h1 span",".sample .en",".sample .zh",".who","#question")
+    p.set_viewport_size(MINI)
+    p.locator("[data-strategy=mix]").tap()
+    send(p,"特朗普谈火星")
+    settle(p)
+    check_ink(p,".answer-header",".answer .zh",".byline",".citation-type",".context",".source-link")
+    shot(p,"night-chat")
+    for path in ["archives.html#highlights","manager.html","about.html"]:
+        p.goto(url+path)
+        if path.startswith("archives"):
+            expect(p.locator("#pick-card article")).to_have_count(1)
+            check_ink(p,"#pick-card .doc-type","#pick-card .translation","#pick-card .context","#pick-card .card-image")
+            shot(p,"night-picks")
+        elif path.startswith("manager"):
+            opened(p)
+            layout(p)
+            check_ink(p,"#published","#new","#start")
+        else:
+            layout(p)
+            check_ink(p,".cover p.zh","#privacy .en",".home")
+    p.emulate_media(color_scheme="light")
+    p.wait_for_function("getComputedStyle(document.documentElement).colorScheme!=='dark'")
+    assert not errors,errors
+    ctx.close()
+    print("PASS dark system preference, sampled text contrast, touch bounds and return to light.")
+
 if __name__=="__main__":
-    run(brand)
+    run(brand,night)
