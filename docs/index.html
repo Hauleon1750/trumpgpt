@@ -6,13 +6,14 @@
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f8f6ef">
+  <meta name="apple-mobile-web-app-title" content="TrumpGPT">
   <meta name="description" content="An unofficial satire desk. Enjoy fictional comedy or look up separately attributed historical excerpts, in English and Chinese.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./chat.css">
   <link rel="stylesheet" href="./share.css">
-  <title>TrumpGPT — An Unofficial AI Satire</title>
+  <title>TrumpGPT — Presidential Edition · Unofficial AI Satire</title>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -35,7 +36,7 @@
 <div class="sheet">
   <header>
     <div class="tools">
-      <div class="desk"><i></i><span data-i18n>THE SATIRE DESK</span></div>
+      <a href="./about.html" class="desk"><i></i><span data-label="edition"></span><svg><use href="#arrow"/></svg></a>
       <div id="languages" role="group" aria-labelledby="language-label">
         <span id="language-label" class="sr" data-i18n>Display language</span>
         <button type="button" data-lang="en" lang="en">English</button>
@@ -50,6 +51,7 @@
     </div>
     <div class="mast">
       <div><h1>Trump<span>GPT</span></h1><p data-label="satire"></p></div>
+      <a class="edition-link" href="./about.html" data-label="edition"></a>
       <img src="./assets/press-mics.png" alt="" width="775" height="365">
     </div>
   </header>
@@ -69,13 +71,13 @@
         </div>
       </div>
       <div class="viewport">
-        <div id="thread" role="log" tabindex="0"></div>
+        <div id="thread" role="log" tabindex="0"><p class="preparing" role="status">Opening the briefing room…<br>正在打开简报室…</p></div>
       </div>
       <div class="compose-area">
         <p id="notice" role="status" hidden></p>
         <form id="composer" autocomplete="off">
           <label class="sr" for="question" data-i18n>Your question</label>
-          <textarea id="question" rows="1" maxlength="1000" spellcheck="false" enterkeyhint="send" autocomplete="off"></textarea>
+          <textarea id="question" rows="1" maxlength="1000" spellcheck="false" enterkeyhint="send" autocomplete="off" disabled></textarea>
           <button class="send" type="submit"><svg><use href="#send"/></svg><span data-i18n>Send</span></button>
         </form>
       </div>
@@ -106,6 +108,8 @@
   <div class="modal-head"><h2 id="help-title" data-i18n>Install TrumpGPT</h2><button class="close"><svg><use href="#close"/></svg></button></div>
   <div class="modal-body">
     <p data-i18n>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen.</p>
+    <p data-label="offlineHelp"></p>
+    <a href="./about.html#install" class="guide-link" data-label="about"></a>
     <p data-i18n>Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately.</p>
   </div>
 </dialog>

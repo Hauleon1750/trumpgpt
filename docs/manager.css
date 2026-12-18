@@ -232,3 +232,4 @@ details p { margin-top:10px; }
   .entry:hover,.ledger button:hover,.directory a:hover { background:var(--wash); }
   button:not(:disabled):hover { text-decoration:underline; text-underline-offset:.18em; }
 }
+footer a {display:flex;min-height:44px;align-items:center;gap:8px;text-underline-offset:3px;font-weight:600}

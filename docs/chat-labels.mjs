@@ -1,5 +1,10 @@
 // English and Simplified Chinese for the conversation controls.
 export const labels={
+  edition:["Presidential Edition","总统特别版"],
+  about:["About TrumpGPT","关于 TrumpGPT"],
+  picks:["Presidential Highlights","总统名场面"],
+  offlineHelp:["On iPhone, turn on Open as Web App if offered. Open once online to cache the archive. Safari and a Home Screen app may keep separate local data.",
+    "iPhone 若显示「作为网页 App 打开」，请开启。首次请联网打开并缓存馆藏。Safari 和主屏幕应用可能各自保存本机资料。"],
   satire:["Unofficial AI Satire","非官方 AI 讽刺喜剧"],
   history:["History","聊天记录"],
   new:["New chat","新对话"],

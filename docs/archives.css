@@ -239,3 +239,5 @@ html[data-language="both"] .archive .cn-title { font-size:.47em; margin-top:8px;
   .archive #pick-random {flex-direction:column;gap:2px;min-width:76px}
   #pick-random .variant+.variant {margin:0}
 }
+.archive footer a {min-width:44px;flex-shrink:0;flex-direction:column;font-weight:bold}
+.archive footer a .variant+.variant {margin:0}

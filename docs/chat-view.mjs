@@ -61,6 +61,7 @@ export function view(lang,byId) {
     titled($("copyBtn"),displayText("Copy conversation",lang));
     titled(document.querySelector(".send"),displayText("Send",lang));
     for (const b of document.querySelectorAll("button.close")) titled(b,label("close"));
+    for (const a of document.querySelectorAll(".desk,.edition-link")) titled(a,label("edition")+" · "+label("about"));
     $("modes").replaceChildren();
     for (const [key,mode] of Object.entries(modes)) {
       const btn=node("button","mode");
@@ -95,6 +96,12 @@ export function view(lang,byId) {
     }
     const intro=node("div","intro");
     intro.append(hello,pair("div","kicker",labels.brief),prompts);
+    if (!turns.length) {
+      const link=pair("a","read-picks",labels.picks);
+      link.href="./archives.html#highlights";
+      link.append(icon("arrow"));
+      intro.append(link);
+    }
     return intro;
   }
   function cite(doc,t,events) {
