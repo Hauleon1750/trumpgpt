@@ -6,7 +6,7 @@
 
 **线上仍为 V1.6.0。** 本分支 `feat/v1.7-presidential-edition` 只供审核。下方历次发布记录中的线上链接指向正式站。
 
-[使用手册和手机预览](review/presidential-edition.md) · [元旦揭幕文案草案](review/presidential-edition.md#2027-年元旦揭幕文案) · [版本记录](CHANGELOG.md) · [工程记录](review/V1.7-progress.md)
+[交付清单与测试成绩](review/V1.7-handoff.md) · [iPhone 真机验收](review/V1.7-handoff.md#iphone-13-mini-真机验收) · [使用手册和手机预览](review/presidential-edition.md) · [元旦揭幕文案草案](review/presidential-edition.md#2027-年元旦揭幕文案) · [版本记录](CHANGELOG.md) · [工程记录](review/V1.7-progress.md)
 
 - 三个场景共 234 条双语喜剧素材，含 198 条常规回答、36 条接话。保留 V1.6 全部 216 条及其原编号。聊天使用本地规则，明确追问出处时优先查证。
 - 「档案馆 → 精选」提供 20 条总统名场面，可切换到全部 124 条引言、52 份政府原件。支持按主题和年份查找、延伸阅读、收藏和复制。详见[来源与核验记录](review/edition-sources.md)。

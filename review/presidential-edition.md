@@ -1,6 +1,6 @@
 # TrumpGPT V1.7 总统特别版使用手册
 
-**开发分支试用版，尚未发布。** 现有 [GitHub Pages](https://hauleon1750.github.io/trumpgpt/) 仍是 V1.6.0。下文使用 V1.7 的页面和菜单。可按[本地运行说明](../README.md#本地运行与检查)在电脑试用。手机预览来自 Playwright WebKit，视口为 375 × 812 CSS 像素，像素比为 3。真机验收另行进行。
+**开发分支试用版，尚未发布。** 现有 [GitHub Pages](https://hauleon1750.github.io/trumpgpt/) 仍是 V1.6.0。下文使用 V1.7 的页面和菜单。可按[本地运行说明](../README.md#本地运行与检查)在电脑试用。手机预览来自 Playwright WebKit，视口为 375 × 812 CSS 像素，像素比为 3。[真机验收清单](V1.7-handoff.md#iphone-13-mini-真机验收)单独记录。
 
 TrumpGPT 是独立的双语政治讽刺与公开言论档案工具。美国政府和特朗普本人均未运营或背书。虚构总统使用原创台词，档案馆提供有出处的原文。两者均可在本机使用，无需账号、生成式模型或付费 API。
 

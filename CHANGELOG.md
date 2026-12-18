@@ -8,7 +8,7 @@
 - **阅读与分享**　总统名场面从馆藏选出 20 条，支持筛选、随机浏览、收藏、查看相关引文与三种语言复制。真实引言和虚构喜剧可分别生成带标识的本机图片。修复跨标签页收藏覆盖，区分同日同一发言人的延伸阅读标题。
 - **手机与离线**　新增双语 About 和安装说明，调整小屏排版、深色阅读与图标裁切。开发缓存 `v1.7-presidential-6` 共 52 项。原有聊天、收藏和管理数据沿用原存储，旧版可能暂时无法显示新增内容。
 
-[使用手册与预览](review/presidential-edition.md) · [来源记录](review/edition-sources.md) · [检索实验](review/retrieval/README.md) · [兼容回退](README.md#从-v17-回退到-v160)
+[验收清单](review/V1.7-handoff.md) · [使用手册与预览](review/presidential-edition.md) · [来源记录](review/edition-sources.md) · [检索实验](review/retrieval/README.md) · [兼容回退](README.md#从-v17-回退到-v160)
 
 ## [v1.6.0](https://github.com/Hauleon1750/trumpgpt/tree/v1.6.0) · 2026-12-14
 
