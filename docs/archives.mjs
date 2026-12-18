@@ -3,6 +3,7 @@ import {loadCollection, search, sections, speakers, kinds, platforms} from "./ar
 import {conversation,filterRecords} from "./search.mjs";
 import {citation,wording,copyText} from "./citation.mjs";
 import {deck,pickNext,related} from "./highlights.mjs";
+import {excerptCard,previewCard} from "./share.mjs";
 
 const $ = id => document.getElementById(id);
 const labels = Array.from(document.querySelectorAll("[data-zh]"), el => [el,el.textContent,el.dataset.zh]);
@@ -114,6 +115,9 @@ function card(r,full=false) {
   const bottom = node("div","card-links");
   bottom.append(link);
   if (!full) bottom.append(copyButton(r,language,"copy","Copy","复制"));
+  const image=action("card-image","Card","图片",()=>previewCard(excerptCard(r,language),language));
+  image.setAttribute("aria-label",say("Make a quote card","生成真实引言分享卡"));
+  bottom.append(image);
   article.append(byline,localize(node("p","context"),r.context.en,r.context.zh),bottom);
   if (full) {
     const tools=node("div","excerpt-actions");

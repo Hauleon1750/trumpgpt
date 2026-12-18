@@ -76,6 +76,14 @@ html[data-language="both"] .archive .cn-title { font-size:.47em; margin-top:8px;
 .archive .source-link { display:block; line-height:1.5; padding:10px 0; font-size:14px; font-weight:600; }
 .source-link .variant { display:block; margin:0; }
 .archive .copy { border:1px solid var(--line); flex-shrink:0; }
+.archive .card-image {flex:none;border:1px solid var(--green);color:var(--green);gap:1px;flex-direction:column;min-width:56px}
+.card-image .variant+.variant {margin:0;font-size:12px}
+.card-links .source-link {margin-right:auto}
+@media(max-width:540px) {
+  .archive-card .card-links {flex-wrap:wrap;gap:4px 8px}
+  .card-links .source-link {flex:1 0 100%}
+  .archive-card .card-links button {flex:1;flex-direction:row;gap:6px}
+}
 .archive #more { width:100%; border:1px solid var(--green); }
 .index h2,.dispatch h2 { margin:0 0 10px; }
 #subjects { border-top:2px solid var(--green); }

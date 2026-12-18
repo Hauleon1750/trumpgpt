@@ -140,6 +140,13 @@ blockquote {font:20px/1.42 var(--serif);margin-block:8px}
 .source-link {justify-content:space-between;width:100%;border-block:1px solid #c0cec5;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
 .source-link svg,.copy-quote svg {width:16px;height:16px}
 .copy-quote {padding:0;display:flex;margin:0}
+.citation-actions {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.quote-image {color:var(--green)}
+.citation-actions button {flex-shrink:0}
+.citation-actions .copy-quote {flex-shrink:1;text-align:left}
+@media(max-width:470px) {
+  .commands .related-toggle .en+.zh, .copy-quote .en+.zh {display:block;margin-left:0}
+}
 .scope-note {padding:0 0 6px;color:#486055;font-size:12px}
 .compose-area {position:relative;flex:none;padding:10px var(--inset) 14px}
 #composer {display:flex;align-items:flex-end;gap:6px;padding:5px;background:white;border:1px solid #9a9485;border-radius:5px}

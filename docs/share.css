@@ -1,0 +1,15 @@
+#card-modal {
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:4px solid;
+  border-radius:3px;width:min(460px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;
+  box-sizing:border-box;padding:0 14px 14px;overscroll-behavior:contain;overflow:auto;
+  font:15px/1.4 -apple-system,Arial,sans-serif
+}
+#card-modal::backdrop {background:#0e0c09aa}
+#card-modal div {display:flex;align-items:center;justify-content:space-between;gap:12px;
+  position:sticky;top:0;border-bottom:1px solid var(--line);background:var(--paper);z-index:1}
+#card-modal button {border:none;min-width:44px;height:44px;font:26px/1 Arial,sans-serif;
+  padding:0;margin-right:-10px;background:none;color:inherit;cursor:pointer}
+#card-modal p {font-size:13px;line-height:1.5;margin:9px 0 12px}
+#card-modal img {display:block;width:100%;height:auto;outline:1px solid var(--line);-webkit-touch-callout:default}
+#card-modal a {display:flex;min-height:46px;align-items:center;justify-content:center;color:var(--paper);
+  background:var(--ink);font-weight:600;margin-top:12px;border-radius:2px;text-decoration:none}
