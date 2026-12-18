@@ -2,7 +2,7 @@ import {preferredLanguage} from "./locale.mjs";
 import {loadCollection, search, sections, speakers, kinds, platforms} from "./archive-data.mjs";
 import {conversation,filterRecords} from "./search.mjs";
 import {citation,wording,copyText} from "./citation.mjs";
-import {deck,pickNext,related} from "./highlights.mjs";
+import {deck,pickNext,related,readingTopic} from "./highlights.mjs";
 import {excerptCard,previewCard} from "./share.mjs";
 
 const $ = id => document.getElementById(id);
@@ -10,11 +10,9 @@ const labels = Array.from(document.querySelectorAll("[data-zh]"), el => [el,el.t
 const preference = "trumpgpt.displayLanguage";
 const savedKey = "trumpgpt.archives.saved";
 let language = "both", saved = new Set();
-try {
-  language = preferredLanguage(localStorage.getItem(preference));
-  const ids = JSON.parse(localStorage.getItem(savedKey));
-  if (Array.isArray(ids)) saved = new Set(ids.filter(id => typeof id === "string"));
-} catch {}
+try { language = preferredLanguage(localStorage.getItem(preference)); } catch {}
+const edits=new Map();
+readShelf();
 let records = [], ask, status = "loading", randomId, limit = 6;
 const turns = [];
 const filters = {year:"",section:"",speaker:"",platform:"",kind:""};
@@ -53,6 +51,44 @@ function mark(btn,id) {
   btn.title = on ? say("Unsave","取消收藏") : say("Save","收藏");
   btn.setAttribute("aria-label",btn.title);
 }
+// Re-read before writing. Another tab or an older client may have saved
+// different IDs, even ones outside this version of the catalogue.
+function readShelf() {
+  let writable=false;
+  try {
+    const ids=JSON.parse(localStorage.getItem(savedKey) ?? "[]");
+    if (Array.isArray(ids) && ids.every(id=>typeof id==="string")) {
+      saved=new Set(ids);
+      writable=true;
+    }
+  } catch {}
+  for (const [id,on] of edits) {
+    if (on) saved.add(id);
+    else saved.delete(id);
+  }
+  return writable;
+}
+function updateShelf() {
+  for (const item of document.querySelectorAll(".bookmark")) mark(item,item.dataset.id);
+  if (savedOnly()) renderResults();
+}
+function saveShelf() {
+  if (!edits.size) return;
+  if (readShelf()) {
+    try {
+      localStorage.setItem(savedKey,JSON.stringify([...saved]));
+      edits.clear();
+    } catch {}
+  }
+  if (edits.size) localize($("catalog-status"),"Bookmark changes only apply to this visit.","本次收藏更改仅在当前页面有效。");
+  updateShelf();
+}
+window.addEventListener("storage",event=>{
+  if (event.key===savedKey || event.key===null) { readShelf(); updateShelf(); }
+});
+window.addEventListener("pageshow",event=>{
+  if (event.persisted) { readShelf(); updateShelf(); }
+});
 function bookmark(id) {
   const btn = node("button","bookmark");
   btn.dataset.id = id;
@@ -64,12 +100,11 @@ function bookmark(id) {
   btn.append(svg);
   mark(btn,id);
   btn.onclick = () => {
-    if (saved.has(id)) saved.delete(id);
-    else saved.add(id);
-    try { localStorage.setItem(savedKey,JSON.stringify([...saved])); }
-    catch { localize($("catalog-status"),"Saved only for this visit.","本次收藏仅在当前页面有效。"); }
-    for (const item of document.querySelectorAll(".bookmark")) mark(item,item.dataset.id);
-    if (savedOnly()) renderResults();
+    edits.set(id,!(edits.get(id) ?? saved.has(id)));
+    // Serialise cooperating tabs where possible. Keep per-visit edits even
+    // if storage is unavailable, malformed or at capacity.
+    if (navigator.locks) navigator.locks.request(savedKey,saveShelf).catch(saveShelf);
+    else saveShelf();
   };
   return btn;
 }
@@ -155,7 +190,8 @@ function renderHighlights() {
   for (const other of others) {
     const details=node("details");
     const title=node("summary");
-    const label=other.source===item.source ? ["Same document","同一文献"] : sections[other.section];
+    const label=readingTopic(other,others) ||
+      (other.source===item.source ? ["Same document","同一文献"] : sections[other.section]);
     title.append(node("time","",other.date),node("span","",say(...label)),
       node("b","",say(other.speaker,speakers[other.speaker])));
     details.append(title);

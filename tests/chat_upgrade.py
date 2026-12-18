@@ -13,7 +13,7 @@ from conversation_browser import ready, send, opted, read
 BASE = '65cbe5f9ce1b13ce94761aba22a4088f9053d8c1'
 RELEASE = '7df238c814b76ed8023086a05d6fe4f82f3dba5a'
 PREVIEW = '9b0b1b2c7d2a9a7d445c84f93a15448b37e840d9'
-VERSION = 'v1.7-presidential-5'
+VERSION = 'v1.7-presidential-6'
 CURRENT_COUNT = 52
 
 

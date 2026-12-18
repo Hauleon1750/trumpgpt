@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {picks,deck,related,pickNext} from "../docs/highlights.mjs";
+import {picks,deck,related,pickNext,readingTopic} from "../docs/highlights.mjs";
 import {sections,speakers} from "../docs/archive-data.mjs";
 import {records} from "./chat-score.mjs";
 
@@ -34,6 +34,21 @@ test("navigation and recommendations use individual sources and never shuffle ou
     for (const next of related(records,r)) {
       assert.ok(records.includes(next) && next!==r);
       assert.ok(next.source===r.source || next.topics.en.some(t=>t!=="at the white house" && r.topics.en.includes(t)));
+    }
+  }
+});
+
+test("same-date related readings have distinct labels taken from their own tags",()=>{
+  for (const r of records) {
+    const rows=related(records,r);
+    for (const item of rows) {
+      const peers=rows.filter(o=>o!==item && o.speaker===item.speaker && o.date===item.date);
+      const tags=readingTopic(item,rows);
+      if (!peers.length) { assert.equal(tags,null); continue; }
+      for (const [i,lang] of ["en","zh"].entries()) {
+        assert.ok(item.topics[lang].includes(tags[i]));
+        assert.ok(peers.every(peer=>readingTopic(peer,rows)[i]!==tags[i]));
+      }
     }
   }
 });

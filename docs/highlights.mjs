@@ -40,3 +40,12 @@ export function related(records,item) {
   }
   return rows.sort((a,b)=>b.score-a.score).slice(0,3).map(hit=>hit.row);
 }
+
+// Distinguish excerpts with identical dates and bylines without rewriting
+// their text. Use reviewed topic tags, never a generated title.
+export function readingTopic(row,others) {
+  const peers=others.filter(r=>r!==row && r.date===row.date && r.speaker===row.speaker);
+  if (!peers.length) return null;
+  return ["en","zh"].map(lang=>row.topics[lang].find(t=>
+    !peers.some(r=>r.topics[lang].includes(t))) || row.topics[lang][0]);
+}

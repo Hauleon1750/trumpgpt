@@ -212,7 +212,7 @@ html[data-language="both"] .archive .cn-title { font-size:.47em; margin-top:8px;
 #pick-related h3 {font:bold 20px Georgia,serif;margin:12px 0}
 #pick-related h3 .variant+.variant {font-size:15px}
 #pick-related details {border-top:1px solid var(--line)}
-#pick-related summary {cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 12px;list-style:none;padding:11px 0;font-size:14px;line-height:1.45}
+#pick-related summary {cursor:pointer;overflow-wrap:anywhere;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:4px 12px;list-style:none;padding:11px 0;font-size:14px;line-height:1.45}
 #pick-related summary::-webkit-details-marker {display:none}
 #pick-related summary time {font:13px var(--mono);color:var(--muted)}
 #pick-related summary b {grid-column:2}

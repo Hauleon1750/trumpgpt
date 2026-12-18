@@ -77,5 +77,47 @@ def picks(browser,url,server):
     ctx.close()
     print("PASS year and topic intersection, empty selection, all reviewed entries, offline restart.")
 
+def cross_tab(browser,url,server):
+    key="trumpgpt.archives.saved"
+    ctx,p,errors=init(browser,url,"archives.html#highlights")
+    a=p.locator("#pick-card .bookmark")
+    expect(a).to_be_visible()
+    p.evaluate("key=>localStorage.setItem(key,JSON.stringify(['future-edition']))",key)
+    other=ctx.new_page()
+    other.on("pageerror",lambda exc:errors.append(str(exc)))
+    other.goto(url+"archives.html#highlights")
+    b=other.locator("#pick-card .bookmark")
+    expect(b).to_be_visible()
+    other.locator("#pick-next").tap()
+    expect(b).to_have_attribute("data-id","2026-fifth-favorite")
+    # Both tabs were opened before either bookmark was added.
+    a.tap()
+    b.tap()
+    p.wait_for_function("key=>JSON.parse(localStorage.getItem(key)).length===3",arg=key)
+    ids=p.evaluate("key=>JSON.parse(localStorage.getItem(key))",key)
+    assert set(ids)=={"future-edition","2018-carrots-recount","2026-fifth-favorite"},ids
+    p.locator("#saved-tab").tap()
+    expect(p.locator("#results article")).to_have_count(2)
+    b.tap()
+    expect(p.locator("#results article")).to_have_count(1)
+    expect(p.locator("#results article")).to_have_attribute("data-id","2018-carrots-recount")
+    p.locator("#highlights-tab").tap()
+    expect(a).to_have_attribute("aria-pressed","true")
+    p.set_viewport_size(dict(width=320,height=568))
+    for lang in ("en","zh","both"):
+        p.locator("[data-lang="+lang+"]").tap()
+        headers=p.locator("#pick-related summary").all_text_contents()
+        assert len(headers)==len(set(headers))==3,headers
+        assert p.evaluate("document.body.scrollWidth<=innerWidth")
+    # Malformed persistent content must not be replaced by the next tap.
+    other.evaluate("key=>localStorage.setItem(key,'broken')",key)
+    a.tap()
+    expect(p.locator("#catalog-status")).to_contain_text("仅在当前页面有效")
+    expect(a).to_have_attribute("aria-pressed","false")
+    assert p.evaluate("key=>localStorage.getItem(key)",key)=="broken"
+    assert not errors,errors
+    ctx.close()
+    print("PASS two tabs, future IDs, live removal, malformed storage preserved and distinct bilingual related headings.")
+
 if __name__=="__main__":
-    run(picks)
+    run(picks,cross_tab)
