@@ -1,6 +1,6 @@
 # 总统言论档案馆的来源与审核
 
-## V1.7 开发分支馆藏
+## V1.7.0 正式馆藏
 
 [选材和段落定位](edition-sources.md) · [来源台账](sources.json) · [读者使用手册](presidential-edition.md)
 

@@ -2,9 +2,11 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
-## V1.7 Presidential Edition · 开发版待验收
+## V1.7.0 · Presidential Edition
 
-**线上仍为 V1.6.0。** 本分支 `feat/v1.7-presidential-edition` 只供审核。下方历次发布记录中的线上链接指向正式站。
+2026-12-20 · [开始聊天](https://hauleon1750.github.io/trumpgpt/) · [总统名场面](https://hauleon1750.github.io/trumpgpt/archives.html#highlights) · [档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [收集](https://hauleon1750.github.io/trumpgpt/manager.html#collect) · [关于](https://hauleon1750.github.io/trumpgpt/about.html)
+
+从 V1.6.0 升级时，用原来的浏览器或主屏幕入口联网打开，等更新完成后关闭旧页面再重开。在「关于」确认 V1.7.0。**请勿清除网站数据。** 聊天和收藏独立于候选备份。
 
 [交付清单与测试成绩](review/V1.7-handoff.md) · [iPhone 真机验收](review/V1.7-handoff.md#iphone-13-mini-真机验收) · [使用手册和手机预览](review/presidential-edition.md) · [元旦揭幕文案草案](review/presidential-edition.md#2027-年元旦揭幕文案) · [版本记录](CHANGELOG.md) · [工程记录](review/V1.7-progress.md)
 
@@ -106,11 +108,11 @@ python3 tests/edition_journey.py
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。升级至 V1.7 时核对 124 条馆藏、历史引言编号、收藏、语言偏好、候选、截图和「收集」状态。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[聊天真机清单](review/conversation.md#iphone-13-mini-真机验收)及[收集页清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。升级至 V1.7 时核对 124 条馆藏、历史引言编号、收藏、语言偏好、候选、截图和「收集」状态。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[总统特别版真机清单](review/V1.7-handoff.md#iphone-13-mini-真机验收)及[收集页清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
 
 ### 从 V1.7 回退到 V1.6.0
 
-本段供日后获准发布后的维护使用。当前正式站无需回退。
+出现重大故障时，保留现场记录并按以下步骤回退。
 
 1. 保留 [v1.6.0 标签](https://github.com/Hauleon1750/trumpgpt/tree/v1.6.0)和提交 `7df238c814b76ed8023086a05d6fe4f82f3dba5a`。先复制重要对话、记录收藏链接和来源进度，再从「管理 → 文件」导出候选私有备份。该文件未加密，可含截图与备注，不包含聊天、收藏、语言和收集状态。
 2. 维护者在干净的回退分支上只还原该版本的 `docs/`，给 `docs/sw.js` 分配未用过的缓存号，并在同一子路径验证后再提交发布审批。保留原版本历史和用户存储。**不要删除 IndexedDB、清空站点数据、卸载应用或关闭本机保存。**
