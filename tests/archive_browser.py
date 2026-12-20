@@ -117,7 +117,10 @@ def exercise(browser,url,server):
     for width in (320,430,375):
         page.set_viewport_size({'width':width,'height':MINI['height']})
         layout()
-    expect(loc('#results article')).to_have_count(3)
+    pence_ids={r['id'] for r in CATALOG if r['speaker']=='Mike Pence' and r['date'].startswith('2020')
+               and r['section']=='space' and r['kind']=='speech' and r['platform']=='Trump White House Archives (NARA)'}
+    expect(loc('#results article')).to_have_count(len(pence_ids))
+    assert set(loc('#results article').evaluate_all("els=>els.map(el=>el.dataset.id)"))==pence_ids
     click('#reset')
     click('#filters')
     loc('#search').fill('真空')
@@ -297,7 +300,7 @@ def upgrade(browser,url,server,served,release):
     }""")
     page.wait_for_function("navigator.serviceWorker.controller.state === 'activated'")
     keys = page.evaluate('caches.keys()')
-    assert any(k.endswith(':v1.6.0') for k in keys), keys
+    assert any(k.endswith(':v1.7.0') for k in keys), keys
     assert not any(old_cache in k for k in keys), keys
     assert 'unrelated-local-cache' in keys
     disconnect(server,context)
@@ -337,7 +340,7 @@ def upgrade(browser,url,server,served,release):
         page.locator('[data-view=collect]').click()
         expect(page.locator('#collect')).to_be_visible()
     context.close()
-    print('PASS installed',release,'→ 1.6, offline manager & search, Chinese preference, bookmark and cache isolation.',
+    print('PASS installed',release,'→ 1.7, offline manager & search, Chinese preference, bookmark and cache isolation.',
           'V1.4 candidate, progress, revision, note, screenshot and backup match.' if release=='1.4' else '')
 
 

@@ -592,3 +592,61 @@ after("crisis/holiday/turkey",
 after("crisis/budget/balance",
   "We weighed both halves of the budget. Without that paper clip, the spending side hits the desk.",
   "我们把预算的收支两边放在天平上称了称。没了那个回形针，支出那头就直接砸到桌面上了。");
+
+// Presidential Edition. Each follow-up needs one particular preceding line.
+after("qa/work/meeting",
+  "They asked me for shorter meetings. They got them. If they wanted to spend less time in meetings, they should’ve said so.",
+  "他们要我把会开短点，我办到了。要是想少花点时间开会，早说呀。");
+after("qa/decor/oval",
+  "I met the architect halfway. He drew a semicircle. Two corners. I only asked for one.",
+  "我跟建筑师各让了一半。他画了个半圆。两个角！我只要了一个。");
+after("qa/diplomacy/handshake",
+  "By the third flash we were old friends. By the fourth we’d agreed to do something about the photographer.",
+  "闪光灯闪到第三下，我们已经是老朋友了。第四下，两国达成共识，得想个法子对付这位摄影师。");
+after("qa/congress/committee",
+  "I turned to the last page. “Continued in Volume II.” And I’d asked for the short answer.",
+  "我翻到最后一页，上面写着「下接第二卷」。这还是我特意要求长话短说的。");
+after("qa/daily/mirror",
+  "I’m modest. I step aside to let the other fellow take a bow. Wouldn’t you know it, he steps aside too.",
+  "我很谦虚，往旁边让一步，请那位先生上来谢幕。你猜怎么着？他也让了一步。");
+after("qa/press/leak",
+  "I said “no comment.” The echo said “comment.” I’d like a more loyal room.",
+  "我说「拒绝评论」。回声说「评论」。给我换间忠心点的屋子。");
+
+after("press/press/headline",
+  "Of course you can print a correction at the bottom. From where I’m standing, that’s top billing.",
+  "更正当然可以登在最底下。从我这儿看，那可就是头条。");
+after("press/press/record",
+  "Turn the recorder back on. I’d like my denial of that last sentence to come through very clearly.",
+  "把录音机再打开。我要否认刚才那句话，务必录清楚。");
+after("press/congress/hearing",
+  "They gave me five minutes to answer. Four minutes and fifty-nine seconds in, the senator found his question.",
+  "他们给了我五分钟作答。到四分五十九秒，那位参议员总算说到他要问什么了。");
+after("press/decor/ballroom",
+  "That’s last night’s applause you’re hearing. I timed my entrance this morning to the second.",
+  "各位现在听到的是昨晚的掌声。我今天早上进场的时机，掐得一秒不差。");
+after("press/holiday/newyear",
+  "In fairness, I gave you all of last year to finish. You started that question in December.",
+  "说句公道话，去年剩下的时间我可都让给你了。你那问题是十二月开始问的。");
+after("press/congress/votes",
+  "You call it a nap. I call it a vote of confidence. Would you close both eyes if you didn’t trust me?",
+  "你管这叫打盹，我管这叫投信任票。不信任我，你敢把两只眼睛都闭上吗？");
+
+after("crisis/work/signature",
+  "An acting pen can finish a sentence. Whether it can finish my name is a constitutional question.",
+  "代理签字笔能写完一句话。至于能不能替我签完名字，那是个宪法问题。");
+after("crisis/budget/ceiling",
+  "Wait. Before you lift the roof, tell me who put the deficit in the attic.",
+  "等等。掀屋顶之前，先告诉我是谁把赤字塞进阁楼的。");
+after("crisis/diplomacy/toast",
+  "The ambassador has proposed a second toast. Butter both sides this time. We’re neutral.",
+  "大使提议再干一杯，又得烤面包了。这回黄油两面都抹，我们保持中立。");
+after("crisis/congress/filibuster",
+  "Don’t pick up. On second thought, pick up. If he gets my voicemail he’ll read that into the record too.",
+  "别接。算了，快接！让他听见我的语音留言，他连那段也得念进会议记录。");
+after("crisis/decor/sofa",
+  "Put a plaque on it. The first White House waiting room with a view of the entire White House.",
+  "给它挂块牌子。白宫有史以来第一间能看见白宫全景的等候室。");
+after("crisis/press/question",
+  "Parts two and three are talking to each other. Excellent. If they agree on an answer, have them brief me.",
+  "第二问和第三问自己聊起来了。好极了。要是它俩商量出了答案，叫它们来给我作个简报。");

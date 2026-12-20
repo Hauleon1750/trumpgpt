@@ -14,8 +14,12 @@ const fresh=all.filter(r=>r.platform===govInfo);
 test("V1.4 catalogue is an unchanged prefix and each new DCPD ID maps to editorial anchors",()=>{
   const old=JSON.stringify({schemaVersion:1,records:all.slice(0,60)},null,2)+"\n";
   assert.equal(createHash("sha256").update(old).digest("hex"),"7e469ab496d4359062ed584a28d731fc66d7595fb42ae65cda8a95102584656d");
-  assert.ok(fresh.length);
-  assert.equal(all.length,60+fresh.length);
+  const previous=JSON.stringify({schemaVersion:1,records:all.slice(0,82)},null,2)+"\n";
+  assert.equal(createHash("sha256").update(previous).digest("hex"),"1f3c1acd05ae59198cd9af54d025653883e78d0a218ee8ff6038ba8a79ed2822");
+  assert.equal(all.slice(60,82).filter(r=>r.platform===govInfo).length,22);
+  assert.equal(fresh.length,22+31);
+  assert.equal(all.length,60+fresh.length+11);
+  assert.equal(Object.keys(sources).length,52);
   assert.deepEqual(review("build",[],all,sources),all);
   assert.deepEqual(new Set(Object.keys(sources)),new Set(all.map(r=>r.source)));
   for (const [url,document] of Object.entries(sources)) {
@@ -23,6 +27,19 @@ test("V1.4 catalogue is an unchanged prefix and each new DCPD ID maps to editori
     assert.deepEqual(Object.keys(document.excerpts).sort(),fresh.filter(r=>r.source===url).map(r=>r.id).sort());
     assert.match(document.textSha256,/^[a-f0-9]{64}$/);
   }
+});
+
+test("Presidential Edition adds only excerpts with reviewed bylines and primary documents",()=>{
+  const added=all.slice(82);
+  const gpo=added.filter(row=>row.platform===govInfo);
+  const nara=added.filter(row=>row.platform==="Trump White House Archives (NARA)");
+  assert.equal(gpo.length,31);
+  assert.equal(new Set(gpo.map(r=>r.source)).size,14);
+  assert.equal(nara.length,11);
+  assert.equal(new Set(nara.map(r=>r.source)).size,8);
+  assert.equal(nara.filter(r=>r.speaker==="Mike Pence").length,3);
+  assert.ok(added.every(r=>isVerified(r) && r.kind==="speech" && r.speaker===sources[r.source].speaker));
+  assert.ok(nara.every(r=>all.slice(0,82).some(old=>old.source===r.source && old.date===r.date)));
 });
 
 test("GovInfo requires the correct speaker, role, HTML package, date and independent evidence",()=>{

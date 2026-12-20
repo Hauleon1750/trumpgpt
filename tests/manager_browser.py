@@ -29,9 +29,9 @@ def init(browser,url,path='manager.html',script=''):
     return ctx,page,errors
 
 
-def opened(page):
+def opened(page, count=len(CATALOG)):
     expect(page.locator('#new')).to_be_enabled()
-    expect(page.locator('#published')).to_contain_text(str(len(CATALOG)))
+    expect(page.locator('#published')).to_contain_text(str(count))
 
 
 def read_db(page):
@@ -402,7 +402,7 @@ def offline(browser,url,server):
     expect(loc('#file-status')).to_contain_text('Saved locally')
     assert len(read_db(p)) == 2
     keys = p.evaluate("""async () => {
-      const key = (await caches.keys()).find(k=>k.endsWith(':v1.6.0'));
+      const key = (await caches.keys()).find(k=>k.endsWith(':v1.7.0'));
       return (await (await caches.open(key)).keys()).map(req=>req.url);
     }""")
     assert len(keys) >= 30 and all(k.startswith(url) and '?' not in k for k in keys),keys

@@ -2,6 +2,19 @@
 
 手机优先的中英双语政治喜剧 PWA。喜剧角色与回答均属虚构。总统言论档案馆单独呈现短引文、译文、发言人或发布机构、日期、文献类型、语境和原始文献。
 
+## V1.7.0 · Presidential Edition
+
+2026-12-20 · [开始聊天](https://hauleon1750.github.io/trumpgpt/) · [总统名场面](https://hauleon1750.github.io/trumpgpt/archives.html#highlights) · [档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [收集](https://hauleon1750.github.io/trumpgpt/manager.html#collect) · [关于](https://hauleon1750.github.io/trumpgpt/about.html)
+
+从 V1.6.0 升级时，用原来的浏览器或主屏幕入口联网打开，等更新完成后关闭旧页面再重开。在「关于」确认 V1.7.0。**请勿清除网站数据。** 聊天和收藏独立于候选备份。
+
+[交付清单与测试成绩](review/V1.7-handoff.md) · [iPhone 真机验收](review/V1.7-handoff.md#iphone-13-mini-真机验收) · [使用手册和手机预览](review/presidential-edition.md) · [元旦揭幕文案草案](review/presidential-edition.md#2027-年元旦揭幕文案) · [版本记录](CHANGELOG.md) · [工程记录](review/V1.7-progress.md)
+
+- 三个场景共 234 条双语喜剧素材，含 198 条常规回答、36 条接话。保留 V1.6 全部 216 条及其原编号。聊天使用本地规则，明确追问出处时优先查证。
+- 「档案馆 → 精选」提供 20 条总统名场面，可切换到全部 124 条引言、52 份政府原件。支持按主题和年份查找、延伸阅读、收藏和复制。详见[来源与核验记录](review/edition-sources.md)。
+- 真实引言与虚构笑话分别生成本地 PNG。页面支持三种语言显示方式和系统深色模式。聊天保存默认关闭。无账号、付费模型或远程生成式 AI。
+- 本地运行后可打开[聊天页](http://localhost:8000/)、[总统名场面](http://localhost:8000/archives.html#highlights)和[关于及安装说明](http://localhost:8000/about.html#install)。
+
 ## V1.6.0 · 总统对话与讽刺喜剧互动
 
 2026-12-14 发布。[开始聊天](https://hauleon1750.github.io/trumpgpt/) · [档案馆](https://hauleon1750.github.io/trumpgpt/archives.html) · [管理中心](https://hauleon1750.github.io/trumpgpt/manager.html) · [来源收集](https://hauleon1750.github.io/trumpgpt/manager.html#collect)
@@ -61,7 +74,7 @@ V1.3 与 V1.4 的馆藏有 60 条经核对的节选，来自 27 份文献。浏�
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-打开[本地聊天页](http://localhost:8000/)或[收集页](http://localhost:8000/manager.html#collect)。自动化检查使用 Node.js 22.8+、Python 3.10+、Python Playwright 和系统 Chromium。升级和演练从 Git 临时提取历史静态文件，需要有 `896d7e6`、`c050449`、`c2409f9`、`65cbe5f`、`9b0b1b2` 的本地历史和 `v1.4.0` 标签。浏览器测试默认使用 Chromium，安装 Playwright WebKit 后可为浏览器测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
+打开[本地聊天页](http://localhost:8000/)或[收集页](http://localhost:8000/manager.html#collect)。自动化检查使用 Node.js 22.8+、Python 3.10+、Python Playwright 和系统 Chromium。升级和演练从 Git 临时提取历史静态文件，需要有 `896d7e6`、`c050449`、`c2409f9`、`65cbe5f`、`9b0b1b2`、`7df238c` 的本地历史和 `v1.4.0` 标签。浏览器测试默认使用 Chromium，安装 Playwright WebKit 后可为浏览器测试命令加上 `ARCHIVE_BROWSER=webkit`。两个引擎均断开本地服务器验证离线使用。X 组件仅在 Chromium 中模拟。
 
 ```sh
 node --test --test-isolation=none tests/*.test.mjs
@@ -77,17 +90,33 @@ python3 tests/chat_safety.py
 python3 tests/conversation_browser.py
 python3 tests/chat_upgrade.py
 python3 tests/chat_journey.py
+node tests/presidential-score.mjs --all
+node tests/presidential-score.mjs --acceptance
+python3 tests/highlights_browser.py
+python3 tests/share_browser.py
+python3 tests/edition_browser.py
+python3 tests/edition_journey.py
 ```
 
 管理和收集测试自带独立的本机服务器和全新浏览器环境。分别通过 `MANAGER_PREVIEWS` 和 `COLLECTION_PREVIEWS` 为对应的旅程脚本指定预览目录。收集旅程在临时副本中模拟录入与独立审核，不修改仓库资料。若日后编辑馆藏，按[核验步骤](review/README.md#govinfo-实录逐条定位)先检查原件。`python3 scripts/verify-sources.py` 不加 `--anchor` 时会联网核对登记的政府文献。该命令不连接社交平台。
 
-[检索测试集](tests/queries.json)含 78 例。测试按原始顺序和最新收录顺序分别断言首条 ID 或空结果，并另行测试全部 82 对原文与译文、追问、审核和导出。
+[档案检索回归](tests/queries.json)含 78 例，按原始顺序和最新收录顺序分别检查首条 ID 或空结果。另有原文与译文查询、追问、审核和导出测试。
+
+`--all` 用完整馆藏复测[开发前冻结的 96 题](tests/presidential-cases.json)，`--acceptance` 单独运行[开发后编写的 32 题](tests/edition-acceptance.json)。两者都只运行本地规则。给 `edition_journey.py` 设置 `EDITION_PREVIEWS` 目录可保存模拟手机截图和卡片。
 
 ## 发布与手机验收
 
 [正式网站](https://hauleon1750.github.io/trumpgpt/) 由现有 GitHub Pages 从 `main/docs` 发布。推送开发分支不会更新正式站。每次更新应用或馆藏要递增 `docs/sw.js` 缓存版本，并把新增离线资源加入清单。旧页面不会被强制刷新，完成更新后重新打开页面加载新版。
 
-安装和离线功能需要 HTTPS 或本机 localhost。升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。核对 82 条、收藏、语言偏好、候选、截图和「收集」入口。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[聊天真机清单](review/conversation.md#iphone-13-mini-真机验收)及[收集页清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+安装和离线功能需要 HTTPS 或本机 localhost。升级时，请先导出并核对私有备份，联网打开原地址，等更新后关闭再重开。升级至 V1.7 时核对 124 条馆藏、历史引言编号、收藏、语言偏好、候选、截图和「收集」状态。不要清除网站数据。用 Safari 分享菜单添加到主屏幕，按[总统特别版真机清单](review/V1.7-handoff.md#iphone-13-mini-真机验收)及[收集页清单](review/collection.md#预览与验收范围)检查。Safari 和主屏幕 PWA 可能使用不同存储空间。Android Chrome 可从浏览器菜单安装或点页面的安装按钮。
+
+### 从 V1.7 回退到 V1.6.0
+
+出现重大故障时，保留现场记录并按以下步骤回退。
+
+1. 保留 [v1.6.0 标签](https://github.com/Hauleon1750/trumpgpt/tree/v1.6.0)和提交 `7df238c814b76ed8023086a05d6fe4f82f3dba5a`。先复制重要对话、记录收藏链接和来源进度，再从「管理 → 文件」导出候选私有备份。该文件未加密，可含截图与备注，不包含聊天、收藏、语言和收集状态。
+2. 维护者在干净的回退分支上只还原该版本的 `docs/`，给 `docs/sw.js` 分配未用过的缓存号，并在同一子路径验证后再提交发布审批。保留原版本历史和用户存储。**不要删除 IndexedDB、清空站点数据、卸载应用或关闭本机保存。**
+3. V1.6 无法识别新增引言或接话时，可能隐藏部分记录或暂停保存。请勿按提示清除历史。回退期间先复制临时对话。恢复 V1.7 时再用新缓存号，在同一浏览器或主屏幕安装中联网重开，复查原编号、收藏、候选、截图、备注和来源检查状态。
 
 ### 回退到 V1.5.0
 

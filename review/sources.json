@@ -483,5 +483,328 @@
         "sha256": "04e7e0ad6d3cfabfb02d27be34ce23132270505b90ca496d2ed42f5727671a7d"
       }
     }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600076/html/DCPD-202600076.htm": {
+    "date": "2026-02-02",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump credited himself after thanking Mary Barra, asked Robert Friedland about a hall of fame and commented on renovation work at the Federal Reserve.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "4eb4bc7dd57ee6a8721c428e86bb55e22562ee51dd683c0d227c0e8eb03c0ad5",
+    "excerpts": {
+      "2026-credit": {
+        "turn": 1,
+        "paragraph": 4,
+        "sha256": "78adeccd4425299ba04ad9c5256d70d33d473b36e3f72aa8fe3d2bd15b8d6988"
+      },
+      "2026-mineral-fame": {
+        "turn": 61,
+        "paragraph": 61,
+        "sha256": "85a5b8f66d30cd4fa97563782e9311970b1883be700f2fb5a0134f536ac6ea5e"
+      },
+      "2026-waiting-office": {
+        "turn": 128,
+        "paragraph": 129,
+        "sha256": "4c88f103b9a8103ffecb05177f14d44cd3dc4ed9ed774c5b4f112a43346883d7"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600392/html/DCPD-202600392.htm": {
+    "date": "2026-06-11",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump greeted the press, introduced Sig Hansen and joined the guests’ exchange about names for people who fish. Participant replies are excluded.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "6ad50810e3407fb941035d01e2b441e8868f66637738c0bad96407ffd66fbfa6",
+    "excerpts": {
+      "2026-never-satisfied": {
+        "turn": 1,
+        "paragraph": 1,
+        "sha256": "430f3023fb5dac0a83bf8a19b734fef865e70b7715adbe6c54cf51b89bf11a3e"
+      },
+      "2026-two-stars": {
+        "turn": 24,
+        "paragraph": 28,
+        "sha256": "452fbdc1d8ea356eb6f4f83ad102ece600ee78d94daf6c7fb9c7606b1ae0bfa3"
+      },
+      "2026-fisherpeople": {
+        "turn": 74,
+        "paragraph": 74,
+        "sha256": "ca5f836bed5543e4fccc73d0d7c3679016c9b52ba293fe06a3fea2eee5ff688d"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202500576/html/DCPD-202500576.htm": {
+    "date": "2025-05-09",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump replied to Senator Husted on appliance rules and continued his own water-flow example after a signing note in brackets.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "a97a87c04da5344d95e9741d5ea5305034b641d56ff8a4eb2a9316f55529a749",
+    "excerpts": {
+      "2025-other-than-that": {
+        "turn": 63,
+        "paragraph": 63,
+        "sha256": "96c652df9d3f5086bcd1892090a8223bb189474b2e290666a53b140149ae1b63"
+      },
+      "2025-dry-sink": {
+        "turn": 76,
+        "paragraph": 78,
+        "sha256": "1937e1963d7d982eccbfd95d18d174da61266115a428bffa577aac54682072d7"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600648/html/DCPD-202600648.htm": {
+    "date": "2026-09-27",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "After returning from Chicago, Trump discussed the Presidents Cup, then replied to a comment about his late dinner.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "1f952e878b49d43dc66c091c79dcc86949e50811fe17d5e1bce2abd387667828",
+    "excerpts": {
+      "2026-comeback-in-golf": {
+        "turn": 1,
+        "paragraph": 2,
+        "sha256": "8c8c2f6ee0fce22c4706626d6e95a8ba897ce7f583b44d929dd3cb8b61ef1cab"
+      },
+      "2026-long-days": {
+        "turn": 20,
+        "paragraph": 20,
+        "sha256": "a53de599cc201621125edf4d3f839f32dfad2e77da4e67d1005e2210a1ab627a"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600650/html/DCPD-202600650.htm": {
+    "date": "2026-09-28",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump questioned Senator Ernst, followed Rewant Ruia’s remarks with a quip, then asked about ethanol after Governor Reynolds spoke.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "cc37758cf3890763434e43eae927b0bf427781579b9d45e830f039941df62e73",
+    "excerpts": {
+      "2026-changing-your-mind": {
+        "turn": 11,
+        "paragraph": 11,
+        "sha256": "73cf14a46506d496ee1b7d6e72ee603c669faf382ac82c7751f9488436aa8095"
+      },
+      "2026-handsome-son": {
+        "turn": 79,
+        "paragraph": 79,
+        "sha256": "28556ecb9ec238da81ded7d3143669dfbccfed35dde3914d61362f9c61a31174"
+      },
+      "2026-ethanol-aside": {
+        "turn": 112,
+        "paragraph": 113,
+        "sha256": "355ed21dd3f8d9f8fcc6247451f55af5a66d0caf0079e9bb4231ea92c06a773c"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600653/html/DCPD-202600653.htm": {
+    "date": "2026-09-29",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In the East Room Trump discussed the scale of AI and replied to a reporter on the proposed name. Future actions are attributed as plans only.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "2f3cb8ec85b689626f7038775510a02e8897376fb3126668a6e76bb80d8ec3db",
+    "excerpts": {
+      "2026-industrial-scale": {
+        "turn": 1,
+        "paragraph": 5,
+        "sha256": "84df24d1b3440d9bb366b9b04705955cc837a04e5a887f7c0cbc2bdea15b02ba"
+      },
+      "2026-not-artificial": {
+        "turn": 11,
+        "paragraph": 11,
+        "sha256": "b682e2b817abf9aaa30fd6ebd5a9eebc58688b8ec1de00b2cf0fb05a89151ae0"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600657/html/DCPD-202600657.htm": {
+    "date": "2026-09-30",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump echoed an interjection about dollars and invited Gabriel Vitela to address the guests. Neither guest’s words are used as the President’s.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "f01fe014d25982b18c549fbbd716a6bcd17aa00b5bf3c47bbd90c3f3132463ca",
+    "excerpts": {
+      "2026-two-dollars": {
+        "turn": 233,
+        "paragraph": 233,
+        "sha256": "18b79a0a320963a7ee3dc233094fc606a26e3f9a8674b2cd5757005cfef4289b"
+      },
+      "2026-ballroom-queue": {
+        "turn": 251,
+        "paragraph": 251,
+        "sha256": "b3209b070231aad830f2765c095b3050df8215cd97da5cb246fde4830062c14e"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600658/html/DCPD-202600658.htm": {
+    "date": "2026-09-30",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump greeted the Alaska governor and Dan Sumner, later inviting another contribution after Nick Begich spoke.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "ca3a4d25884d984c1e1d48fa4345290e0f60e70184312f8411d201f4e9e5d191",
+    "excerpts": {
+      "2026-tallest-governor": {
+        "turn": 18,
+        "paragraph": 18,
+        "sha256": "5979bd3dcaea91bc11241e8c22fa8cf9126647127d45d002d3e7b0c08c816330"
+      },
+      "2026-nice-to-be-young": {
+        "turn": 28,
+        "paragraph": 28,
+        "sha256": "2ebc2bb1b5c2b05175d842762220b4b4b1f5953f10bc486fc01f7428de2eb218"
+      },
+      "2026-real-estate-detour": {
+        "turn": 116,
+        "paragraph": 117,
+        "sha256": "eeca4199a6e0fb95f93ff9ecc9b8afd9a20f681bcb42b646fb20f78c38677130"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600664/html/DCPD-202600664.htm": {
+    "date": "2026-10-01",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump described his reaction to a truck’s shape and his surprise at the daily output reported to him. No reported production figure is independently certified here.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "b527b72860c519a2efd0f348259cffb24da87c4b6b255abafe5dcace07524651",
+    "excerpts": {
+      "2026-bigger-engine": {
+        "turn": 3,
+        "paragraph": 10,
+        "sha256": "3a2bea5d315d506bfbb4eb8e864b127d2f76a76ad83700bdecbbca8941c1d42a"
+      },
+      "2026-truck-demand": {
+        "turn": 3,
+        "paragraph": 13,
+        "sha256": "c168f4c744f26126cf511f110566e2ae40bcdfa11784c3d68b3a20182fdf4cab"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600665/html/DCPD-202600665.htm": {
+    "date": "2026-10-01",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "In his opening travel story Trump recounted his own question about the presidential car and later joked about ranking the word tariff. No election appeal is excerpted.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "83ff4faef6924a73c6cce600490e8fa112fcd504100a2a28575a6e3b93f5e0b6",
+    "excerpts": {
+      "2026-beast-travel": {
+        "turn": 5,
+        "paragraph": 5,
+        "sha256": "b78047ab88a3e7eb2bafc070e59ba3d5888ddf50ebe3c46c4ac803529ccf1137"
+      },
+      "2026-fifth-favorite": {
+        "turn": 10,
+        "paragraph": 38,
+        "sha256": "b3e8accf4f854ce97806d7a422e4c2f40b8527de8941743b59bdb8a80976f30a"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600717/html/DCPD-202600717.htm": {
+    "date": "2026-10-16",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump pointed out construction equipment and answered separate questions on a car demonstration and ballroom financing.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "2f55b6b94a6e90db6ebb3bc21eaaff569c891220766293a001590757db153029",
+    "excerpts": {
+      "2026-steel-lifter": {
+        "turn": 1,
+        "paragraph": 1,
+        "sha256": "3a99db11bf6b9d538548d7da4802045669c5d83bfa0cc5c4b77bc06665dab9a4"
+      },
+      "2026-in-that-car": {
+        "turn": 15,
+        "paragraph": 16,
+        "sha256": "e4dc9c9635eaf392d4c1ce37e184ee3c00fbba7306cd884873668ded11254573"
+      },
+      "2026-ballroom-budget": {
+        "turn": 73,
+        "paragraph": 73,
+        "sha256": "741302b5b77632f1a3b519e28074f81503e1f41014049cd38987ca3a947e2995"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600735/html/DCPD-202600735.htm": {
+    "date": "2026-10-21",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump invited questions. The next line in the record is an editorial note about reporters speaking simultaneously.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "3e40d7dba410961680de9cc2de4eeb4eac51a105569b2ec28847b478dc528f21",
+    "excerpts": {
+      "2026-quick-questions": {
+        "turn": 1,
+        "paragraph": 3,
+        "sha256": "bc2e720d5019328fe697a5f22ee3a25374fff1e1889b9b747f133f744b426f66"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600737/html/DCPD-202600737.htm": {
+    "date": "2026-10-21",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "After introducing Evander Holyfield, Trump asked about a hypothetical bout. A later aside to the press is separate.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "bf54e25cbc010a004b92e5241a3b32f3bf81290cd95739c38159e64be5af7e68",
+    "excerpts": {
+      "2026-boxing-odds": {
+        "turn": 4,
+        "paragraph": 4,
+        "sha256": "254cd4d71371064495f2a7ea3ade7aa54c2bfd7beb6682a6bfb39cf76c382238"
+      },
+      "2026-light-in-my-face": {
+        "turn": 16,
+        "paragraph": 16,
+        "sha256": "3936ddfd4e5bbf504823f1c30b84b49be316ce1d34997ae6ef5fc2c7abdba65a"
+      }
+    }
+  },
+  "https://www.govinfo.gov/content/pkg/DCPD-202600738/html/DCPD-202600738.htm": {
+    "date": "2026-10-22",
+    "speaker": "Donald J. Trump",
+    "kind": "speech",
+    "publisher": "Office of the Federal Register (NARA)",
+    "platform": "GovInfo (GPO)",
+    "attributionNote": "Trump challenged the premise of a reporter’s question. His response does not constitute an endorsement.",
+    "rights": "https://www.govinfo.gov/about/policies#copyright",
+    "textSha256": "959025d878d20ffd8fef32548583891be6be6d02f132978d67a8fa60f678e309",
+    "excerpts": {
+      "2026-where-from": {
+        "turn": 133,
+        "paragraph": 133,
+        "sha256": "f2ef5cb8f5f3a4f2859c476a950550c00641a7d03f6e5ba23ef6c60212d15304"
+      }
+    }
   }
 }

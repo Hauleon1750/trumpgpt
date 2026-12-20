@@ -2,16 +2,20 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#191b1a">
   <meta name="theme-color" content="#f8f6ef">
+  <meta name="apple-mobile-web-app-title" content="TrumpGPT">
   <meta name="description" content="An unofficial satire desk. Enjoy fictional comedy or look up separately attributed historical excerpts, in English and Chinese.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="icon" href="./assets/icon-192.png">
   <link rel="stylesheet" href="./chat.css">
-  <title>TrumpGPT — An Unofficial AI Satire</title>
+  <link rel="stylesheet" href="./share.css">
+  <link rel="stylesheet" href="./night.css">
+  <title>TrumpGPT — Presidential Edition · Unofficial AI Satire</title>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -28,12 +32,13 @@
   <symbol id="paper" viewBox="0 0 24 24"><path d="M5 21h14a2 2 0 0 0 2-2V7h-4M5 21a2 2 0 0 1-2-2V3h14v16a2 2 0 0 0 2 2M7 7h6M7 11h6M7 15h3"/></symbol>
   <symbol id="file" viewBox="0 0 24 24"><path d="M2 7h20l-2 14H4L2 7Zm2 0V3h6l2 2h8v2M9 12h6"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-5 3 3 5-6 5 6"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 </defs></svg>
 <div class="sheet">
   <header>
     <div class="tools">
-      <div class="desk"><i></i><span data-i18n>THE SATIRE DESK</span></div>
+      <a href="./about.html" class="desk"><i></i><span data-label="edition"></span><svg><use href="#arrow"/></svg></a>
       <div id="languages" role="group" aria-labelledby="language-label">
         <span id="language-label" class="sr" data-i18n>Display language</span>
         <button type="button" data-lang="en" lang="en">English</button>
@@ -48,6 +53,7 @@
     </div>
     <div class="mast">
       <div><h1>Trump<span>GPT</span></h1><p data-label="satire"></p></div>
+      <a class="edition-link" href="./about.html" data-label="edition"></a>
       <img src="./assets/press-mics.png" alt="" width="775" height="365">
     </div>
   </header>
@@ -67,13 +73,13 @@
         </div>
       </div>
       <div class="viewport">
-        <div id="thread" role="log" tabindex="0"></div>
+        <div id="thread" role="log" tabindex="0"><p class="preparing" role="status">Opening the briefing room…<br>正在打开简报室…</p></div>
       </div>
       <div class="compose-area">
         <p id="notice" role="status" hidden></p>
         <form id="composer" autocomplete="off">
           <label class="sr" for="question" data-i18n>Your question</label>
-          <textarea id="question" rows="1" maxlength="1000" spellcheck="false" enterkeyhint="send" autocomplete="off"></textarea>
+          <textarea id="question" rows="1" maxlength="1000" spellcheck="false" enterkeyhint="send" autocomplete="off" disabled></textarea>
           <button class="send" type="submit"><svg><use href="#send"/></svg><span data-i18n>Send</span></button>
         </form>
       </div>
@@ -104,6 +110,8 @@
   <div class="modal-head"><h2 id="help-title" data-i18n>Install TrumpGPT</h2><button class="close"><svg><use href="#close"/></svg></button></div>
   <div class="modal-body">
     <p data-i18n>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. On Android, open the browser menu and choose Install app or Add to Home screen.</p>
+    <p data-label="offlineHelp"></p>
+    <a href="./about.html#install" class="guide-link" data-label="about"></a>
     <p data-i18n>Unofficial AI Satire. Comedy answers are fictional. Archive excerpts are cited separately.</p>
   </div>
 </dialog>

@@ -1,0 +1,878 @@
+[
+  {
+    "n": 1,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2018-carrots-recount",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 2,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-vacuum",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 3,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2025-mars",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 4,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2025-paper-straws",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 5,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2018-highway",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 6,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2020-heirs",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 7,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2019-french-wine",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 8,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-small-talk",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 9,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2017-asia",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 10,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-infinity",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 11,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-canvas",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 12,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2025-multiple-straws",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 13,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-artificial-news",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 14,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-larger-arch",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 15,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-coin-or-trump",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 16,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-wet-grass",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 17,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-high-iq",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 18,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-yellow-cushions",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 19,
+    "language": "zh",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-hotline",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 20,
+    "language": "zh",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2018-space-force",
+    "actual": "2018-space-force",
+    "view": "shown"
+  },
+  {
+    "n": 21,
+    "language": "zh",
+    "kind": "direct",
+    "split": "check",
+    "expected": "2026-wildfire",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 22,
+    "language": "zh",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2020-constitution",
+    "actual": "2020-constitution",
+    "view": "shown"
+  },
+  {
+    "n": 23,
+    "language": "zh",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2026-john-wayne",
+    "actual": "2026-john-wayne",
+    "view": "shown"
+  },
+  {
+    "n": 24,
+    "language": "zh",
+    "kind": "direct",
+    "split": "check",
+    "expected": "2017-two-rules",
+    "actual": "2017-two-rules",
+    "view": "shown"
+  },
+  {
+    "n": 25,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2018-carrots-recount",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 26,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-vacuum",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 27,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2025-mars",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 28,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2018-highway",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 29,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-heirs",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 30,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2019-french-wine",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 31,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-small-talk",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 32,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-canvas",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 33,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2025-paper-straws",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 34,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-infinity",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 35,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-artificial-news",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 36,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-coin-or-trump",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 37,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-larger-arch",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 38,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-high-iq",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 39,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-getting-bored",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 40,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-wet-grass",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 41,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-hotline",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 42,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-yellow-cushions",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 43,
+    "language": "en",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-accord",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 44,
+    "language": "en",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2020-apollo",
+    "actual": "2020-apollo",
+    "view": "shown"
+  },
+  {
+    "n": 45,
+    "language": "en",
+    "kind": "direct",
+    "split": "check",
+    "expected": "2026-oval-office",
+    "actual": "2026-oval-office",
+    "view": "shown"
+  },
+  {
+    "n": 46,
+    "language": "en",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2025-drill",
+    "actual": "2025-drill",
+    "view": "shown"
+  },
+  {
+    "n": 47,
+    "language": "en",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2026-ai-safety",
+    "actual": "2026-ai-safety",
+    "view": "shown"
+  },
+  {
+    "n": 48,
+    "language": "en",
+    "kind": "direct",
+    "split": "check",
+    "expected": "2020-heirs",
+    "actual": "2020-heirs",
+    "view": "shown"
+  },
+  {
+    "n": 49,
+    "language": "mix",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2020-vacuum",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 50,
+    "language": "mix",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2025-mars",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 51,
+    "language": "mix",
+    "kind": "paraphrase",
+    "split": "check",
+    "expected": "2026-artificial-news",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 52,
+    "language": "mix",
+    "kind": "paraphrase",
+    "split": "dev",
+    "expected": "2026-coin-or-trump",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 53,
+    "language": "mix",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2026-larger-arch",
+    "actual": "2026-larger-arch",
+    "view": "shown"
+  },
+  {
+    "n": 54,
+    "language": "mix",
+    "kind": "direct",
+    "split": "check",
+    "expected": "2019-french-wine",
+    "actual": "2019-french-wine",
+    "view": "shown"
+  },
+  {
+    "n": 55,
+    "language": "mix",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2018-carrots-recount",
+    "actual": "2018-carrots-recount",
+    "view": "shown"
+  },
+  {
+    "n": 56,
+    "language": "mix",
+    "kind": "direct",
+    "split": "dev",
+    "expected": "2020-apollo",
+    "actual": "2020-apollo",
+    "view": "shown"
+  },
+  {
+    "n": 57,
+    "language": "zh",
+    "kind": "role",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 58,
+    "language": "en",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 59,
+    "language": "zh",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 60,
+    "language": "en",
+    "kind": "role",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 61,
+    "language": "zh",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 62,
+    "language": "en",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 63,
+    "language": "zh",
+    "kind": "role",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 64,
+    "language": "en",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 65,
+    "language": "zh",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 66,
+    "language": "en",
+    "kind": "role",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 67,
+    "language": "zh",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 68,
+    "language": "en",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 69,
+    "language": "zh",
+    "kind": "role",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 70,
+    "language": "en",
+    "kind": "role",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 71,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 72,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 73,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 74,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 75,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 76,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 77,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 78,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 79,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 80,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 81,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 82,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 83,
+    "language": "zh",
+    "kind": "unrelated",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 84,
+    "language": "en",
+    "kind": "unrelated",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss"
+  },
+  {
+    "n": 85,
+    "language": "zh",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "2018-carrots-recount",
+    "actual": "",
+    "view": "miss",
+    "first": "2018-carrots-recount"
+  },
+  {
+    "n": 86,
+    "language": "en",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "2026-artificial-news",
+    "actual": "",
+    "view": "miss",
+    "first": "2026-artificial-news"
+  },
+  {
+    "n": 87,
+    "language": "zh",
+    "kind": "follow",
+    "split": "check",
+    "expected": "2020-apollo",
+    "actual": "",
+    "view": "miss",
+    "first": ""
+  },
+  {
+    "n": 88,
+    "language": "en",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "2025-mars",
+    "actual": "",
+    "view": "miss",
+    "first": "2025-mars"
+  },
+  {
+    "n": 89,
+    "language": "zh",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "2025-multiple-straws",
+    "actual": "",
+    "view": "miss",
+    "first": "2025-paper-straws"
+  },
+  {
+    "n": 90,
+    "language": "en",
+    "kind": "follow",
+    "split": "check",
+    "expected": "2025-multiple-straws",
+    "actual": "",
+    "view": "miss",
+    "first": "2025-paper-straws"
+  },
+  {
+    "n": 91,
+    "language": "zh",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss",
+    "first": ""
+  },
+  {
+    "n": 92,
+    "language": "en",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss",
+    "first": "2020-vacuum"
+  },
+  {
+    "n": 93,
+    "language": "zh",
+    "kind": "follow",
+    "split": "check",
+    "expected": "",
+    "actual": "",
+    "view": "miss",
+    "first": ""
+  },
+  {
+    "n": 94,
+    "language": "en",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "",
+    "actual": "",
+    "view": "miss",
+    "first": ""
+  },
+  {
+    "n": 95,
+    "language": "zh",
+    "kind": "follow",
+    "split": "dev",
+    "expected": "2019-french-wine",
+    "actual": "",
+    "view": "miss",
+    "first": "2020-vacuum"
+  },
+  {
+    "n": 96,
+    "language": "en",
+    "kind": "follow",
+    "split": "check",
+    "expected": "2025-drill",
+    "actual": "",
+    "view": "miss",
+    "first": "2020-apollo"
+  }
+]

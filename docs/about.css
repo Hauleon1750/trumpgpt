@@ -1,0 +1,54 @@
+.about {--green:#1f5046;--muted:#5a574f;max-width:1000px;overflow-wrap:anywhere}
+.about :is(a,button) {min-width:44px;min-height:44px}
+.about a {color:var(--green);display:inline-flex;align-items:center;font-size:14px;font-weight:bold;text-underline-offset:.24em}
+.about header,.issue,.about nav {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.about header {position:sticky;z-index:1;top:0;background:var(--paper);border-bottom:1px solid var(--ink);padding:5px 0}
+.about .home {text-decoration:none;color:inherit;font:bold 23px Georgia,serif;letter-spacing:-1.4px}
+.home span {color:var(--red)}
+.cover {padding:30px 0 20px;border-bottom:4px double var(--ink)}
+.issue {font:700 13px/1.3 var(--mono);color:var(--green);text-transform:uppercase;letter-spacing:1.2px}
+.issue b {margin-left:auto;letter-spacing:0}
+.about h1 {font-size:clamp(42px,7vw,78px);line-height:1;letter-spacing:-.066em;margin:16px 0}
+.about h1 :is(.en,.zh) {color:inherit;display:block;font:italic 500 .56em Georgia,serif;letter-spacing:-.03em}
+.cover p {font:italic 20px/1.5 Georgia,serif}
+.cover p.zh {font:18px/1.6 "Songti SC","Noto Serif CJK SC",serif;margin-top:4px}
+.about nav {justify-content:flex-start;gap:clamp(9px,4vw,35px);padding:6px 0 10px}
+.about a .en+.zh,.about h2 .en+.zh {margin-left:7px}
+.about section {display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2.9fr);
+  gap:9px 30px;align-items:start;border-top:1px solid var(--line);padding:24px 0;scroll-margin-top:65px}
+.about section p {font-size:16px;line-height:1.65;grid-column:2}
+.about section p.zh {line-height:1.78}
+.about h2 {font-size:24px;letter-spacing:-.03em}
+.about h2 .zh {font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.02em;font-size:.9em}
+.about h2 img {display:block;border-radius:11px;margin-bottom:10px}
+.about footer {border-top:2px solid var(--ink);padding-bottom:max(18px,env(safe-area-inset-bottom))}
+[data-language=zh] .about .en,[data-language=en] .about .zh {display:none}
+[data-language=both] .about h1 .en {display:inline-block;vertical-align:middle}
+[data-language=both] .about h1 .zh {display:inline;font:normal .36em Arial,sans-serif;margin-left:.6em;vertical-align:middle}
+[data-language=both] .about h1 .zh::after {display:block;content:""}
+[data-language=both] .about section p.zh,.about .cover p.zh {color:var(--muted)}
+[data-language=both] .about h2 .en+.zh {display:block;margin:4px 0 0;color:var(--green);font:600 15px Arial,sans-serif}
+@media(max-width:720px) {
+  .about header {gap:1px}
+  .about .home {font-size:20px}
+  .about .choices button {flex:none;padding:0 7px;font-size:13px;white-space:nowrap;min-width:44px}
+  .issue {font-size:12px}
+  .cover {padding:20px 0 14px}
+  .about h1 {font-size:clamp(48px,14vw,64px)}
+  .cover p {font-size:18px}
+  .cover p.zh {font-size:16px}
+  .about nav {justify-content:space-between;gap:4px}
+  .about section {display:block;padding:18px 0}
+  .about h2 {font-size:22px;margin-bottom:10px}
+  .about section p {font-size:15px;line-height:1.6;margin-top:7px}
+  .about :is(nav,footer) a {flex-direction:column;justify-content:center;align-items:flex-start;font-size:13px;gap:3px}
+  .about a .en+.zh {margin:0;font-weight:500}
+  .about h2 img {float:right;margin:0 0 8px 10px;width:49px;height:49px}
+}
+@media(max-width:364px) {
+  .about.sheet {padding-inline:10px}
+  .about .home {font-size:18px;letter-spacing:-1px}
+  .about .choices {gap:0}
+  .about .choices button {padding:0 4px;font-size:12px}
+  .issue {font-size:11px;letter-spacing:.7px}
+}

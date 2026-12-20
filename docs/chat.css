@@ -140,6 +140,13 @@ blockquote {font:20px/1.42 var(--serif);margin-block:8px}
 .source-link {justify-content:space-between;width:100%;border-block:1px solid #c0cec5;text-decoration:underline;text-underline-offset:3px;padding:7px 0}
 .source-link svg,.copy-quote svg {width:16px;height:16px}
 .copy-quote {padding:0;display:flex;margin:0}
+.citation-actions {display:flex;align-items:center;gap:8px;justify-content:space-between}
+.quote-image {color:var(--green)}
+.citation-actions button {flex-shrink:0}
+.citation-actions .copy-quote {flex-shrink:1;text-align:left}
+@media(max-width:470px) {
+  .commands .related-toggle .en+.zh, .copy-quote .en+.zh {display:block;margin-left:0}
+}
 .scope-note {padding:0 0 6px;color:#486055;font-size:12px}
 .compose-area {position:relative;flex:none;padding:10px var(--inset) 14px}
 #composer {display:flex;align-items:flex-end;gap:6px;padding:5px;background:white;border:1px solid #9a9485;border-radius:5px}
@@ -334,4 +341,34 @@ dialog::backdrop {background:#20191666}
   .short .scenes {display:none}
   .short main {display:flex}
   .short .conversation {flex:1}
+}
+
+/* Edition links fit the existing masthead. Keep the compact in-chat masthead. */
+.preparing {font:14px/1.6 var(--mono);color:var(--dim);padding:16px var(--inset)}
+.desk {color:var(--green)}
+.desk svg,.read-picks svg {width:14px;height:14px}
+.edition-link,.started .read-picks {display:none}
+.read-picks,.guide-link {font-size:14px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.read-picks {display:flex;justify-content:flex-start;gap:7px;margin-top:14px;border-top:1px solid var(--line);padding:8px 0 2px}
+.read-picks .en+.zh {margin:0}
+.read-picks svg {margin-left:auto}
+.sample .en,.sample .zh {width:100%}
+.sample .zh {line-break:strict}
+@media(max-width:800px) and (min-height:661px) {
+  body:not(.started) .mast .edition-link {display:flex;position:absolute;right:0;top:1px;width:34%;
+    flex-direction:column;gap:1px;text-align:center;color:var(--green);font:bold italic 13px/1.25 var(--serif)}
+  .edition-link .zh {font:600 12px/1.4 -apple-system,Arial,sans-serif;letter-spacing:.12em}
+  .edition-link .en+.zh {margin:0;font-size:11px}
+  .mast img {max-height:calc(100% - 42px)}
+  .started .mast img {max-height:100%}
+}
+@media(max-width:480px) {
+  .read-picks {font-size:13px}
+  .read-picks .en+.zh {font-size:12px}
+  .sample .en {text-wrap:balance}
+  .sample .zh {text-wrap:balance}
+}
+@media(max-width:365px) {
+  .read-picks {font-size:12px}
+  body:not(.started) .mast .edition-link {font-size:11.5px}
 }

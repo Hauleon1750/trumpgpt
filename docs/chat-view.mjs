@@ -3,6 +3,7 @@ import {wording,citationParts} from "./citation.mjs";
 import {displayText} from "./locale.mjs";
 import {comicPair,guidance,relatedNotice,reasons,suggestions} from "./chat-text.mjs";
 import {labels} from "./chat-labels.mjs";
+import {excerptCard,comedyCard,previewCard} from "./share.mjs";
 
 export const $=id=>document.getElementById(id);
 export function node(tag,cls="",text="") {
@@ -60,6 +61,7 @@ export function view(lang,byId) {
     titled($("copyBtn"),displayText("Copy conversation",lang));
     titled(document.querySelector(".send"),displayText("Send",lang));
     for (const b of document.querySelectorAll("button.close")) titled(b,label("close"));
+    for (const a of document.querySelectorAll(".desk,.edition-link")) titled(a,label("edition")+" · "+label("about"));
     $("modes").replaceChildren();
     for (const [key,mode] of Object.entries(modes)) {
       const btn=node("button","mode");
@@ -94,6 +96,12 @@ export function view(lang,byId) {
     }
     const intro=node("div","intro");
     intro.append(hello,pair("div","kicker",labels.brief),prompts);
+    if (!turns.length) {
+      const link=pair("a","read-picks",labels.picks);
+      link.href="./archives.html#highlights";
+      link.append(icon("arrow"));
+      intro.append(link);
+    }
     return intro;
   }
   function cite(doc,t,events) {
@@ -117,7 +125,10 @@ export function view(lang,byId) {
     link.rel="noopener noreferrer";
     link.href=doc.source;
     link.append(icon("arrow"));
-    card.append(link,action("copyQuote","copy","copy-quote",()=>events.copyQuote(doc),true));
+    const tools=node("div","citation-actions");
+    tools.append(action("copyQuote","copy","copy-quote",()=>events.copyQuote(doc),true),
+      action("quoteCard","picture","quote-image",()=>previewCard(excerptCard(doc,lang),lang)));
+    card.append(link,tools);
     if (t.joke) card.append(pair("p","scope-note",relatedNotice));
     return card;
   }
@@ -142,7 +153,8 @@ export function view(lang,byId) {
     const commands=node("div","commands");
     if (t.joke) {
       commands.append(action("copy","copy","copy-answer",()=>events.copy(t)),
-        action("reroll","again","reroll",()=>events.reroll(t)));
+        action("reroll","again","reroll",()=>events.reroll(t)),
+        action("jokeCard","picture","joke-image",()=>previewCard(comedyCard(comicPair(t),lang),lang)));
     }
     if (state!=="miss" && state!=="end") {
       const key=state==="shown" ? "hide" : state==="hidden" ? "reveal" : state==="unavailable" ? "retry" : "related";

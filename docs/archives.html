@@ -2,10 +2,16 @@
 <html lang="en" translate="no">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="apple-mobile-web-app-title" content="TrumpGPT">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#191b1a">
   <meta name="theme-color" content="#f8f6ef">
   <meta name="description" content="Bilingual excerpts checked against White House documents and GovInfo presidential transcripts, with dates, context and sources.">
   <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./assets/icon-180.png">
   <link rel="icon" href="./assets/icon-192.png"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./archives.css">
+  <link rel="stylesheet" href="./share.css">
+  <link rel="stylesheet" href="./night.css">
   <title>The Presidential Archives · TrumpGPT</title>
 </head>
 <body><div class="sheet archive">
@@ -21,6 +27,7 @@
   <div class="archive-controls">
     <nav aria-label="Archives / 档案馆">
       <a href="#browse" id="browse-tab" data-zh="馆藏">Browse</a>
+      <a href="#highlights" id="highlights-tab" data-zh="精选">Picks</a>
       <a href="#ask" id="ask-tab" data-zh="引言问答">Ask</a>
       <a href="#saved" id="saved-tab" data-zh="收藏">Saved</a>
       <a href="#dispatch" id="dispatch-tab" data-zh="官方动态">X feed</a>
@@ -32,6 +39,23 @@
   <p id="catalog-status" role="status"></p>
   <div class="columns">
    <div class="collection">
+    <section id="highlights" aria-labelledby="pick-title" hidden>
+      <h2 id="pick-title" data-zh="总统名场面">Presidential Highlights</h2>
+      <div class="deck-fields">
+        <label><span class="sr" data-zh="浏览范围">Selection</span><select id="pick-scope"></select></label>
+        <label><span class="sr" data-zh="年份">Year</span><select id="pick-year"></select></label>
+        <label><span class="sr" data-zh="主题">Topic</span><select id="pick-section"></select></label>
+      </div>
+      <div class="deck-nav">
+        <button id="pick-prev" type="button">←</button>
+        <output id="pick-position" aria-live="polite"></output>
+        <button id="pick-next" type="button">→</button>
+        <button id="pick-random" type="button" data-zh="随机一条">Shuffle</button>
+      </div>
+      <div id="pick-card"></div>
+      <div id="pick-related"></div>
+    </section>
+    <div id="catalogue">
     <div class="catalog-tools">
       <h2 id="ask-heading" data-zh="真实引言问答" hidden>Ask the archive</h2>
       <div id="searchbar">
@@ -63,6 +87,7 @@
         <div class="query-row"><textarea id="query" rows="2" maxlength="1000" required></textarea><button id="find" data-zh="查询">Look up</button></div></form>
       <div id="suggestions"></div>
     </section>
+    </div>
    </div>
    <aside>
     <section class="index">
@@ -87,5 +112,7 @@
    </aside>
   </div>
 </main>
-<footer><span data-zh="TrumpGPT · 非官方 AI 讽刺项目。档案引文取自所列原始文献。">TrumpGPT · Unofficial AI Satire. Archive excerpts come from the sources shown.</span></footer>
+<footer><span data-zh="TrumpGPT · 非官方 AI 讽刺项目。档案引文取自所列原始文献。">TrumpGPT · Unofficial AI Satire. Archive excerpts come from the sources shown.</span>
+  <a href="./about.html" data-zh="关于">About</a>
+</footer>
 </div><script type="module" src="./archives.mjs"></script></body></html>
